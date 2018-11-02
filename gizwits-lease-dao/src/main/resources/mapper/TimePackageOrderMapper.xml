@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.packages.dao.TimePackageOrderDao">
+
+	<!-- 通用查询映射结果 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.packages.entity.TimePackageOrder">
+		<id column="order_no" property="orderNo" />
+		<result column="status" property="status" />
+		<result column="user_id" property="userId" />
+		<result column="package_id" property="packageId" />
+		<result column="days" property="days" />
+		<result column="fee" property="fee" />
+		<result column="city" property="city" />
+		<result column="valid_time" property="validTime" />
+		<result column="pay_type" property="payType" />
+		<result column="pay_time" property="payTime" />
+		<result column="pre_order_no" property="preOrderNo" />
+		<result column="pre_valid_time" property="preValidTime" />
+		<result column="ctime" property="ctime" />
+		<result column="utime" property="utime" />
+		<result column="is_deleted" property="isDeleted" />
+	</resultMap>
+
+</mapper>

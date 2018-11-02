@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.order.dao.OrderChargeByTimeDao">
+
+	<!-- 通用查询映射结果 -->
+	<!-- syh 充电时长表 order_charge_by_time 映射 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.order.entity.OrderChargeByTime">
+		<id column="order_no" property="orderNo" />
+		<result column="btype" property="btype"/>
+		<result column="tm" property="tm"/>
+		<result column="flag" property="flag"/>
+		<result column="idx" property="idx"/>
+		<result column="sno" property="sno" />
+		<result column="ctime" property="ctime" />
+		<result column="utime" property="utime" />
+		<result column="tm" property="tm" />
+		<result column="btype" property="btype" />
+		<result column="idx" property="idx" />
+		<result column="start_time" property="startTime" />
+		<result column="end_time" property="endTime" />
+		<result column="tm_charge" property="tmCharge" />
+		<result column="tm_storage" property="tmStorage" />
+		<result column="price_storage" property="priceStorage" />
+		<result column="price_charge" property="priceCharge" />
+		<result column="amount_charge" property="amountCharge" />
+		<result column="amount_storage" property="amountStorage" />
+		<result column="unit" property="unit" />
+	</resultMap>
+
+	<sql id="columns">
+        `order_no`,`ctime`,`sno`,`btype`,`tm`,`idx`,`flag`,`tm_charge`,`tm_storage`,`price_storage`,`price_charge`,`amount_charge`,`amount_storage`
+    </sql>
+
+	<select id="findOrderChargeInfo" resultMap="BaseResultMap" parameterType="java.lang.String">
+		SELECT <include refid="columns"></include>
+		FROM `order_charge_by_time` where order_no=#{orderNo,jdbcType=VARCHAR}
+	</select>
+
+</mapper>

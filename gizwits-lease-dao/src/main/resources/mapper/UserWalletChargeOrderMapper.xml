@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.wallet.dao.UserWalletChargeOrderDao">
+
+	<!-- 通用查询映射结果 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.wallet.entity.UserWalletChargeOrder">
+		<id column="charge_order_no" property="chargeOrderNo" />
+		<result column="ctime" property="ctime" />
+		<result column="utime" property="utime" />
+		<result column="wallet_type" property="walletType" />
+		<result column="wallet_name" property="walletName" />
+		<result column="fee" property="fee" />
+		<result column="balance" property="balance" />
+		<result column="status" property="status" />
+		<result column="username" property="username" />
+		<result column="user_id" property="userId"/>
+		<result column="pay_time" property="payTime" />
+		<result column="pay_type" property="payType" />
+	</resultMap>
+
+	<resultMap id="deposit" type="com.gizwits.lease.wallet.dto.DepositListDto">
+		<id column="charge_order_no" property="chargeOrderNo" />
+		<result column="fee" property="money" />
+		<result column="pay_time" property="payTime" />
+		<result column="pay_type" property="payType" />
+		<result column="mobile" property="mobile"/>
+		<result column="nickname" property="nickName"/>
+	</resultMap>
+
+	<select id="listDeposit" resultMap="deposit" parameterType="com.gizwits.lease.wallet.dto.DepositQueryDto">
+		select  u.nickname ,u.mobile,
+		w.pay_time,w.pay_type,w.fee ,w.charge_order_no,w.status
+		from user u join user_wallet_charge_order w
+		on u.id = w.user_id
+		<include refid="query"></include>
+		order by w.pay_time desc
+		limit #{start},#{pagesize}
+	</select>
+
+	<sql id="query">
+		<where>
+			<if test="mobile != null and mobile != '' ">
+				and u.mobile like concat('%',#{mobile},'%')
+			</if>
+			<if test="nickName != null and nickName != '' ">
+				and u.nickName like concat('%',#{nickName},'%')
+			</if>
+			<if test="begin != null">
+				and w.pay_time <![CDATA[ >= ]]> #{begin}
+			</if>
+			<if test="end != null">
+				and w.pay_time  <![CDATA[ <= ]]> #{end }
+			</if>
+			<if test="walletType != null and walletType != ''">
+				and w.wallet_type = #{walletType}
+			</if>
+			<if test="status != null and status != ''">
+				and w.status = #{status}
+			</if>
+			<if test="userIds != null and userIds.size() > 0">
+				and w.user_id IN
+				<foreach item="item" index="index" collection="userIds" open="(" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
+			<if test="chargeOrderNos != null and chargeOrderNos.size() > 0">
+				and w.charge_order_no IN
+				<foreach item="item" index="index" collection="chargeOrderNos" open="(" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
+			<if test="orderStatus != null and orderStatus.size() > 0">
+				and w.status IN
+				<foreach item="item" index="index" collection="orderStatus" open="(" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
+		</where>
+	</sql>
+
+
+	<select id="countNum" resultType="Integer" parameterType="com.gizwits.lease.wallet.dto.DepositQueryDto">
+		select count(*)
+		from user u join user_wallet_charge_order w
+		on u.id = w.user_id
+		<include refid="query"></include>
+	</select>
+</mapper>

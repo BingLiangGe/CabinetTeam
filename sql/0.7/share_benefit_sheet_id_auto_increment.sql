@@ -1,0 +1,1 @@
+alter table `share_benefit_sheet` modify column `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '主键ID';

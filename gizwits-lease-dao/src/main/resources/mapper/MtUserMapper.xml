@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.user.dao.MtUserDao">
+
+	<!-- 通用查询映射结果 -->
+	<!-- syh 美团测试 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.user.entity.MtUser">
+		<id column="id" property="id" />
+		<result column="uid" property="uid" />
+		<result column="openid" property="openid" />
+		<result column="sno" property="sno" />
+		<result column="index" property="index" />
+	</resultMap>
+
+	<sql id="cloumns">
+        `id`,`uid`,`openid`,`sno`,`index`
+    </sql>
+
+	<select id="findByOpenidAndSno" resultMap="BaseResultMap" parameterType="java.lang.String">
+		SELECT <include refid="cloumns"></include>
+		FROM `mt_user` where  openid=#{openid,jdbcType=VARCHAR} AND sno=#{sno,jdbcType=VARCHAR}
+	</select>
+
+
+
+</mapper>

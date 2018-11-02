@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.device.dao.DeviceChargeCabinetDoorDao">
+
+    <!-- 通用查询映射结果 syh -->
+    <resultMap id="BaseResultMap" type="com.gizwits.lease.device.entity.DeviceChargeCabinetDoor">
+        <id column="sno" property="sno"/>
+        <result column="ctime" property="ctime"/>
+        <result column="utime" property="utime"/>
+        <result column="idx" property="idx"/>
+        <result column="btype" property="btype"/>
+        <result column="tm" property="tm"/>
+        <result column="can_use" property="canUse"/>
+        <result column="info" property="info"/>
+        <result column="status" property="status"/>
+
+    </resultMap>
+
+    <!-- 更新心跳包的信息 这里utime 不知道为什么没更新 -->
+    <update id="updateHeartInfoBySnoAndIdx">
+		UPDATE device_charge_cabinet_door SET btype = #{btype}, tm = #{tm}, info = #{info}, utime = now() WHERE sno = #{sno} AND idx =  #{idx}
+	</update>
+
+    <!-- 查詢整柜信息 -->
+    <update id="insertHeartInfoBySnoAndIdx">
+		INSERT INTO device_charge_cabinet_door (sno,idx,tm,btype,can_use,info,status,ctime,utime)
+		VALUES (#{sno}, #{idx}, #{tm}, #{btype},1, #{info}, 0, now(), now())
+	</update>
+
+    <!-- 更新柜子canUse状态-->
+    <update id="updateCanuseStatus">
+		UPDATE device_charge_cabinet_door SET can_use = #{canUse}, utime = now() WHERE sno = #{sno} AND idx =  #{idx}
+	</update>
+
+
+</mapper>

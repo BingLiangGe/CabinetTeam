@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="gizwits-lease-app" />
+        <module name="gizwits-lease-backend" />
+        <module name="gizwits-lease-common" />
+        <module name="gizwits-lease-dao" />
+        <module name="gizwits-lease-job" />
+        <module name="gizwits-lease-model" />
+        <module name="gizwits-lease-netty" />
+        <module name="gizwits-lease-service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="gizwits-lease" target="1.8" />
+      <module name="gizwits-lease-app" target="1.8" />
+      <module name="gizwits-lease-backend" target="1.8" />
+      <module name="gizwits-lease-common" target="1.8" />
+      <module name="gizwits-lease-dao" target="1.8" />
+      <module name="gizwits-lease-job" target="1.8" />
+      <module name="gizwits-lease-model" target="1.8" />
+      <module name="gizwits-lease-netty" target="1.8" />
+      <module name="gizwits-lease-service" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

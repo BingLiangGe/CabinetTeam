@@ -1,0 +1,1 @@
+alter table product add column insert_from_cloud bit(1) DEFAULT 0 comment '是否从云端上报中获取设备信息插入数据库';
