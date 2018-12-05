@@ -68,4 +68,30 @@ public class OrderDataFlowServiceImpl extends ServiceImpl<OrderDataFlowDao, Orde
 		OrderDataFlowType type = OrderDataFlowType.OTHER;
 		saveDataFlow(orderBase, OrderDataFlowRoute.DEVICE_TO_SERVER, type, data, type.getMsg());
 	}
+
+	/**
+	 * @return
+	 * @Author fuzball
+	 * @Description 充电柜回复状态存储
+	 * @Date 2018/11/17 0:19
+	 * @Param
+	 **/
+	@Override
+	public void saveChargeReplyData(OrderBase orderBase, String data) {
+		OrderDataFlowType type = OrderDataFlowType.CHARGE_REPLY;
+		saveDataFlow(orderBase, OrderDataFlowRoute.DEVICE_TO_SERVER, type, data, type.getMsg());
+	}
+
+	/**
+	 * @return
+	 * @Author fuzball
+	 * @Description 充电柜主动上报状态存储
+	 * @Date 2018/11/17 0:19
+	 * @Param
+	 **/
+	@Override
+	public void saveChargeReportData(OrderBase orderBase, String data) {
+		OrderDataFlowType type = OrderDataFlowType.CHARGE_REPORT;
+		saveDataFlow(orderBase, OrderDataFlowRoute.DEVICE_TO_SERVER, type, data, type.getMsg());
+	}
 }

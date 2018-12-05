@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="ArtifactsWorkspaceSettings">
-    <artifacts-to-build>
-      <artifact name="gizwits-lease-app:war exploded" />
-    </artifacts-to-build>
-  </component>
   <component name="ChangeListManager">
-    <list default="true" readonly="true" id="a9fa4732-6aa1-47c3-9da5-28da8a56a9e3" name="Default" comment="" />
+    <list default="true" id="3b417774-a741-4b20-bf12-8efeb58c6018" name="Default" comment="" />
+    <ignored path="$PROJECT_DIR$/gizwits-lease-service/target/" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-dao/target/" />
-    <ignored path="$PROJECT_DIR$/gizwits-lease-job/target/" />
-    <ignored path="$PROJECT_DIR$/gizwits-lease-common/target/" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-app/target/" />
     <ignored path="$PROJECT_DIR$/target/" />
-    <ignored path="$PROJECT_DIR$/gizwits-lease-service/target/" />
+    <ignored path="$PROJECT_DIR$/gizwits-lease-job/target/" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-backend/target/" />
-    <ignored path="$PROJECT_DIR$/gizwits-lease-model/target/" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-netty/target/" />
+    <ignored path="$PROJECT_DIR$/gizwits-lease-common/target/" />
+    <ignored path="$PROJECT_DIR$/gizwits-lease-model/target/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -26,172 +21,218 @@
   <component name="CompilerWorkspaceConfiguration">
     <option name="MAKE_PROJECT_ON_SAVE" value="true" />
   </component>
-  <component name="ErrorTreeViewConfiguration">
-    <option name="autoscrollToSource" value="true" />
-    <option name="IS_AUTOSCROLL_TO_SOURCE" value="true" />
+  <component name="CoverageDataManager">
+    <SUITE FILE_PATH="coverage/gizwits_lease$BasicTest_cusTime.ic" NAME="BasicTest.cusTime Coverage Results" MODIFIED="1542953868896" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false">
+      <FILTER>com.gizwits.boot.gen.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/gizwits_lease$Netty.ic" NAME="Netty Coverage Results" MODIFIED="1543200915036" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" />
   </component>
-  <component name="FavoritesManager">
-    <favorites_list name="gizwits-lease" />
+  <component name="DatabaseView">
+    <option name="SHOW_INTERMEDIATE" value="true" />
+    <option name="GROUP_DATA_SOURCES" value="true" />
+    <option name="GROUP_SCHEMA" value="true" />
+    <option name="GROUP_CONTENTS" value="false" />
+    <option name="SORT_POSITIONED" value="false" />
+    <option name="SHOW_EMPTY_GROUPS" value="false" />
+    <option name="AUTO_SCROLL_FROM_SOURCE" value="false" />
+    <option name="HIDDEN_KINDS">
+      <set />
+    </option>
+    <expand />
+    <select />
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file leaf-file-name="DeviceController.java" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/DeviceController.java">
+      <file leaf-file-name="BoliweiCabinetHandler.java" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/BoliweiCabinetHandler.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="298">
-              <caret line="174" column="56" lean-forward="true" selection-start-line="174" selection-start-column="56" selection-end-line="174" selection-end-column="56" />
+            <state relative-caret-position="290">
+              <caret line="440" column="45" lean-forward="true" selection-start-line="440" selection-start-column="45" selection-end-line="440" selection-end-column="45" />
+              <folding>
+                <element signature="imports" expanded="true" />
+                <element signature="method#handleHeartA#0;class#BoliweiCabinetHandler#0" />
+                <element signature="method#handleHeartAC#0;class#BoliweiCabinetHandler#0" />
+                <element signature="method#handleCtrlR#0;class#BoliweiCabinetHandler#0" />
+                <element signature="method#handleCtrlRC#0;class#BoliweiCabinetHandler#0" />
+                <element signature="method#handleCtrlStateR#0;class#BoliweiCabinetHandler#0" />
+              </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="DeviceExtCabinetService.java" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/DeviceExtCabinetService.java">
+      <file leaf-file-name="BoliweiCtrlService.java" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="513">
-              <caret line="31" column="24" selection-start-line="31" selection-start-column="24" selection-end-line="31" selection-end-column="24" />
+            <state relative-caret-position="490">
+              <caret line="640" column="40" lean-forward="true" selection-start-line="638" selection-start-column="12" selection-end-line="640" selection-end-column="40" />
+              <folding>
+                <element signature="e#24197#25974#0" />
+              </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="DeviceExtCabinetServiceImpl.java" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/DeviceExtCabinetServiceImpl.java">
+      <file leaf-file-name="OrderDataFlowServiceImpl.java" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderDataFlowServiceImpl.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="298">
-              <caret line="73" column="30" selection-start-line="73" selection-start-column="30" selection-end-line="73" selection-end-column="30" />
+            <state relative-caret-position="695">
+              <caret line="56" column="17" selection-start-line="56" selection-start-column="17" selection-end-line="56" selection-end-column="17" />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="DeviceChargeCabinetDoorService.java" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/DeviceChargeCabinetDoorService.java">
+      <file leaf-file-name="OrderBaseController.java" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/order/web/OrderBaseController.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="475">
-              <caret line="29" lean-forward="true" selection-start-line="29" selection-end-line="29" />
+            <state relative-caret-position="2125">
+              <caret line="126" column="67" selection-start-line="126" selection-start-column="67" selection-end-line="126" selection-end-column="67" />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="DeviceChargeCabinetDoorServiceImpl.java" pinned="false" current-in-tab="true">
+      <file leaf-file-name="OrderBaseServiceImpl.java" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderBaseServiceImpl.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="18625">
+              <caret line="844" column="53" selection-start-line="844" selection-start-column="53" selection-end-line="844" selection-end-column="53" />
+              <folding>
+                <element signature="e#23850#23851#0" expanded="true" />
+                <element signature="e#23892#23893#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="UserServiceImpl.java" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/user/service/impl/UserServiceImpl.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="22225">
+              <caret line="950" column="16" selection-start-line="950" selection-start-column="16" selection-end-line="950" selection-end-column="16" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="DeviceChargeCabinetDoorServiceImpl.java" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceChargeCabinetDoorServiceImpl.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="729">
-              <caret line="68" lean-forward="true" selection-start-line="68" selection-end-line="68" />
+            <state relative-caret-position="575">
+              <caret line="37" column="35" selection-start-line="37" selection-start-column="35" selection-end-line="37" selection-end-column="35" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="DeviceControlAPI.java" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/util/DeviceControlAPI.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="875">
+              <caret line="60" column="25" selection-start-line="60" selection-start-column="25" selection-end-line="60" selection-end-column="25" />
             </state>
           </provider>
         </entry>
       </file>
     </leaf>
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Interface" />
-        <option value="Class" />
-      </list>
-    </option>
-  </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>sendbyeapich</find>
-      <find>setRenewOrderNo</find>
-      <find>createren</find>
-      <find>create</find>
-      <find>createorderforwei</find>
-      <find>createOrder</find>
-      <find>createOrderCharge</find>
-      <find>reneworder</find>
-      <find>wxpaycallback</find>
-      <find>setCtrl_number</find>
-      <find>不需要下发开门指令</find>
-      <find>ctrlBoliwei</find>
-      <find>handleWxPayCallback</find>
-      <find>wxPayNotify</find>
-      <find>不对</find>
-      <find>python</find>
-      <find>EMPTY</find>
-      <find>cal</find>
-      <find>doorsDetail</find>
-      <find>doorsDetailForApp</find>
-      <find>兼顾</find>
-      <find>createorder</find>
-      <find>checkBeforeOrderCharge</find>
-      <find>/consume</find>
-      <find>/calFee</find>
-      <find>calFee</find>
-      <find>sql</find>
-      <find>mysql</find>
-      <find>getForCharge</find>
-      <find>updateDoorCanuse</find>
+      <find>CURRENT_ONLINE_STATUS_PREFIX</find>
+      <find>fuzball</find>
+      <find>onOffLineStatus</find>
+      <find>second</find>
+      <find>ctrl_rc</find>
+      <find>OP_CTRL_RC</find>
+      <find>endFollowCharge</find>
+      <find>1.3</find>
+      <find>OP_CTRL_STATE_FC</find>
+      <find>控制失败</find>
+      <find>ILLEGAL_PARAMETERS</find>
+      <find>cacheDoors</find>
+      <find>containChargeCabinetStatus</find>
+      <find>cacheChargeCabinetLock</find>
+      <find>deviceChargeService.upDeviceChargeWorkStatusBySnoTo</find>
+      <find>DeviceWorkStatus</find>
+      <find>DeviceStatus.OFFLINE</find>
+      <find>DeviceStatus.FREE</find>
+      <find>devicecharge</find>
+      <find>DEVICE_OFFLINE</find>
+      <find>upDeviceChargeWorkStatusBySnoTo</find>
+      <find>BoliweiCtrlService</find>
+      <find>leaseLocation</find>
+      <find>userName</find>
+      <find>deviceLaunchArea</find>
+      <find>orderDetailDto.setu</find>
+      <find>DIY</find>
+      <find>DeviceExtCabinetServiceImpl</find>
+      <find>BoliweiCtrlService</find>
+      <find>订单 orderNo</find>
     </findStrings>
     <dirStrings>
-      <dir>E:\qshd\gizwits-lease\gizwits-lease-job</dir>
-      <dir>E:\qshd\gizwits-lease\gizwits-lease-service</dir>
-      <dir>E:\qshd\gizwits-lease\gizwits-lease-netty</dir>
-      <dir>E:\qshd\gizwits-lease\gizwits-lease-model</dir>
-      <dir>E:\qshd\gizwits-lease\gizwits-lease-app</dir>
-      <dir>E:\qshd\gizwits-lease\gizwits-lease-app\src\main\java\com\gizwits\lease\app\web</dir>
-      <dir>E:\qshd\gizwits-lease</dir>
-      <dir>E:\qshd\gizwits-lease\gizwits-lease-backend\src\main\java\com\gizwits\lease\device\web</dir>
-      <dir>E:\gizwits-lease\gizwits-lease-app\src\main\java\com\gizwits\lease</dir>
+      <dir>D:\baoB\project\backend</dir>
+      <dir>D:\baoB\project\backend\gizwits-lease-backend\src\main\java</dir>
+      <dir>D:\baoB\project\backend\</dir>
     </dirStrings>
   </component>
   <component name="Git.Settings">
-    <option name="ROOT_SYNC" value="DONT_SYNC" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
   </component>
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/user/service/impl/UserPayServiceImpl.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/event/WxPayCallbackEvent.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCabinetProtocol.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/constant/OrderChargeStatusMap.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/vo/AppOrderChargeVo.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/PrePayDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/entity/OrderChargeByTime.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/PayOrderDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/vo/KeepOnFlagVo.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-dao/src/main/resources/mapper/OrderChargeByTimeMapper.xml" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/WXOrderListDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/WXOrderChargeQueryDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/device/web/DeviceController.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/user/service/impl/UserWeixinServiceImpl.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/vo/FeeVo.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/init/LeaseIntercepterConfig.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/OrderBaseListDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/order/web/OrderBaseController.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/user/service/UserWeixinService.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/RefundApplyController.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-dao/src/main/java/com/gizwits/lease/order/dao/OrderBaseDao.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/entity/OrderBase.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-dao/src/main/resources/mapper/OrderBaseMapper.xml" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/util/SpecialProduct.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiHeartACParam.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/BoliweiCabinetHandler.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/vo/AppOrderVo.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/dto/DeviceExtCabinetDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/Device.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-dao/src/main/resources/mapper/DeviceMapper.xml" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/OrderBaseService.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/WXOrderChargeListDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/dto/DeviceExtCabinetUpdateDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/application.yml" />
-        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/application.yml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/logback-dev.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/application-prod.yml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/logback.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-job/src/main/resources/logback-dev.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-job/src/main/resources/logback-qa.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/logback-qa.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/logback-dev.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/logback-qa.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/resources/logback-dev.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/resources/logback-prod.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/resources/logback-qa.xml" />
+        <option value="$PROJECT_DIR$/pack.sh" />
         <option value="$PROJECT_DIR$/gizwits-lease-job/src/main/resources/application.yml" />
-        <option value="$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/config/CommonSystemConfig.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/resources/application.yml" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/trade/service/impl/TradeWeixinServiceImpl.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderBaseServiceImpl.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/listener/WxPayCallbackListener.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/dto/DoorsDetailDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/dto/DoorsAllDetailDto.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/DeviceController.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceServiceImpl.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/DeviceService.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/OrderController.java" />
-        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/DeviceExtCabinetServiceImpl.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/resources/META-INF/additional-spring-configuration-metadata.json" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/application.yml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/pom.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-job/pom.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-backend/pom.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-app/pom.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiHeartACParam.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/test/java/com/gizwits/boot/gen/BasicTest.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCabinetProtocol.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceExtCabinetDoorServiceImpl.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/test/resources/application.yml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/test/java/com/gizwits/lease/service/util/test/CommonUtil.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/test/java/com/gizwits/lease/device/service/impl/DeviceExtCabinetDoorServiceImplTest.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlChargeRCParam.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/enums/OrderAbnormalReason.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/OrderBaseService.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/constant/OrderChargeStatusMap.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/refund/service/impl/RefundApplyServiceImpl.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/enums/BoliweiCtrlStateType.java" />
         <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/DeviceChargeCabinetDoorService.java" />
         <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceChargeCabinetDoorServiceImpl.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-dao/src/main/resources/mapper/DeviceChargeCabinetDoorMapper.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-dao/src/main/java/com/gizwits/lease/device/dao/DeviceChargeCabinetDoorDao.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/DeviceStatusKvHandler.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/resources/application.yml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/application.yml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlACParam.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/exceptions/LeaseExceEnums.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/OrderController.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/redis/RedisService.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceChargeServiceImpl.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/OrderBaseListDto.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-dao/src/main/resources/mapper/OrderBaseMapper.xml" />
+        <option value="$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/OrderDetailDto.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderBaseServiceImpl.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/order/web/OrderBaseController.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/BoliweiCabinetHandler.java" />
+        <option value="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java" />
       </list>
     </option>
   </component>
@@ -210,131 +251,146 @@
     <detection-done>true</detection-done>
     <sorting>DEFINITION_ORDER</sorting>
   </component>
-  <component name="LogFilters">
-    <option name="FILTER_ERRORS" value="false" />
-    <option name="FILTER_WARNINGS" value="false" />
-    <option name="FILTER_INFO" value="false" />
-    <option name="FILTER_DEBUG" value="false" />
-    <option name="CUSTOM_FILTER" />
-  </component>
-  <component name="MavenImportPreferences">
-    <option name="importingSettings">
-      <MavenImportingSettings>
-        <option name="importAutomatically" value="true" />
-      </MavenImportingSettings>
-    </option>
-  </component>
   <component name="MavenProjectNavigator">
     <treeState>
-      <expand />
+      <expand>
+        <path>
+          <item name="" type="16c1761:MavenProjectsStructure$RootNode" />
+          <item name="Gizwits-Boot Maven Webapp" type="9519ce18:MavenProjectsStructure$ProjectNode" />
+        </path>
+        <path>
+          <item name="" type="16c1761:MavenProjectsStructure$RootNode" />
+          <item name="Gizwits-Boot Maven Webapp" type="9519ce18:MavenProjectsStructure$ProjectNode" />
+          <item name="Lifecycle" type="58874e2:MavenProjectsStructure$LifecycleNode" />
+        </path>
+        <path>
+          <item name="" type="16c1761:MavenProjectsStructure$RootNode" />
+          <item name="gizwits-lease-app" type="9519ce18:MavenProjectsStructure$ProjectNode" />
+        </path>
+      </expand>
       <select />
     </treeState>
   </component>
   <component name="NodePackageJsonFileManager">
     <packageJsonPaths />
   </component>
-  <component name="PhpServers">
-    <servers />
-  </component>
-  <component name="ProjectFrameBounds" extendedState="7">
-    <option name="x" value="-8" />
+  <component name="ProjectFrameBounds" extendedState="6">
+    <option name="x" value="74" />
+    <option name="y" value="2" />
     <option name="width" value="1400" />
     <option name="height" value="1000" />
+  </component>
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectView">
     <navigator proportions="" version="1">
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
-      <pane id="PackagesPane" />
+      <pane id="Scope" />
       <pane id="AndroidView" />
+      <pane id="PackagesPane" />
       <pane id="ProjectPane">
         <subPane>
           <expand>
             <path>
               <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
-              <item name="gizwits-lease" type="462c0819:PsiDirectoryNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
-              <item name="gizwits-lease" type="462c0819:PsiDirectoryNode" />
-              <item name="gizwits-lease-app" type="462c0819:PsiDirectoryNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-job" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
-              <item name="gizwits-lease" type="462c0819:PsiDirectoryNode" />
-              <item name="gizwits-lease-app" type="462c0819:PsiDirectoryNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-job" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
-              <item name="gizwits-lease" type="462c0819:PsiDirectoryNode" />
-              <item name="gizwits-lease-app" type="462c0819:PsiDirectoryNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-job" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="main" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-job" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="main" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-netty" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-netty" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-netty" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="main" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
-              <item name="gizwits-lease" type="462c0819:PsiDirectoryNode" />
-              <item name="gizwits-lease-app" type="462c0819:PsiDirectoryNode" />
+              <item name="backend" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-netty" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="main" type="462c0819:PsiDirectoryNode" />
-              <item name="java" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
-              <item name="gizwits-lease" type="462c0819:PsiDirectoryNode" />
-              <item name="gizwits-lease-app" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="main" type="462c0819:PsiDirectoryNode" />
-              <item name="java" type="462c0819:PsiDirectoryNode" />
-              <item name="lease" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
             </path>
           </expand>
           <select />
         </subPane>
       </pane>
-      <pane id="Scope" />
     </panes>
   </component>
   <component name="PropertiesComponent">
-    <property name="Downloaded.Files.Path.Enabled" value="false" />
-    <property name="Repository.Attach.JavaDocs" value="false" />
-    <property name="Repository.Attach.Sources" value="false" />
-    <property name="SearchEverywhereHistoryKey" value="&#9;FILE&#9;file://E:/qshd/gizwits-lease/gizwits-lease-model/src/main/java/com/gizwits/lease/order/vo/AppOrderVo.java" />
+    <property name="ExpandSpringBootJavaOptionsPanel" value="true" />
+    <property name="RequestMappingsPanelOrder0" value="0" />
+    <property name="RequestMappingsPanelOrder1" value="1" />
+    <property name="RequestMappingsPanelOrder2" value="2" />
+    <property name="RequestMappingsPanelWidth0" value="75" />
+    <property name="RequestMappingsPanelWidth1" value="75" />
+    <property name="RequestMappingsPanelWidth2" value="75" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="aspect.path.notification.shown" value="true" />
     <property name="last_opened_file_path" value="$PROJECT_DIR$" />
-    <property name="node.js.detected.package.eslint" value="true" />
-    <property name="node.js.detected.package.standard" value="true" />
-    <property name="node.js.path.for.package.eslint" value="project" />
-    <property name="node.js.path.for.package.standard" value="project" />
-    <property name="node.js.selected.package.eslint" value="" />
-    <property name="node.js.selected.package.standard" value="" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="project.structure.last.edited" value="Modules" />
-    <property name="project.structure.proportion" value="0.15" />
-    <property name="project.structure.side.proportion" value="0.48137802" />
-    <property name="settings.editor.selected.configurable" value="com.zeroturnaround.javarebel.idea.plugin.settings.JRebelSettingsComponent" />
+    <property name="project.structure.proportion" value="0.15429688" />
+    <property name="project.structure.side.proportion" value="0.2" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
   </component>
   <component name="RecentsManager">
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="com.gizwits.lease.device.entity.dto" />
-      <recent name="com.gizwits.lease.order.vo" />
-      <recent name="com.gizwits.lease.order.dto" />
-      <recent name="com.gizwits.lease.constant" />
-      <recent name="com.gizwits.lease.device.service.impl" />
+      <recent name="com.gizwits.lease.boliwei" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="E:\qshd\gizwits-lease\gizwits-lease-dao\src\main\resources\mapper" />
-      <recent name="E:\qshd\gizwits-lease\gizwits-lease-service\src\main\java\com\gizwits\lease\charge" />
-      <recent name="E:\qshd\gizwits-lease\gizwits-lease-service\src\main\java\com\gizwits\lease\order" />
-      <recent name="E:\qshd\gizwits-lease\gizwits-lease-model\src\main\java\com\gizwits\lease\charge\dto" />
-      <recent name="E:\qshd\gizwits-lease\gizwits-lease-service\src\main\java\com\gizwits\lease\charge\service" />
+      <recent name="D:\baoB\project\backend\gizwits-lease-app\src\main\resources" />
+      <recent name="D:\baoB\project\backend\gizwits-lease-backend\src\main\resources" />
+      <recent name="D:\baoB\project\backend\gizwits-lease-job\src\main\resources" />
+      <recent name="D:\baoB\project\backend\gizwits-lease-netty\src\main\resources" />
     </key>
   </component>
   <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
     <option name="ruleStates">
       <list>
         <RuleState>
@@ -345,10 +401,68 @@
         </RuleState>
       </list>
     </option>
+    <option name="contentProportion" value="0.13683072" />
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Spring Boot.APP">
+    <configuration name="MpGenerator" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.gizwits.boot.gen.MpGenerator" />
+      <module name="gizwits-lease-backend" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.gizwits.boot.gen.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+    </configuration>
     <configuration default="true" type="Application" factoryName="Application">
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    </configuration>
+    <configuration name="BasicTest.cusTime" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="gizwits-lease-backend" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.gizwits.boot.gen.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
+      <option name="ALTERNATIVE_JRE_PATH" />
+      <option name="PACKAGE_NAME" value="com.gizwits.boot.gen" />
+      <option name="MAIN_CLASS_NAME" value="com.gizwits.boot.gen.BasicTest" />
+      <option name="METHOD_NAME" value="cusTime" />
+      <option name="TEST_OBJECT" value="method" />
+      <option name="VM_PARAMETERS" value="-ea" />
+      <option name="PARAMETERS" />
+      <option name="WORKING_DIRECTORY" value="%MODULE_WORKING_DIR%" />
+      <option name="PASS_PARENT_ENVS" value="true" />
+      <option name="TEST_SEARCH_SCOPE">
+        <value defaultName="singleModule" />
+      </option>
+      <patterns />
+    </configuration>
+    <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="gizwits-lease-service" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.gizwits.lease.device.service.impl.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
+      <option name="ALTERNATIVE_JRE_PATH" />
+      <option name="PACKAGE_NAME" value="com.gizwits.lease.device.service.impl" />
+      <option name="MAIN_CLASS_NAME" value="com.gizwits.lease.device.service.impl.DeviceExtCabinetDoorServiceImplTest" />
+      <option name="METHOD_NAME" value="cabinet" />
+      <option name="TEST_OBJECT" value="method" />
+      <option name="VM_PARAMETERS" value="-ea" />
+      <option name="PARAMETERS" />
+      <option name="WORKING_DIRECTORY" value="%MODULE_WORKING_DIR%" />
+      <option name="PASS_PARENT_ENVS" value="true" />
+      <option name="TEST_SEARCH_SCOPE">
+        <value defaultName="singleModule" />
+      </option>
+      <patterns />
     </configuration>
     <configuration default="true" type="JUnit" factoryName="JUnit">
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
@@ -365,6 +479,30 @@
         <value defaultName="singleModule" />
       </option>
       <patterns />
+    </configuration>
+    <configuration name="APP" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="gizwits-lease-app" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.gizwits.lease.AppApplication" />
+      <option name="ACTIVE_PROFILES" value="dev" />
+      <option name="ALTERNATIVE_JRE_PATH" />
+      <option name="UPDATE_ACTION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    </configuration>
+    <configuration name="Netty" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="gizwits-lease-netty" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.gizwits.lease.NettyApplication" />
+      <option name="ACTIVE_PROFILES" value="dev" />
+      <option name="ALTERNATIVE_JRE_PATH" />
+      <option name="UPDATE_ACTION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    </configuration>
+    <configuration name="backend" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="gizwits-lease-backend" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.gizwits.lease.Application" />
+      <option name="ACTIVE_PROFILES" value="dev" />
+      <option name="ALTERNATIVE_JRE_PATH" />
+      <option name="UPDATE_ACTION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
     </configuration>
     <configuration default="true" type="TestNG" factoryName="TestNG">
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
@@ -388,42 +526,9 @@
       <properties />
       <listeners />
     </configuration>
-    <configuration default="true" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Remote" ALTERNATIVE_JRE_ENABLED="false">
-      <option name="LOCAL" value="false" />
-      <deployment />
-      <server-settings>
-        <data>
-          <option name="targets">
-            <list>
-              <WatchedTargetModelImpl>
-                <option name="name" value="CONTEXT_XML" />
-                <name>CONTEXT_XML</name>
-              </WatchedTargetModelImpl>
-              <StagingTargetModelImpl>
-                <option name="name" value="STAGING" />
-                <name>STAGING</name>
-              </StagingTargetModelImpl>
-            </list>
-          </option>
-          <option name="transportHostId" value="" />
-          <host-id />
-        </data>
-      </server-settings>
-      <predefined_log_file id="Tomcat" enabled="true" />
-      <predefined_log_file id="TOMCAT_LOCALHOST_LOG_ID" enabled="true" />
-      <RunnerSettings RunnerId="Debug">
-        <option name="DEBUG_PORT" value="25542" />
-        <option name="LOCAL" value="false" />
-      </RunnerSettings>
-      <RunnerSettings RunnerId="JRebel Debug">
-        <option name="DEBUG_PORT" value="25543" />
-        <option name="LOCAL" value="false" />
-      </RunnerSettings>
-    </configuration>
-    <configuration name="tomcat-7.0.88" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="tomcat-8.5.33" ALTERNATIVE_JRE_ENABLED="false">
-      <option name="OPEN_IN_BROWSER_URL" value="http://localhost:8080" />
-      <option name="BROWSER_ID" value="a7bb68e0-33c0-4d6f-a81a-aac1fdb870c8" />
-      <option name="UPDATING_POLICY" value="restart-server" />
+    <configuration name="tomcat-app" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 7.0.90" ALTERNATIVE_JRE_ENABLED="false">
+      <option name="UPDATE_ON_FRAME_DEACTIVATION" value="true" />
+      <option name="UPDATE_CLASSES_ON_FRAME_DEACTIVATION" value="true" />
       <deployment>
         <artifact name="gizwits-lease-app:war exploded">
           <settings>
@@ -432,8 +537,7 @@
         </artifact>
       </deployment>
       <server-settings>
-        <option name="BASE_DIRECTORY_NAME" value="Unnamed_gizwits-lease_5" />
-        <option name="JNDI_PORT" value="1010" />
+        <option name="BASE_DIRECTORY_NAME" value="Unnamed_gizwits-lease" />
       </server-settings>
       <predefined_log_file id="Tomcat" enabled="true" />
       <predefined_log_file id="Tomcat Catalina" enabled="true" />
@@ -441,10 +545,10 @@
       <predefined_log_file id="Tomcat Host Manager" enabled="false" />
       <predefined_log_file id="Tomcat Localhost Access" enabled="false" />
       <RunnerSettings RunnerId="Debug">
-        <option name="DEBUG_PORT" value="11484" />
+        <option name="DEBUG_PORT" value="52535" />
       </RunnerSettings>
       <RunnerSettings RunnerId="JRebel Debug">
-        <option name="DEBUG_PORT" value="11485" />
+        <option name="DEBUG_PORT" value="52536" />
       </RunnerSettings>
       <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
         <option name="USE_ENV_VARIABLES" value="true" />
@@ -527,495 +631,1080 @@
         </option>
       </method>
     </configuration>
+    <configuration name="tomcat-backend" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 7.0.90" ALTERNATIVE_JRE_ENABLED="false">
+      <option name="UPDATE_ON_FRAME_DEACTIVATION" value="true" />
+      <option name="UPDATE_CLASSES_ON_FRAME_DEACTIVATION" value="true" />
+      <deployment>
+        <artifact name="gizwits-lease-backend:war exploded">
+          <settings>
+            <option name="CONTEXT_PATH" value="/" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="Unnamed_gizwits-lease_2" />
+      </server-settings>
+      <predefined_log_file id="Tomcat" enabled="true" />
+      <predefined_log_file id="Tomcat Catalina" enabled="true" />
+      <predefined_log_file id="Tomcat Manager" enabled="false" />
+      <predefined_log_file id="Tomcat Host Manager" enabled="false" />
+      <predefined_log_file id="Tomcat Localhost Access" enabled="false" />
+      <RunnerSettings RunnerId="Debug">
+        <option name="DEBUG_PORT" value="52543" />
+      </RunnerSettings>
+      <RunnerSettings RunnerId="JRebel Debug">
+        <option name="DEBUG_PORT" value="52544" />
+      </RunnerSettings>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="JRebel Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="JRebel Executor">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method>
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="gizwits-lease-backend:war exploded" />
+        </option>
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Spring Boot.APP" />
+      <item itemvalue="Spring Boot.Netty" />
+      <item itemvalue="Spring Boot.backend" />
+      <item itemvalue="Tomcat Server.tomcat-app" />
+      <item itemvalue="Tomcat Server.tomcat-backend" />
+      <item itemvalue="Application.MpGenerator" />
+      <item itemvalue="JUnit.BasicTest.cusTime" />
+      <item itemvalue="JUnit.DeviceExtCabinetDoorServiceImplTest.cabinet" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.DeviceExtCabinetDoorServiceImplTest.cabinet" />
+        <item itemvalue="JUnit.BasicTest.cusTime" />
+        <item itemvalue="Application.MpGenerator" />
+        <item itemvalue="JUnit.BasicTest.cusTime" />
+        <item itemvalue="Application.MpGenerator" />
+      </list>
+    </recent_temporary>
   </component>
-  <component name="SvnConfiguration" cleanupOnStartRun="true">
-    <configuration>C:\Users\Administrator\AppData\Roaming\Subversion</configuration>
-    <supportedVersion>125</supportedVersion>
+  <component name="SvnConfiguration">
+    <configuration />
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="a9fa4732-6aa1-47c3-9da5-28da8a56a9e3" name="Default" comment="" />
-      <created>1532757250830</created>
+      <changelist id="3b417774-a741-4b20-bf12-8efeb58c6018" name="Default" comment="" />
+      <created>1541208233699</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1532757250830</updated>
-      <workItem from="1532757270797" duration="3809000" />
-      <workItem from="1532826030423" duration="5574000" />
-      <workItem from="1533135071587" duration="4793000" />
-      <workItem from="1533392895293" duration="7341000" />
-      <workItem from="1533729695090" duration="4947000" />
-      <workItem from="1534426315403" duration="8277000" />
-      <workItem from="1537553953561" duration="2944000" />
-      <workItem from="1541033306433" duration="464000" />
+      <updated>1541208233699</updated>
+      <workItem from="1541208244424" duration="22252000" />
+      <workItem from="1541247677854" duration="11465000" />
+      <workItem from="1541382535780" duration="7697000" />
+      <workItem from="1541468778242" duration="7403000" />
+      <workItem from="1541555384966" duration="17858000" />
+      <workItem from="1541641563746" duration="3309000" />
+      <workItem from="1541727909229" duration="9284000" />
+      <workItem from="1541988236897" duration="2347000" />
+      <workItem from="1542000736267" duration="17511000" />
+      <workItem from="1542072844038" duration="8251000" />
+      <workItem from="1542087248222" duration="7756000" />
+      <workItem from="1542160777933" duration="1314000" />
+      <workItem from="1542178093687" duration="7115000" />
+      <workItem from="1542244955802" duration="19374000" />
+      <workItem from="1542332242631" duration="25429000" />
+      <workItem from="1542382987348" duration="5377000" />
+      <workItem from="1542419111093" duration="8346000" />
+      <workItem from="1542594959777" duration="12649000" />
+      <workItem from="1542679331410" duration="18542000" />
+      <workItem from="1542765407155" duration="7754000" />
+      <workItem from="1542786238436" duration="5506000" />
+      <workItem from="1542792813577" duration="4137000" />
+      <workItem from="1542851251127" duration="18799000" />
+      <workItem from="1542937156152" duration="24313000" />
+      <workItem from="1543196150438" duration="22785000" />
+      <workItem from="1543282351099" duration="20385000" />
+      <workItem from="1543370459536" duration="5955000" />
+      <workItem from="1543419429500" duration="652000" />
+      <workItem from="1543455870306" duration="10423000" />
+      <workItem from="1543543598506" duration="626000" />
+      <workItem from="1543546064200" duration="5748000" />
+      <workItem from="1543634453946" duration="1868000" />
+      <workItem from="1543801399684" duration="17675000" />
+      <workItem from="1543907973443" duration="13487000" />
+      <workItem from="1543982316536" duration="5223000" />
     </task>
+    <task id="LOCAL-00020" summary="fix bug">
+      <created>1542704053149</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1542704053149</updated>
+    </task>
+    <task id="LOCAL-00021" summary="fix bug 心跳包数据 key 不存在时，不进行更新">
+      <created>1542707034486</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1542707034486</updated>
+    </task>
+    <task id="LOCAL-00022" summary="fix bug 去除心跳包异步更新锁">
+      <created>1542710849497</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1542710849497</updated>
+    </task>
+    <task id="LOCAL-00023" summary="fix bug 柜子下发订单号统一">
+      <created>1542712295334</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1542712295334</updated>
+    </task>
+    <task id="LOCAL-00024" summary="fix bug 查询仓门状态信息">
+      <created>1542714242699</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1542714242699</updated>
+    </task>
+    <task id="LOCAL-00025" summary="拆分打包环境配置文件">
+      <created>1542785808587</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1542785808587</updated>
+    </task>
+    <task id="LOCAL-00026" summary="fix 拆分redis打包环境配置文件 默认打包dev">
+      <created>1542790742138</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1542790742138</updated>
+    </task>
+    <task id="LOCAL-00027" summary="fix bug 环境配置文件">
+      <created>1542794489567</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1542794489567</updated>
+    </task>
+    <task id="LOCAL-00028" summary="fix bug 环境配置文件">
+      <created>1542794749917</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1542794749917</updated>
+    </task>
+    <task id="LOCAL-00029" summary="fix bug">
+      <created>1542873828755</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1542873828755</updated>
+    </task>
+    <task id="LOCAL-00030" summary="fix bug">
+      <created>1542877687304</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1542877687304</updated>
+    </task>
+    <task id="LOCAL-00031" summary="fix bug">
+      <created>1542886644863</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1542886644863</updated>
+    </task>
+    <task id="LOCAL-00032" summary="fix bug 闲时忙时计算">
+      <created>1542954369257</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1542954369257</updated>
+    </task>
+    <task id="LOCAL-00033" summary="新增充电柜整柜查询">
+      <created>1542971487968</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1542971487968</updated>
+    </task>
+    <task id="LOCAL-00034" summary="fix bug">
+      <created>1543198768852</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1543198768852</updated>
+    </task>
+    <task id="LOCAL-00035" summary="优化订单异常情况记录，">
+      <created>1543202485668</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1543202485668</updated>
+    </task>
+    <task id="LOCAL-00036" summary="fix bug">
+      <created>1543211110832</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1543211110832</updated>
+    </task>
+    <task id="LOCAL-00037" summary="fix bug">
+      <created>1543215773583</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1543215773583</updated>
+    </task>
+    <task id="LOCAL-00038" summary="fix bug 缓存仓门状态">
+      <created>1543216431630</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1543216431630</updated>
+    </task>
+    <task id="LOCAL-00039" summary="fix bug 缓存仓门状态">
+      <created>1543219514260</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1543219514260</updated>
+    </task>
+    <task id="LOCAL-00040" summary="fix bug">
+      <created>1543220140837</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1543220140837</updated>
+    </task>
+    <task id="LOCAL-00041" summary="fix bug 查询指令下发后，上报仓门信息缓存到redis">
+      <created>1543220553108</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1543220553108</updated>
+    </task>
+    <task id="LOCAL-00042" summary="fix bug 更新查询指令到数据库">
+      <created>1543221421005</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1543221421005</updated>
+    </task>
+    <task id="LOCAL-00043" summary="fix bug 修改下发指令为当前订单号">
+      <created>1543223087772</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1543223087772</updated>
+    </task>
+    <task id="LOCAL-00044" summary="fix bug 后台结束订单">
+      <created>1543226668673</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1543226668673</updated>
+    </task>
+    <task id="LOCAL-00045" summary="fix bug">
+      <created>1543229910165</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1543229910165</updated>
+    </task>
+    <task id="LOCAL-00046" summary="fix bug">
+      <created>1543231790889</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1543231790889</updated>
+    </task>
+    <task id="LOCAL-00047" summary="fix bug">
+      <created>1543284335850</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1543284335850</updated>
+    </task>
+    <task id="LOCAL-00048" summary="fix bug 后台手动结束订单，从使用中变为订单完成">
+      <created>1543290379928</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1543290379928</updated>
+    </task>
+    <task id="LOCAL-00049" summary="fix bug 订单完成，开门成功，更新仓门状态为可用">
+      <created>1543291280316</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1543291280316</updated>
+    </task>
+    <task id="LOCAL-00050" summary="fix bug">
+      <created>1543299454606</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1543299454607</updated>
+    </task>
+    <task id="LOCAL-00051" summary="fix bug 小程序端获取订单仓门状态">
+      <created>1543305805602</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1543305805602</updated>
+    </task>
+    <task id="LOCAL-00052" summary="fix bug 去除后台退款设置支付时间">
+      <created>1543308758607</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1543308758607</updated>
+    </task>
+    <task id="LOCAL-00053" summary="fix bug 仓门打开提示">
+      <created>1543309433330</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1543309433330</updated>
+    </task>
+    <task id="LOCAL-00054" summary="fix bug 增加仓门关闭状态，增加更新订单完成时候数据更新方法">
+      <created>1543315702642</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1543315702642</updated>
+    </task>
+    <task id="LOCAL-00055" summary="fix bug 清理上一次订单控制状态">
+      <created>1543482723756</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1543482723757</updated>
+    </task>
+    <task id="LOCAL-00056" summary="fix bug 清理上一次订单控制状态">
+      <created>1543484581559</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1543484581559</updated>
+    </task>
+    <task id="LOCAL-00057" summary="fix bug 增加柜子锁定">
+      <created>1543491312084</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1543491312084</updated>
+    </task>
+    <task id="LOCAL-00058" summary="fix bug">
+      <created>1543550256122</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1543550256123</updated>
+    </task>
+    <task id="LOCAL-00059" summary="临时去除业务柜子锁状态，测试柜子多人下单">
+      <created>1543805286464</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1543805286466</updated>
+    </task>
+    <task id="LOCAL-00060" summary="fix bug 构建">
+      <created>1543816540875</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1543816540875</updated>
+    </task>
+    <task id="LOCAL-00061" summary="fix bug">
+      <created>1543825351703</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1543825351703</updated>
+    </task>
+    <task id="LOCAL-00062" summary="fix bug">
+      <created>1543836743618</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1543836743618</updated>
+    </task>
+    <task id="LOCAL-00063" summary="fix bug 设备占用提示">
+      <created>1543839034049</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1543839034049</updated>
+    </task>
+    <task id="LOCAL-00064" summary="fix bug 更新设备使用状态">
+      <created>1543913409498</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1543913409499</updated>
+    </task>
+    <task id="LOCAL-00065" summary="fix bug 订单列表租借地点信息">
+      <created>1543915247412</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1543915247412</updated>
+    </task>
+    <task id="LOCAL-00066" summary="fix bug 订单列表租借详情">
+      <created>1543924012308</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1543924012308</updated>
+    </task>
+    <task id="LOCAL-00067" summary="fix bug 上报空仓">
+      <created>1543929078790</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1543929078790</updated>
+    </task>
+    <task id="LOCAL-00068" summary="fix bug 订单异常处理，开门失败更新信息">
+      <created>1543999802769</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1543999802769</updated>
+    </task>
+    <option name="localTasksCounter" value="69" />
     <servers />
   </component>
-  <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="38149000" />
+  <component name="TestHistory">
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 16h 39m 50s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 16h 42m 53s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 16h 44m 28s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 16h 58m 18s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 17h 05m 39s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 19h 04m 14s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 19h 07m 51s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 19h 54m 33s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 20h 02m 39s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
+    <history-entry file="DeviceExtCabinetDoorServiceImplTest_cabinet - 2018.11.23 at 21h 25m 49s.xml">
+      <configuration name="DeviceExtCabinetDoorServiceImplTest.cabinet" configurationId="JUnit" />
+    </history-entry>
   </component>
-  <component name="TodoView" selected-index="2">
+  <component name="TimeTrackingManager">
+    <option name="totallyTimeSpent" value="378615000" />
+  </component>
+  <component name="TodoView">
     <todo-panel id="selected-file">
       <is-autoscroll-to-source value="true" />
     </todo-panel>
     <todo-panel id="all">
       <are-packages-shown value="true" />
+      <is-autoscroll-to-source value="true" />
     </todo-panel>
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info anchor="right" id="Palette" order="3" />
-      <window_info anchor="bottom" id="Event Log" order="8" sideWeight="0.22334754" side_tool="true" weight="0.44013304" />
-      <window_info anchor="bottom" id="Application Servers" order="16" />
-      <window_info anchor="bottom" id="JRebel Console" order="13" sideWeight="0.15351813" side_tool="true" weight="0.3691796" />
+      <window_info anchor="right" id="Palette" order="10" />
+      <window_info anchor="bottom" id="Event Log" order="17" sideWeight="0.5010661" side_tool="true" weight="0.50108224" />
+      <window_info anchor="bottom" id="Application Servers" order="7" weight="0.32900432" />
+      <window_info anchor="bottom" id="JRebel Console" order="15" sideWeight="0.5042644" side_tool="true" weight="0.44420367" />
       <window_info anchor="right" id="Maven Projects" order="4" weight="0.32995737" />
-      <window_info anchor="bottom" id="JRebel Executor" order="14" sideWeight="0.76928896" weight="0.5661017" />
-      <window_info anchor="bottom" id="Database Changes" order="9" show_stripe_button="false" />
-      <window_info id="Capture Tool" order="2" />
+      <window_info anchor="bottom" id="Database Changes" order="11" show_stripe_button="false" />
+      <window_info anchor="bottom" id="JRebel Executor" order="13" />
+      <window_info id="Capture Tool" order="8" />
       <window_info id="Designer" order="2" />
-      <window_info anchor="right" id="Database" order="5" />
-      <window_info id="Structure" order="1" sideWeight="0.5026362" side_tool="true" weight="0.26865673" />
-      <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
-      <window_info id="UI Designer" order="2" />
-      <window_info anchor="bottom" id="Debug" order="3" sideWeight="0.84648186" weight="0.3691796" />
-      <window_info anchor="bottom" id="TODO" order="6" sideWeight="0.49946696" weight="0.3248337" />
-      <window_info anchor="right" id="Palette&#9;" order="6" />
-      <window_info id="Image Layers" order="2" />
-      <window_info anchor="bottom" id="Java Enterprise" order="17" sideWeight="0.49946696" weight="0.3292683" />
-      <window_info anchor="right" id="Capture Analysis" order="8" />
-      <window_info anchor="bottom" id="Run" order="2" sideWeight="0.85927504" weight="0.48891354" />
-      <window_info anchor="bottom" id="Version Control" order="18" sideWeight="0.49946696" weight="0.3292683" />
-      <window_info anchor="bottom" id="Spring" order="12" weight="0.3292683" />
-      <window_info anchor="bottom" id="Terminal" order="15" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.4973638" visible="true" weight="0.228125" />
-      <window_info anchor="bottom" id="Problems" order="7" weight="0.32815966" />
-      <window_info anchor="right" id="Bean Validation" order="9" weight="0.32995737" />
-      <window_info id="Web" order="2" sideWeight="0.5005549" side_tool="true" weight="0.25" />
-      <window_info id="JRebel" order="2" side_tool="true" />
-      <window_info anchor="bottom" id="Find" order="1" />
-      <window_info anchor="right" id="Theme Preview" order="7" />
-      <window_info id="Favorites" order="2" sideWeight="0.5005549" side_tool="true" weight="0.25" />
+      <window_info anchor="right" id="Database" order="6" weight="0.32995737" />
+      <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
+      <window_info anchor="right" id="Ant Build" order="2" weight="0.25" />
+      <window_info id="UI Designer" order="5" />
+      <window_info anchor="bottom" id="Debug" order="3" weight="0.58829904" />
+      <window_info anchor="bottom" id="TODO" order="6" weight="0.32936078" />
+      <window_info anchor="bottom" id="Messages" order="10" weight="0.32827735" />
+      <window_info anchor="right" id="Palette&#9;" order="7" />
+      <window_info id="Image Layers" order="4" />
+      <window_info anchor="bottom" id="Java Enterprise" order="12" weight="0.32900432" />
+      <window_info anchor="right" id="Capture Analysis" order="5" />
+      <window_info anchor="bottom" id="Run Dashboard" order="18" sideWeight="0.49573562" weight="0.57529795" />
+      <window_info anchor="bottom" id="Version Control" order="14" sideWeight="0.49946696" weight="0.29144096" />
+      <window_info anchor="bottom" id="Run" order="2" weight="0.32827735" />
+      <window_info anchor="bottom" id="Spring" order="8" />
+      <window_info anchor="bottom" id="Terminal" order="9" weight="0.5465368" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.1641791" />
+      <window_info anchor="bottom" id="Problems" order="16" weight="0.32827735" />
+      <window_info anchor="right" id="Bean Validation" order="9" />
+      <window_info id="Web" order="7" side_tool="true" />
+      <window_info id="JRebel" order="3" side_tool="true" />
+      <window_info anchor="bottom" id="Find" order="1" weight="0.32827735" />
+      <window_info anchor="right" id="Theme Preview" order="8" />
+      <window_info id="Favorites" order="6" side_tool="true" />
+      <window_info anchor="right" id="Coverage" order="0" side_tool="true" weight="0.32995737" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
-      <window_info anchor="bottom" id="Docker" order="10" show_stripe_button="false" />
-      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
-      <window_info anchor="bottom" id="Messages" order="11" sideWeight="0.826226" weight="0.24722838" />
-      <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
+      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="3" weight="0.25" />
+      <window_info anchor="right" id="Commander" internal_type="SLIDING" order="1" type="SLIDING" weight="0.4" />
       <window_info anchor="bottom" id="Message" order="0" />
     </layout>
     <layout-to-restore>
-      <window_info anchor="bottom" id="Application Servers" order="16" />
+      <window_info anchor="bottom" id="Run Dashboard" order="18" sideWeight="0.49626866" weight="0.44420367" />
+      <window_info anchor="bottom" id="Application Servers" order="7" weight="0.32900432" />
       <window_info id="Designer" order="2" />
-      <window_info anchor="right" id="Palette" order="3" />
+      <window_info anchor="right" id="Palette" order="10" />
       <window_info id="JRebel" order="3" side_tool="true" />
-      <window_info anchor="bottom" id="Spring" order="12" weight="0.3292683" />
+      <window_info anchor="bottom" id="Spring" order="8" />
       <window_info id="Image Layers" order="4" />
-      <window_info anchor="bottom" id="Run" order="2" sideWeight="0.85927504" weight="0.51552105" />
+      <window_info anchor="bottom" id="Run" order="2" weight="0.32827735" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
-      <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
-      <window_info id="Capture Tool" order="5" />
-      <window_info id="UI Designer" order="6" />
-      <window_info id="Favorites" order="7" sideWeight="0.5005549" side_tool="true" weight="0.25" />
-      <window_info anchor="bottom" id="Terminal" order="15" />
-      <window_info anchor="bottom" id="Docker" order="10" show_stripe_button="false" />
-      <window_info anchor="right" id="Capture Analysis" order="8" />
-      <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
-      <window_info anchor="bottom" id="Event Log" order="8" sideWeight="0.21588486" side_tool="true" weight="0.6219512" />
-      <window_info anchor="bottom" id="Messages" order="11" sideWeight="0.826226" weight="0.24745762" />
-      <window_info anchor="bottom" id="TODO" order="6" sideWeight="0.49946696" weight="0.3248337" />
-      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
-      <window_info anchor="bottom" id="Problems" order="7" weight="0.32881355" />
-      <window_info anchor="bottom" id="Java Enterprise" order="17" sideWeight="0.49946696" weight="0.3292683" />
-      <window_info anchor="bottom" id="Database Changes" order="9" show_stripe_button="false" />
-      <window_info anchor="bottom" id="Version Control" order="18" sideWeight="0.49946696" weight="0.3292683" />
-      <window_info anchor="right" id="Maven Projects" order="4" />
-      <window_info anchor="bottom" id="JRebel Executor" order="14" sideWeight="0.76928896" weight="0.5661017" />
-      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.49833518" visible="true" weight="0.24307036" />
-      <window_info anchor="bottom" id="JRebel Console" order="13" sideWeight="0.22087745" side_tool="true" weight="0.4864407" />
-      <window_info anchor="right" id="Database" order="5" />
+      <window_info anchor="right" id="Ant Build" order="2" weight="0.25" />
+      <window_info id="UI Designer" order="5" />
+      <window_info id="Favorites" order="6" side_tool="true" />
+      <window_info anchor="bottom" id="Terminal" order="9" weight="0.5465368" />
+      <window_info id="Capture Tool" order="8" />
+      <window_info anchor="right" id="Capture Analysis" order="5" />
+      <window_info anchor="right" id="Commander" internal_type="SLIDING" order="1" type="SLIDING" weight="0.4" />
+      <window_info anchor="bottom" id="Event Log" order="17" sideWeight="0.5010661" side_tool="true" weight="0.50108224" />
+      <window_info anchor="bottom" id="Messages" order="10" weight="0.32827735" />
+      <window_info anchor="bottom" id="TODO" order="6" weight="0.32936078" />
+      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="3" weight="0.25" />
+      <window_info anchor="bottom" id="Problems" order="16" weight="0.32827735" />
+      <window_info anchor="bottom" id="Java Enterprise" order="12" weight="0.32900432" />
+      <window_info anchor="bottom" id="Database Changes" order="11" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Version Control" order="14" sideWeight="0.49946696" weight="0.5557963" />
+      <window_info anchor="right" id="Maven Projects" order="4" weight="0.32995737" />
+      <window_info anchor="bottom" id="JRebel Executor" order="13" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.18869936" />
+      <window_info anchor="bottom" id="JRebel Console" order="15" sideWeight="0.50373137" side_tool="true" weight="0.44420367" />
+      <window_info anchor="right" id="Database" order="6" weight="0.32995737" />
       <window_info anchor="bottom" id="Message" order="0" />
-      <window_info id="Web" order="8" sideWeight="0.5005549" side_tool="true" weight="0.25" />
-      <window_info anchor="right" id="Palette&#9;" order="6" />
-      <window_info anchor="right" id="Theme Preview" order="9" />
-      <window_info id="Structure" order="1" sideWeight="0.5016648" side_tool="true" weight="0.25746268" />
+      <window_info id="Web" order="7" side_tool="true" />
+      <window_info anchor="right" id="Palette&#9;" order="7" />
+      <window_info anchor="right" id="Theme Preview" order="8" />
+      <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
-      <window_info anchor="bottom" id="Find" order="1" />
-      <window_info anchor="right" id="Bean Validation" order="7" weight="0.32995737" />
-      <window_info anchor="bottom" id="Debug" order="3" sideWeight="0.77912253" weight="0.44067797" />
+      <window_info anchor="right" id="Coverage" order="0" side_tool="true" weight="0.32995737" />
+      <window_info anchor="bottom" id="Find" order="1" weight="0.32827735" />
+      <window_info anchor="right" id="Bean Validation" order="9" />
+      <window_info anchor="bottom" id="Debug" order="3" weight="0.58829904" />
     </layout-to-restore>
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="1" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="RECENTLY_FILTERED_USER_GROUPS">
+                <collection />
+              </option>
+              <option name="RECENTLY_FILTERED_BRANCH_GROUPS">
+                <collection />
+              </option>
+              <option name="COLUMN_ORDER">
+                <list>
+                  <option value="0" />
+                  <option value="1" />
+                  <option value="2" />
+                  <option value="3" />
+                </list>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsContentAnnotationSettings">
     <option name="myLimit" value="2678400000" />
   </component>
   <component name="VcsManagerConfiguration">
-    <ignored-roots>
-      <path value="$PROJECT_DIR$/baobao-charge" />
-    </ignored-roots>
+    <MESSAGE value="fix bug 闲时忙时计算" />
+    <MESSAGE value="新增充电柜整柜查询" />
+    <MESSAGE value="优化订单异常情况记录，" />
+    <MESSAGE value="fix bug 缓存仓门状态" />
+    <MESSAGE value="fix bug 查询指令下发后，上报仓门信息缓存到redis" />
+    <MESSAGE value="fix bug 更新查询指令到数据库" />
+    <MESSAGE value="fix bug 修改下发指令为当前订单号" />
+    <MESSAGE value="fix bug 后台结束订单" />
+    <MESSAGE value="fix bug 后台手动结束订单，从使用中变为订单完成" />
+    <MESSAGE value="fix bug 订单完成，开门成功，更新仓门状态为可用" />
+    <MESSAGE value="fix bug 小程序端获取订单仓门状态" />
+    <MESSAGE value="fix bug 去除后台退款设置支付时间" />
+    <MESSAGE value="fix bug 仓门打开提示" />
+    <MESSAGE value="fix bug 增加仓门关闭状态，增加更新订单完成时候数据更新方法" />
+    <MESSAGE value="fix bug 清理上一次订单控制状态" />
+    <MESSAGE value="fix bug 增加柜子锁定" />
+    <MESSAGE value="临时去除业务柜子锁状态，测试柜子多人下单" />
+    <MESSAGE value="fix bug 构建" />
+    <MESSAGE value="fix bug" />
+    <MESSAGE value="fix bug 设备占用提示" />
+    <MESSAGE value="fix bug 更新设备使用状态" />
+    <MESSAGE value="fix bug 订单列表租借地点信息" />
+    <MESSAGE value="fix bug 订单列表租借详情" />
+    <MESSAGE value="fix bug 上报空仓" />
+    <MESSAGE value="fix bug 订单异常处理，开门失败更新信息" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix bug 订单异常处理，开门失败更新信息" />
+    <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
+    <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
-      <option name="time" value="6" />
+      <option name="time" value="23" />
     </breakpoint-manager>
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/util/GizwitsUtil.java">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlStateRCParam.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1140">
-          <caret line="70" column="33" selection-start-line="70" selection-start-column="33" selection-end-line="70" selection-end-column="33" />
+        <state relative-caret-position="175">
+          <caret line="8" column="31" selection-start-line="8" selection-start-column="31" selection-end-line="8" selection-end-column="31" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/application.yml">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/DeviceStatusKvHandler.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="228">
-          <caret line="12" column="28" lean-forward="true" selection-start-line="12" selection-start-column="28" selection-end-line="12" selection-end-column="28" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-job/src/main/resources/application.yml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="133">
-          <caret line="7" column="23" selection-start-line="7" selection-start-column="23" selection-end-line="7" selection-end-column="23" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/application.yml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="133">
-          <caret line="7" column="23" selection-start-line="7" selection-start-column="23" selection-end-line="7" selection-end-column="23" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="jar://$MAVEN_REPOSITORY$/com/gizwits/gizwits-boot/1.3/gizwits-boot-1.3.jar!/com/gizwits/boot/sys/entity/SysUserExt.class">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="386">
-          <caret line="207" column="28" selection-start-line="207" selection-start-column="16" selection-end-line="207" selection-end-column="28" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/test/java/com/gizwits/boot/gen/BasicTest.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="266">
-          <caret line="18" column="5" lean-forward="true" selection-start-line="18" selection-start-column="5" selection-end-line="18" selection-end-column="5" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/test/java/com/gizwits/lease/test/StatTests.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-2356">
-          <caret line="52" column="14" lean-forward="true" selection-start-line="52" selection-start-column="14" selection-end-line="52" selection-end-column="14" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/test/java/com/gizwits/lease/test/SysUserTests.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="399">
-          <caret line="42" column="44" lean-forward="true" selection-start-line="42" selection-start-column="44" selection-end-line="42" selection-end-column="44" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/test/java/com/gizwits/lease/SysUserTests.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="304">
-          <caret line="37" lean-forward="true" selection-start-line="37" selection-end-line="37" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/trade/service/TradeWeixinService.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="253">
-          <caret line="45" column="14" lean-forward="true" selection-start-line="45" selection-start-column="14" selection-end-line="45" selection-end-column="14" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-dao/src/main/resources/mapper/OrderChargeByTimeMapper.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="627">
-          <caret line="33" column="4" selection-start-line="33" selection-start-column="4" selection-end-line="33" selection-end-column="4" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-dao/src/main/java/com/gizwits/lease/order/dao/OrderChargeByTimeDao.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="266">
-          <caret line="17" column="22" selection-start-line="17" selection-start-column="22" selection-end-line="17" selection-end-column="22" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderChargeByTimeServiceImpl.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="475">
-          <caret line="36" column="48" selection-start-line="36" selection-start-column="48" selection-end-line="36" selection-end-column="48" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/OrderChargeByTimeService.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="285">
-          <caret line="17" column="22" selection-start-line="17" selection-start-column="22" selection-end-line="17" selection-end-column="22" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/config/CommonSystemConfig.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="4450">
-          <caret line="256" column="34" lean-forward="true" selection-start-line="256" selection-start-column="34" selection-end-line="256" selection-end-column="34" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/enums/MessageType.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="418">
-          <caret line="26" column="34" lean-forward="true" selection-start-line="26" selection-start-column="34" selection-end-line="26" selection-end-column="34" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/config/RedisCacheConfig.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="247">
-          <caret line="24" column="13" selection-start-line="24" selection-start-column="13" selection-end-line="24" selection-end-column="13" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/PrePayDto.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="133">
-          <caret line="7" column="22" selection-start-line="7" selection-start-column="13" selection-end-line="7" selection-end-column="22" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/entity/OrderExtByQuantity.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="341">
-          <caret line="96" column="16" selection-start-line="96" selection-start-column="16" selection-end-line="96" selection-end-column="16" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/controller/BoliweiController.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="361">
-          <caret line="46" column="33" lean-forward="true" selection-start-line="46" selection-start-column="33" selection-end-line="46" selection-end-column="33" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiHeartACParam.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="247">
-          <caret line="17" column="20" selection-start-line="17" selection-start-column="20" selection-end-line="17" selection-end-column="20" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/DeviceCharge.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="298">
-          <caret line="232" column="19" selection-start-line="232" selection-start-column="19" selection-end-line="232" selection-end-column="19" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/BoliweiCabinetHandler.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="418">
-          <caret line="243" lean-forward="true" selection-start-line="243" selection-end-line="243" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceChargeServiceImpl.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="361">
-          <caret line="90" column="24" selection-start-line="90" selection-start-column="24" selection-end-line="90" selection-end-column="24" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/exceptions/LeaseExceEnums.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="303">
-          <caret line="281" column="4" selection-start-line="281" selection-start-column="4" selection-end-line="281" selection-end-column="4" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/redis/RedisService.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="291">
-          <caret line="792" column="22" selection-start-line="792" selection-start-column="22" selection-end-line="792" selection-end-column="22" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/DeviceChargeService.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="323">
-          <caret line="36" column="41" selection-start-line="36" selection-start-column="17" selection-end-line="36" selection-end-column="41" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/NettyApplication.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="532">
-          <caret line="40" column="1" lean-forward="true" selection-start-line="40" selection-start-column="1" selection-end-line="40" selection-end-column="1" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/event/WxPayCallbackEvent.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="323">
-          <caret line="18" column="21" selection-start-line="18" selection-start-column="21" selection-end-line="18" selection-end-column="21" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/Device.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="329">
-          <caret line="551" column="5" lean-forward="true" selection-start-line="551" selection-start-column="5" selection-end-line="551" selection-end-column="5" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCabinetProtocol.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="507">
-          <caret line="46" column="34" lean-forward="true" selection-start-line="46" selection-start-column="34" selection-end-line="46" selection-end-column="34" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/WeixinPayController.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="114">
-          <caret line="27" column="31" lean-forward="true" selection-start-line="27" selection-start-column="31" selection-end-line="27" selection-end-column="31" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/entity/OrderBase.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="379">
-          <caret line="499" column="5" lean-forward="true" selection-start-line="499" selection-start-column="5" selection-end-line="499" selection-end-column="5" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/dto/DeviceForDetailDto.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-893">
-          <caret line="21" column="13" selection-start-line="21" selection-start-column="13" selection-end-line="21" selection-end-column="13" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/dto/DoorsDetailDto.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="678">
-          <caret line="72" selection-start-line="72" selection-end-line="72" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/DeviceService.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="4864">
-          <caret line="275" selection-start-line="275" selection-end-line="275" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/device/entity/dto/DoorsAllDetailDto.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="456">
-          <caret line="30" column="44" selection-start-line="30" selection-start-column="44" selection-end-line="30" selection-end-column="44" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceServiceImpl.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="14364">
-          <caret line="828" column="55" selection-start-line="828" selection-start-column="55" selection-end-line="828" selection-end-column="55" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/trade/service/impl/TradeWeixinServiceImpl.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="9120">
-          <caret line="556" column="41" selection-start-line="556" selection-start-column="41" selection-end-line="556" selection-end-column="41" />
+        <state relative-caret-position="1590">
+          <caret line="139" column="59" selection-start-line="139" selection-start-column="49" selection-end-line="139" selection-end-column="59" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/OrderBaseService.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="2527">
-          <caret line="167" selection-start-line="167" selection-end-line="167" />
+        <state relative-caret-position="3675">
+          <caret line="183" column="13" selection-start-line="183" selection-start-column="13" selection-end-line="183" selection-end-column="13" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderBaseServiceImpl.java">
+    <entry file="jar://$MAVEN_REPOSITORY$/io/swagger/swagger-annotations/1.5.10/swagger-annotations-1.5.10-sources.jar!/io/swagger/annotations/ApiOperation.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="9937">
-          <caret line="617" column="58" selection-start-line="617" selection-start-column="8" selection-end-line="617" selection-end-column="58" />
+        <state relative-caret-position="-3080">
+          <caret line="31" column="18" selection-start-line="31" selection-start-column="18" selection-end-line="31" selection-end-column="18" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/listener/WxPayCallbackListener.java">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/version/web/AppVersionController.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="950">
-          <caret line="95" selection-start-line="95" selection-end-line="95" />
+        <state relative-caret-position="-480">
+          <caret line="34" column="13" selection-start-line="34" selection-start-column="13" selection-end-line="34" selection-end-column="13" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/product/web/ProductController.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="817">
-          <caret line="94" column="54" selection-start-line="94" selection-start-column="54" selection-end-line="94" selection-end-column="54" />
+        <state relative-caret-position="298">
+          <caret line="41" column="13" selection-start-line="41" selection-start-column="13" selection-end-line="41" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/event/RemoteControlEvent.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="200">
+          <caret line="11" column="19" selection-start-line="11" selection-start-column="19" selection-end-line="11" selection-end-column="19" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="jar://$MAVEN_REPOSITORY$/org/springframework/spring-context/4.3.4.RELEASE/spring-context-4.3.4.RELEASE-sources.jar!/org/springframework/context/ApplicationEventPublisher.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="394">
+          <caret line="39" column="9" selection-start-line="39" selection-start-column="9" selection-end-line="39" selection-end-column="9" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/common/version/VersionAop.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="250">
+          <caret line="29" column="20" selection-start-line="29" selection-start-column="20" selection-end-line="29" selection-end-column="20" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="jar://$MAVEN_REPOSITORY$/org/springframework/data/spring-data-redis/1.7.5.RELEASE/spring-data-redis-1.7.5.RELEASE-sources.jar!/org/springframework/data/redis/core/DefaultValueOperations.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="298">
+          <caret line="177" column="19" selection-start-line="177" selection-start-column="16" selection-end-line="177" selection-end-column="19" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="jar://$MAVEN_REPOSITORY$/org/springframework/data/spring-data-redis/1.7.5.RELEASE/spring-data-redis-1.7.5.RELEASE-sources.jar!/org/springframework/data/redis/core/DefaultHashOperations.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="298">
+          <caret line="164" column="16" selection-start-line="164" selection-start-column="16" selection-end-line="164" selection-end-column="16" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/test/resources/application.yml">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-app/pom.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="645">
+          <caret line="36" column="20" selection-start-line="36" selection-start-column="16" selection-end-line="36" selection-end-column="20" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/pom.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-2475" />
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/pack.sh">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="25">
+          <caret line="1" column="47" selection-start-line="1" selection-start-column="44" selection-end-line="1" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/pom.xml">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-app/src/main/resources/application.yml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="75">
+          <caret line="3" column="36" selection-start-line="3" selection-start-column="36" selection-end-line="3" selection-end-column="36" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/application.yml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-2550">
+          <caret line="3" column="36" selection-start-line="3" selection-start-column="36" selection-end-line="3" selection-end-column="36" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCabinetProtocol.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="150">
+          <caret line="34" column="47" selection-start-line="34" selection-start-column="31" selection-end-line="34" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlACParam.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="375">
+          <caret line="15" selection-start-line="15" selection-end-line="15" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/exceptions/LeaseExceEnums.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="4625">
+          <caret line="185" selection-start-line="185" selection-end-line="185" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/redis/RedisService.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="90">
+          <caret line="450" column="38" selection-start-line="450" selection-start-column="16" selection-end-line="450" selection-end-column="38" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlRCParam.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="150">
+          <caret line="6" column="13" selection-start-line="6" selection-start-column="13" selection-end-line="6" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/xls/AbstractDataImport.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-2977">
+          <caret line="186" column="36" selection-start-line="186" selection-start-column="16" selection-end-line="186" selection-end-column="36" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/constant/DeviceStatus.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="100">
+          <caret line="8" column="24" selection-start-line="8" selection-start-column="12" selection-end-line="8" selection-end-column="24" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="jar://$MAVEN_REPOSITORY$/org/springframework/spring-tx/4.2.8.RELEASE/spring-tx-4.2.8.RELEASE-sources.jar!/org/springframework/transaction/annotation/Propagation.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="298">
+          <caret line="36" column="4" selection-start-line="36" selection-start-column="4" selection-end-line="36" selection-end-column="4" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceImportServiceImpl.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="110">
+          <caret line="72" column="60" lean-forward="true" selection-start-line="72" selection-start-column="60" selection-end-line="72" selection-end-column="60" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/DeviceImportService.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="223">
+          <caret line="22" column="27" lean-forward="true" selection-start-line="22" selection-start-column="27" selection-end-line="22" selection-end-column="27" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/xls/bean/DataImportResult.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="290">
+          <caret line="19" column="11" selection-start-line="19" selection-start-column="11" selection-end-line="19" selection-end-column="11" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/exceptions/LeaseException.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="225">
+          <caret line="9" selection-start-line="9" selection-end-line="9" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/device/web/DeviceExtCabinetController.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="290">
+          <caret line="55" column="47" lean-forward="true" selection-start-line="55" selection-start-column="47" selection-end-line="55" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-common/src/main/java/com/gizwits/lease/constant/DeviceWorkStatus.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="201">
+          <caret line="16" column="8" selection-start-line="16" selection-start-column="8" selection-end-line="16" selection-end-column="8" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/PushEventRouter.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-1780">
+          <caret line="47" column="33" selection-start-line="47" selection-start-column="33" selection-end-line="47" selection-end-column="33" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/OrderController.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="684">
-          <caret line="411" lean-forward="true" selection-start-line="411" selection-end-line="411" />
+        <state relative-caret-position="344">
+          <caret line="189" column="46" selection-start-line="189" selection-start-column="46" selection-end-line="189" selection-end-column="46" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-app/src/main/resources/application.yml">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceChargeServiceImpl.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="398">
-          <caret line="27" column="7" lean-forward="true" selection-start-line="27" selection-start-column="7" selection-end-line="27" selection-end-column="7" />
+        <state relative-caret-position="595">
+          <caret line="110" column="72" lean-forward="true" selection-start-line="110" selection-start-column="7" selection-end-line="110" selection-end-column="72" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/pom.xml">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-dao/src/main/resources/mapper/OrderBaseMapper.xml">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="303">
-          <caret line="57" column="27" selection-start-line="57" selection-start-column="27" selection-end-line="57" selection-end-column="27" />
+        <state relative-caret-position="498">
+          <caret line="140" column="48" selection-start-line="140" selection-start-column="48" selection-end-line="140" selection-end-column="48" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-app/src/main/java/com/gizwits/lease/app/web/DeviceController.java">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/OrderListDto.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="298">
-          <caret line="174" column="56" lean-forward="true" selection-start-line="174" selection-start-column="56" selection-end-line="174" selection-end-column="56" />
+        <state relative-caret-position="200">
+          <caret line="8" column="13" selection-start-line="8" selection-start-column="13" selection-end-line="8" selection-end-column="13" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/DeviceExtCabinetService.java">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/user/service/impl/UserServiceImpl.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="513">
-          <caret line="31" column="24" selection-start-line="31" selection-start-column="24" selection-end-line="31" selection-end-column="24" />
+        <state relative-caret-position="22225">
+          <caret line="950" column="16" selection-start-line="950" selection-start-column="16" selection-end-line="950" selection-end-column="16" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/DeviceExtCabinetServiceImpl.java">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderBaseServiceImpl.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="298">
-          <caret line="73" column="30" selection-start-line="73" selection-start-column="30" selection-end-line="73" selection-end-column="30" />
+        <state relative-caret-position="18625">
+          <caret line="844" column="53" selection-start-line="844" selection-start-column="53" selection-end-line="844" selection-end-column="53" />
+          <folding>
+            <element signature="e#23850#23851#0" expanded="true" />
+            <element signature="e#23892#23893#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/DeviceChargeCabinetDoorService.java">
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/java/com/gizwits/lease/order/web/OrderBaseController.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="475">
-          <caret line="29" lean-forward="true" selection-start-line="29" selection-end-line="29" />
+        <state relative-caret-position="2125">
+          <caret line="126" column="67" selection-start-line="126" selection-start-column="67" selection-end-line="126" selection-end-column="67" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/OrderBaseListDto.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="525">
+          <caret line="71" column="7" selection-start-line="71" selection-start-column="7" selection-end-line="71" selection-end-column="7" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/OrderAppDetailDto.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="125">
+          <caret line="5" column="53" selection-start-line="5" selection-start-column="39" selection-end-line="5" selection-end-column="53" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-model/src/main/java/com/gizwits/lease/order/dto/OrderDetailDto.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="275">
+          <caret line="18" column="21" lean-forward="true" selection-start-line="18" selection-start-column="21" selection-end-line="18" selection-end-column="21" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/device/service/impl/DeviceChargeCabinetDoorServiceImpl.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="729">
-          <caret line="68" lean-forward="true" selection-start-line="68" selection-end-line="68" />
+        <state relative-caret-position="575">
+          <caret line="37" column="35" selection-start-line="37" selection-start-column="35" selection-end-line="37" selection-end-column="35" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/util/DeviceControlAPI.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="875">
+          <caret line="60" column="25" selection-start-line="60" selection-start-column="25" selection-end-line="60" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/DeviceExtCabinetServiceImpl.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="68">
+          <caret line="99" column="33" selection-start-line="99" selection-start-column="33" selection-end-line="99" selection-end-column="33" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-job/src/main/resources/application.yml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="300">
+          <caret line="21" column="21" lean-forward="true" selection-start-line="21" selection-start-column="21" selection-end-line="21" selection-end-column="21" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/resources/application.yml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-250">
+          <caret line="5" selection-start-line="5" selection-end-line="6" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/order/service/impl/OrderDataFlowServiceImpl.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="695">
+          <caret line="56" column="17" selection-start-line="56" selection-start-column="17" selection-end-line="56" selection-end-column="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/BoliweiCabinetHandler.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="290">
+          <caret line="440" column="45" lean-forward="true" selection-start-line="440" selection-start-column="45" selection-end-line="440" selection-end-column="45" />
+          <folding>
+            <element signature="imports" expanded="true" />
+            <element signature="method#handleHeartA#0;class#BoliweiCabinetHandler#0" />
+            <element signature="method#handleHeartAC#0;class#BoliweiCabinetHandler#0" />
+            <element signature="method#handleCtrlR#0;class#BoliweiCabinetHandler#0" />
+            <element signature="method#handleCtrlRC#0;class#BoliweiCabinetHandler#0" />
+            <element signature="method#handleCtrlStateR#0;class#BoliweiCabinetHandler#0" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="490">
+          <caret line="640" column="40" lean-forward="true" selection-start-line="638" selection-start-column="12" selection-end-line="640" selection-end-column="40" />
+          <folding>
+            <element signature="e#24197#25974#0" />
+          </folding>
         </state>
       </provider>
     </entry>
@@ -1025,11 +1714,11 @@
       <state key="ArtifactsStructureConfigurable.UI">
         <settings>
           <artifact-editor />
-          <last-edited>gizwits-lease-app:war exploded</last-edited>
+          <last-edited>gizwits-lease-app:war</last-edited>
           <splitter-proportions>
             <option name="proportions">
               <list>
-                <option value="0.48137802" />
+                <option value="0.2" />
                 <option value="0.5" />
               </list>
             </option>
@@ -1038,11 +1727,11 @@
       </state>
       <state key="FacetStructureConfigurable.UI">
         <settings>
-          <last-edited>Spring (gizwits-lease-backend)|Spring</last-edited>
+          <last-edited>Spring</last-edited>
           <splitter-proportions>
             <option name="proportions">
               <list>
-                <option value="0.48137802" />
+                <option value="0.2" />
               </list>
             </option>
           </splitter-proportions>
@@ -1053,7 +1742,7 @@
           <splitter-proportions>
             <option name="proportions">
               <list>
-                <option value="0.48137802" />
+                <option value="0.2" />
               </list>
             </option>
           </splitter-proportions>
@@ -1061,32 +1750,7 @@
       </state>
       <state key="JdkListConfigurable.UI">
         <settings>
-          <last-edited>1.8</last-edited>
-          <splitter-proportions>
-            <option name="proportions">
-              <list>
-                <option value="0.48137802" />
-              </list>
-            </option>
-          </splitter-proportions>
-        </settings>
-      </state>
-      <state key="ModuleStructureConfigurable.UI">
-        <settings>
-          <last-edited>gizwits-lease-model</last-edited>
-          <splitter-proportions>
-            <option name="proportions">
-              <list>
-                <option value="0.48137802" />
-                <option value="0.6" />
-              </list>
-            </option>
-          </splitter-proportions>
-        </settings>
-      </state>
-      <state key="ProjectJDKs.UI">
-        <settings>
-          <last-edited>1.8</last-edited>
+          <last-edited>jdk1.8</last-edited>
           <splitter-proportions>
             <option name="proportions">
               <list>
@@ -1096,24 +1760,26 @@
           </splitter-proportions>
         </settings>
       </state>
-      <state key="ProjectLibrariesConfigurable.UI">
+      <state key="ModuleStructureConfigurable.UI">
         <settings>
-          <last-edited>Maven: org.springframework.boot:spring-boot-starter-tomcat:1.5.3.RELEASE</last-edited>
+          <last-edited>gizwits-lease-service</last-edited>
           <splitter-proportions>
             <option name="proportions">
               <list>
-                <option value="0.48137802" />
+                <option value="0.2" />
+                <option value="0.6" />
               </list>
             </option>
           </splitter-proportions>
         </settings>
       </state>
-      <state key="ScopeChooserConfigurable.UI">
+      <state key="ProjectLibrariesConfigurable.UI">
         <settings>
+          <last-edited>Maven: ch.qos.logback:logback-classic:1.1.7</last-edited>
           <splitter-proportions>
             <option name="proportions">
               <list>
-                <option value="0.44692737" />
+                <option value="0.2" />
               </list>
             </option>
           </splitter-proportions>

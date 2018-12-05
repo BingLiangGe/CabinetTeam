@@ -11,6 +11,8 @@
         <result column="btype" property="btype"/>
         <result column="tm" property="tm"/>
         <result column="can_use" property="canUse"/>
+        <result column="gate_stat" property="gateStat"/>
+        <result column="charge_stat" property="chargeStat"/>
         <result column="info" property="info"/>
         <result column="status" property="status"/>
 
@@ -18,19 +20,33 @@
 
     <!-- 更新心跳包的信息 这里utime 不知道为什么没更新 -->
     <update id="updateHeartInfoBySnoAndIdx">
-		UPDATE device_charge_cabinet_door SET btype = #{btype}, tm = #{tm}, info = #{info}, utime = now() WHERE sno = #{sno} AND idx =  #{idx}
+		UPDATE device_charge_cabinet_door SET btype = #{btype}, tm = #{tm}, info = #{info}, utime = now(),charge_stat=#{chargeStat},gate_stat=#{gateStat} WHERE sno = #{sno} AND idx =  #{idx}
 	</update>
 
-    <!-- 查詢整柜信息 -->
+    <!-- 插入整柜信息 -->
     <update id="insertHeartInfoBySnoAndIdx">
-		INSERT INTO device_charge_cabinet_door (sno,idx,tm,btype,can_use,info,status,ctime,utime)
-		VALUES (#{sno}, #{idx}, #{tm}, #{btype},1, #{info}, 0, now(), now())
+		INSERT INTO device_charge_cabinet_door (sno,idx,tm,btype,can_use,info,status,ctime,utime,gate_stat,charge_stat)
+		VALUES (#{sno}, #{idx}, #{tm}, #{btype},1, #{info}, 0, now(), now(),#{gateStat},#{chargeStat})
 	</update>
 
     <!-- 更新柜子canUse状态-->
     <update id="updateCanuseStatus">
 		UPDATE device_charge_cabinet_door SET can_use = #{canUse}, utime = now() WHERE sno = #{sno} AND idx =  #{idx}
 	</update>
-
-
+    <!-- 订单完成，仓门打开成功，则更新数据信息-->
+    <update id="updateDoorFinshInfo">
+		UPDATE device_charge_cabinet_door SET can_use = #{canUse},tm=#{tm}, utime = now() WHERE sno = #{sno} AND idx =  #{idx}
+	</update>
+    <!--获取充电柜使用中的总数-->
+    <select id="getCabinetDoorUsingCount" resultType="java.lang.Integer">
+        select count(*) from device_charge_cabinet_door where sno = #{sno} and can_use=0 and status=0
+    </select>
+    <!--获取充电柜空闲的总数-->
+    <select id="getCabinetDoorEmptyCount" resultType="java.lang.Integer">
+        select count(*) from device_charge_cabinet_door where sno = #{sno} and can_use=1 and status=0
+    </select>
+    <!--获取充电柜空闲的总数-->
+    <select id="getCabinetDoorCount" resultType="java.lang.Integer">
+        select count(*) from device_charge_cabinet_door where sno = #{sno} and status=0
+    </select>
 </mapper>

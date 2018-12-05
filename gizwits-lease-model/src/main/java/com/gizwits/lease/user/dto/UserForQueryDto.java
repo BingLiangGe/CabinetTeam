@@ -16,6 +16,11 @@ import com.gizwits.boot.base.Constants;
  */
 public class UserForQueryDto {
 
+    /**
+     * 用户id
+     */
+    private Integer id;
+
     @Query(field = "u.nickname", operator = Query.Operator.like)
     private String nickname;
 
@@ -64,6 +69,14 @@ public class UserForQueryDto {
 
     @JsonIgnore
     private int end;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
     public String getUserName() {
         return userName;

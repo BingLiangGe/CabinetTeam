@@ -12,6 +12,7 @@ public class BoliweiCtrlACParam {
 	public static final String CTRL_TYPE_CHARGE = "charge";		//充电指令
 	public static final String CTRL_TYPE_FINISH = "finish";		//结束充电
 	public static final String CTRL_TYPE_KEEPON = "keepon"; 	//继续充电
+    public static final String CTRL_TYPE_USED = "used";        // 同一个仓，20秒内多次指令
 
 	public static final String CTRL_TYPE_OPEN = "open";			//开柜门
 

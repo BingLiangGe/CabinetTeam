@@ -58,6 +58,9 @@ public class RedisService {
     private static final int LOCK_FORCE_CLEAR_TIME_MINUTE = 10;
 
     private final static String CURRENT_ONLINE_STATUS_PREFIX = "_CURRENT_ONLINE_STATUS_";
+
+    private final static String CURRENT_CABINET_STATUS_PREFIX = "_CURRENT_CABINET_STATUS_";//柜子当前是否忙状态
+
     private final static String CURRENT_DATA_STATUS_PREFIX = "_CURRENT_DATA_STATUS_";
     private final static String ORDER_STATUS_PREFIX = "_ORDER_STATUS_";
     private final static String PRODUCT_DATA_PREFIX = "_PRODUCT_DATA_";
@@ -68,7 +71,9 @@ public class RedisService {
     private final static String JSAPI_TICKET_PREFIX = "_JSAPI_TICKET_";
     private final static String GIZWITS_ACCESS_TOKEN_PREFIX = "_GIZWITS_ACCESS_TOKEN_PREFIX_";
     private final static String GIZWITS_USER_TOKEN_PREFIX = "_GIZWITS_USER_TOKEN_PREFIX_";//机智云UserToken
+
     private final static String DEVICE_LOCK_BY_ORDER = "_DEVICE_LOCK_BY_ORDER_";//用户下单锁定设备,防止其他人下单
+
     private final static String DEVICE_CONTROL_COMMAND_PREFIX = "_DEVICE_CONTROL_COMMAND_PREFIX_";//用户通过后台下发指令时,如果设备离线,暂时缓存下发的指令,等设备上线的时候立刻下发指令
     private final static String PRODUCT_STATUS_COMMAND_PREFIX = "_PRODUCT_STATUS_COMMAND_PREFIX_";//产品状态指令
     private final static String PRODUCT_MONIT_DATAPOINT_PREFIX = "_PRODUCT_MONIT_DATAPOINT_PREFIX_";//产品要监控变动的数据点
@@ -91,6 +96,10 @@ public class RedisService {
     private static final String BOLIWEI_CTRL_STATE = "BOLIWEI_CTRL_STATE_"; // 博力威指令执行状态
     private static final String BOLIWEI_OPEN_DOOR = "BOLIWEI_OPEN_DOOR"; // 博力威开的门对应的用户（用于关门后，设备上报后找到对应的用户id）
     private static final String BOLIWEI_OPEN_DOOR_USER_FLAG = "BOLIWEI_OPEN_DOOR_USER_FLAG"; // 博力威用户开门标记（防止同一个用户开两个门）
+
+    private static final String BOLIWEI_FAULT_DOOR_OP_CONFIG_R = "FAULT_DOOR_OP_CONFIG_R";//设置故障仓缓存
+    private static final String BOLIWEI_DOOR = "BOLIWEI_DOOR"; // 博力威的门
+    private static final String ORDER_CHARGE_DOOR = "ORDER_CHARGE_DOOR"; // 充电柜仓门
 
     /**
      * 手机验证码
@@ -436,6 +445,43 @@ public class RedisService {
         }
         return false;
     }
+    /*****************************************************************/
+    /************* 用户请求会将设备状态变更一段时间 by:fuzball  **********/
+    /*****************************************************************/
+    public void cacheChargeCabinetLock(String deviceId, Long lockSeconds) {
+        if (StringUtils.isEmpty(deviceId) || lockSeconds == null) {
+            return;
+        }
+        redisTemplate.opsForValue().set(CURRENT_CABINET_STATUS_PREFIX + deviceId, deviceId, lockSeconds, TimeUnit.SECONDS);
+
+    }
+
+    public Boolean containChargeCabinetStatus(String deviceId) {
+        if (StringUtils.isEmpty(deviceId))
+            return false;
+        return redisTemplate.opsForValue().get(CURRENT_CABINET_STATUS_PREFIX + deviceId) != null;
+    }
+
+    public String getChargeCabinetLock(String deviceId) {
+        if (StringUtils.isEmpty(deviceId))
+            return null;
+        if (redisTemplate.opsForValue().get(deviceId) != null) {
+            return redisTemplate.opsForValue().get(CURRENT_CABINET_STATUS_PREFIX + deviceId).toString();
+        }
+        return null;
+    }
+
+    public boolean removeChargeCabinetLock(String deviceId) {
+        if (StringUtils.isEmpty(deviceId))
+            return false;
+        if (redisTemplate.opsForValue().get(CURRENT_CABINET_STATUS_PREFIX + deviceId) != null) {
+            redisTemplate.delete(CURRENT_CABINET_STATUS_PREFIX + deviceId);
+            return true;
+        }
+        return false;
+    }
+
+
 
 
     /*****************************************************************/
@@ -958,6 +1004,32 @@ public class RedisService {
         return JSONObject.parseObject(json);
     }
 
+    /**
+     * @return
+     * @Author fuzball
+     * @Description 缓存订单仓门信息
+     * @Date 2018/11/26 15:53
+     * @Param
+     **/
+    public void cacheChargeOrderCabinetCtrlState(String orderNo, JSONObject jsonObject) {
+        redisTemplate.opsForValue().set(ORDER_CHARGE_DOOR + orderNo, jsonObject.toJSONString(), 120L, TimeUnit.SECONDS);
+    }
+
+    /**
+     * @return
+     * @Author fuzball
+     * @Description 获取缓存的订单仓门信息
+     * @Date 2018/11/26 15:53
+     * @Param
+     **/
+    public JSONObject getChargeOrderCabinetCtrlState(String orderNo) {
+        String json = (String) redisTemplate.opsForValue().get(ORDER_CHARGE_DOOR + orderNo);
+        if (StringUtils.isEmpty(json)) {
+            return null;
+        }
+        return JSONObject.parseObject(json);
+    }
+
     public void cacheBoliweiCabinetCtrlState(String orderNo, JSONObject jsonObject) {
         redisTemplate.opsForValue().set(BOLIWEI_CTRL_STATE + orderNo, jsonObject.toJSONString(), 600L, TimeUnit.SECONDS);
     }
@@ -990,6 +1062,7 @@ public class RedisService {
             redisTemplate.opsForHash().delete(BOLIWEI_OPEN_DOOR_USER_FLAG, userId);
         }
     }
+
 
     /**
      * 锁
@@ -1129,4 +1202,47 @@ public class RedisService {
     public String generateLockId(Class objectClass, Object objectId){
         return objectClass.getSimpleName() + "_" + objectId.toString();
     }
+
+    /**
+     * 故障仓门禁用启用状态回应结果缓存
+     *
+     * @param mac
+     * @param doorIndex
+     * @param EnableStatus
+     */
+    public void cacheFaultDoorOpConfigRCommand(String mac, Integer doorIndex, Integer EnableStatus) {
+        if (StringUtils.isEmpty(mac) || Objects.isNull(doorIndex) || Objects.isNull(EnableStatus)) {
+            return;
+        }
+        redisTemplate.opsForHash().put(BOLIWEI_FAULT_DOOR_OP_CONFIG_R, mac + "_" + doorIndex, EnableStatus);
+    }
+
+    /**
+     * 获取故障仓门禁用启用状态回应结果缓存
+     *
+     * @param mac
+     * @param doorIndex
+     */
+    public Integer getFaultDoorOpConfigRCommand(String mac, Integer doorIndex) {
+        if (StringUtils.isEmpty(mac) || Objects.isNull(doorIndex)) {
+            return null;
+        }
+        Object result = null;
+        result = redisTemplate.opsForHash().get(BOLIWEI_FAULT_DOOR_OP_CONFIG_R, mac + "_" + doorIndex);
+        if (result == null) {
+            return null;
+        }
+        return Integer.valueOf(result.toString());
+    }
+
+    public void cacheDoors(String mac, JSONObject jsonObject) {
+        jsonObject.put("status_time", new Date());
+        redisTemplate.opsForHash().put(BOLIWEI_DOOR, mac, jsonObject.toJSONString());
+    }
+
+    public JSONObject getDoors(String mac) {
+        Object o = redisTemplate.opsForHash().get(BOLIWEI_DOOR, mac);
+        return o == null ? null : JSONObject.parseObject(o.toString());
+    }
+
 }

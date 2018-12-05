@@ -16,6 +16,8 @@ import java.util.Date;
 public class OrderDetailDto implements Serializable{
     private String orderNo;
     private String userName;
+    private String mobile;
+    private String deviceName;
     private String deviceLaunchArea;
     private String deviceMac;
     private Double pay;
@@ -58,6 +60,117 @@ public class OrderDetailDto implements Serializable{
      */
     @ApiModelProperty("归还地点")
     private String returnPlace;
+
+    /**
+     * 当前仓门状态
+     */
+    private Integer gateState;
+    /**
+     * 充电状态
+     */
+    private Integer chargeState;
+    /**
+     * 充电时间
+     */
+    private Double chargeTm;
+    /**
+     * 充电价格
+     */
+    private Double amountCharge;
+    /**
+     * 免费储物开始时间
+     */
+    @JsonFormat(pattern = Constants.DEFAULT_DATE_PATTERN, timezone = "GMT+8")
+    private Date freeStorageStartTime;
+    /**
+     * 免费储物结束时间
+     */
+    @JsonFormat(pattern = Constants.DEFAULT_DATE_PATTERN, timezone = "GMT+8")
+    private Date freeStorageEndTime;
+    /**
+     * 储物时长
+     */
+    private Double storageTime;
+    /**
+     * 储物价格
+     */
+    private Double storageAmount;
+    /**
+     * 仓门编号
+     */
+    private Integer idx;
+
+    public Integer getIdx() {
+        return idx;
+    }
+
+    public void setIdx(Integer idx) {
+        this.idx = idx;
+    }
+
+    public Integer getGateState() {
+        return gateState;
+    }
+
+    public void setGateState(Integer gateState) {
+        this.gateState = gateState;
+    }
+
+    public Integer getChargeState() {
+        return chargeState;
+    }
+
+    public void setChargeState(Integer chargeState) {
+        this.chargeState = chargeState;
+    }
+
+    public Double getChargeTm() {
+        return chargeTm;
+    }
+
+    public void setChargeTm(Double chargeTm) {
+        this.chargeTm = chargeTm;
+    }
+
+    public Double getAmountCharge() {
+        return amountCharge;
+    }
+
+    public void setAmountCharge(Double amountCharge) {
+        this.amountCharge = amountCharge;
+    }
+
+    public Date getFreeStorageStartTime() {
+        return freeStorageStartTime;
+    }
+
+    public void setFreeStorageStartTime(Date freeStorageStartTime) {
+        this.freeStorageStartTime = freeStorageStartTime;
+    }
+
+    public Date getFreeStorageEndTime() {
+        return freeStorageEndTime;
+    }
+
+    public void setFreeStorageEndTime(Date freeStorageEndTime) {
+        this.freeStorageEndTime = freeStorageEndTime;
+    }
+
+    public Double getStorageTime() {
+        return storageTime;
+    }
+
+    public void setStorageTime(Double storageTime) {
+        this.storageTime = storageTime;
+    }
+
+    public Double getStorageAmount() {
+        return storageAmount;
+    }
+
+    public void setStorageAmount(Double storageAmount) {
+        this.storageAmount = storageAmount;
+    }
 
     public String getAbnormalReasonDesc() {
         return abnormalReasonDesc;
@@ -221,5 +334,21 @@ public class OrderDetailDto implements Serializable{
 
     public void setReturnPlace(String returnPlace) {
         this.returnPlace = returnPlace;
+    }
+
+    public String getDeviceName() {
+        return deviceName;
+    }
+
+    public void setDeviceName(String deviceName) {
+        this.deviceName = deviceName;
+    }
+
+    public String getMobile() {
+        return mobile;
+    }
+
+    public void setMobile(String mobile) {
+        this.mobile = mobile;
     }
 }

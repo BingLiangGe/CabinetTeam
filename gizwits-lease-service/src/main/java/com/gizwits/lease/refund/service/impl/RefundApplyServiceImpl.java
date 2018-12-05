@@ -187,7 +187,11 @@ public class RefundApplyServiceImpl extends ServiceImpl<RefundApplyDao, RefundAp
 			info.setRefunder(
 					StringUtils.isBlank(refunder.getNickName()) ? refunder.getUsername() : refunder.getNickName());
 		}
-		info.setPayTime(orderBaseService.selectById(info.getOrderNo()).getPayTime());
+        Date paytime = orderBaseService.selectById(info.getOrderNo()).getPayTime();
+        if (paytime != null) {
+            info.setPayTime(paytime);
+        }
+
 		User user = userService.selectById(refundApply.getUserId());
 		if (!ParamUtil.isNullOrEmptyOrZero(user)) {
 			info.setUserName(user.getNickname());

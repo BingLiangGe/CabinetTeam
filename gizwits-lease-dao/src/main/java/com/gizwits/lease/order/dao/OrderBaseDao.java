@@ -82,4 +82,15 @@ public interface OrderBaseDao extends BaseMapper<OrderBase> {
      * @return
      */
     List<OrderBase> selectDeviceLastOrder(@Param("orderStatusList") List<Integer> orderStatusList, @Param("userId") Integer userId, @Param("snoList") List<String> snoList);
+
+    /**
+     * 查询使用人数
+     *
+     * @param orderStatu
+     * @param sno
+     * @param time
+     * @return
+     */
+    Integer countPeople(@Param("orderStatu") Integer orderStatu, @Param("sno") String sno, @Param("time") String time);
+
 }

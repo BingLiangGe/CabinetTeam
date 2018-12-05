@@ -3,6 +3,7 @@ package com.gizwits.lease.device.service;
 import com.baomidou.mybatisplus.service.IService;
 import com.gizwits.lease.device.entity.DeviceCharge;
 import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
+import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDto;
 
 import java.util.List;
 
@@ -23,7 +24,17 @@ public interface DeviceChargeCabinetDoorService extends IService<DeviceChargeCab
 
     void updateDoorCanuseStatus(String deviceSno, Integer idx, Integer canUse); //更新是否能使用状态
 
+    void updateDoorFinshInfo(String deviceSno, Integer idx, Integer canUse, Integer tm); //订单完成，仓门打开成功，则更新数据信息
     //syh-ver1023
     Integer getEmptyDoorsBySno(String deviceSno);
 
+    /**
+     * 获取充电柜使用中总数
+     *
+     * @param deviceSno
+     * @return
+     */
+    Integer getUsingDoorsBySno(String deviceSno);
+
+    Integer getCountDoorsBySno(String deviceSno);
 }

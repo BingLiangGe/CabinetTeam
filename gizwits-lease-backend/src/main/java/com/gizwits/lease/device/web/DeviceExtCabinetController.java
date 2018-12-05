@@ -5,10 +5,7 @@ import com.gizwits.boot.base.Constants;
 import com.gizwits.boot.base.RequestObject;
 import com.gizwits.boot.base.ResponseObject;
 import com.gizwits.boot.dto.Pageable;
-import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDoorQueryDto;
-import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDto;
-import com.gizwits.lease.device.entity.dto.DeviceExtCabinetQueryDto;
-import com.gizwits.lease.device.entity.dto.DeviceExtCabinetUpdateDto;
+import com.gizwits.lease.device.entity.dto.*;
 import com.gizwits.lease.device.service.DeviceExtCabinetDoorService;
 import com.gizwits.lease.device.service.DeviceImportService;
 import com.gizwits.lease.order.service.DeviceExtCabinetService;
@@ -86,5 +83,29 @@ public class DeviceExtCabinetController extends BaseController {
     public ResponseObject listDoors(@RequestBody @Valid RequestObject<Pageable<DeviceExtCabinetDoorQueryDto>> requestObject) {
         return success(deviceExtCabinetDoorService.list(requestObject.getData()));
     }
+
+    /**
+     * 故障仓设置
+     *
+     * @param requestObject
+     * @return
+     */
+    @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
+    @ApiOperation(value = "设置柜子仓门的启用和禁止状态", notes = "设置柜子仓门的启用和禁止状态", consumes = "application/json")
+    @PostMapping("/setCabinetDoorEnableStatus")
+    public ResponseObject setCabinetDoorEnableStatus(@RequestBody RequestObject<DeviceExtCabinetDoorDto> requestObject) {
+        boolean flag = deviceExtCabinetDoorService.setCabinetDoorEnableStatus(requestObject.getData());
+        return success(flag);
+    }
+
+    @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
+    @ApiOperation(value = "故障仓门列表", notes = "故障仓门列表", consumes = "application/json")
+    @PostMapping("/cabinetDoorFaultList")
+    public ResponseObject cabinetDoorFaultList(@RequestBody @Valid RequestObject<Pageable<DeviceExtCabinetDoorQueryDto>> requestObject) {
+
+        return success(deviceExtCabinetDoorService.cabinetDoorFaultList(requestObject.getData()));
+    }
+
+
 
 }

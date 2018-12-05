@@ -23,7 +23,6 @@ import com.gizwits.lease.product.entity.ProductDataPoint;
 import com.gizwits.lease.product.entity.ProductServiceMode;
 import com.gizwits.lease.product.service.ProductDataPointService;
 import com.gizwits.lease.product.service.ProductServiceModeService;
-import com.sun.tools.javac.resources.version;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
@@ -167,7 +166,7 @@ public class DeviceController extends BaseController {
 
     /* syh 宝保项目 */
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
-    @ApiOperation(value = "电柜详情", consumes = "application/json")
+    @ApiOperation(value = "充电柜电柜详情", consumes = "application/json")
     @PostMapping("/cabinet")
     public ResponseObject<DeviceExtCabinetDto> cabinet(@RequestBody RequestObject<String> requestObject) {
         String version = requestObject.getVersion().toLowerCase();

@@ -2,8 +2,8 @@ package com.gizwits.lease.ohmynoti.handler;
 
 import com.alibaba.fastjson.JSONObject;
 import com.gizwits.lease.ohmynoti.handler.impl.*;
-import com.gizwits.noti.noticlient.bean.res.NotiResPushEvents;
-import com.gizwits.noti.noticlient.bean.res.body.*;
+import com.gizwits.noti.noticlient.bean.resp.NotiRespPushEvents;
+import com.gizwits.noti.noticlient.bean.resp.body.*;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -65,56 +65,56 @@ public class PushEventRouter {
     private void initEventHandlerMap() {
         eventHandlerMap = new ConcurrentHashMap<>(20);
         //无效
-        eventHandlerMap.put(NotiResPushEvents.INVALID.getCode(), invalidPushEventHandler);
+        eventHandlerMap.put(NotiRespPushEvents.INVALID.getCode(), invalidPushEventHandler);
         //设备大文件下载
-        eventHandlerMap.put(NotiResPushEvents.DOWNLOAD.getCode(), json -> {
+        eventHandlerMap.put(NotiRespPushEvents.DOWNLOAD.getCode(), json -> {
             DownloadEventBody data = CommandUtils.parsePushEvent(json, DownloadEventBody.class);
             //log.info("设备下载大文件===>pk:{} did:{} mac:{} url:{}", data.getProductKey(), data.getDid(), data.getMac(), data.getDownloadUrl());
         });
         //设备重置
-        eventHandlerMap.put(NotiResPushEvents.RESET.getCode(), json -> {
-            RestEventBody data = CommandUtils.parsePushEvent(json, RestEventBody.class);
+        eventHandlerMap.put(NotiRespPushEvents.RESET.getCode(), json -> {
+            ResetEventBody data = CommandUtils.parsePushEvent(json, ResetEventBody.class);
             //log.info("设备重置===>pk:{} did:{} mac:{}", data.getProductKey(), data.getDid(), data.getMac());
         });
         //数据点改变
-        eventHandlerMap.put(NotiResPushEvents.DATA_POINTS_CHANGED.getCode(), json -> {
+        eventHandlerMap.put(NotiRespPushEvents.DATA_POINTS_CHANGED.getCode(), json -> {
             DataPointChangedEventBody data = CommandUtils.parsePushEvent(json, DataPointChangedEventBody.class);
             //log.info("设备数据点改变===>pk:{} did:{} mac:{}", data.getProductKey(), data.getDid(), data.getMac());
         });
         //绑定
-        eventHandlerMap.put(NotiResPushEvents.BIND.getCode(), json -> {
+        eventHandlerMap.put(NotiRespPushEvents.BIND.getCode(), json -> {
             BindEventBody data = CommandUtils.parsePushEvent(json, BindEventBody.class);
             //log.info("绑定设备===>pk:{} did:{} mac:{} uid:{}", data.getProductKey(), data.getDid(), data.getMac(), data.getUid());
         });
         //解绑
-        eventHandlerMap.put(NotiResPushEvents.BIND.getCode(), json -> {
+        eventHandlerMap.put(NotiRespPushEvents.BIND.getCode(), json -> {
             UnbindEventBody data = CommandUtils.parsePushEvent(json, UnbindEventBody.class);
             //log.info("解绑设备===>pk:{} did:{} mac:{} uid:{}", data.getProductKey(), data.getDid(), data.getMac(), data.getUid());
         });
         //中控添加子设备
-        eventHandlerMap.put(NotiResPushEvents.SUB_DEVICE_DELETED.getCode(), json -> {
+        eventHandlerMap.put(NotiRespPushEvents.SUB_DEVICE_DELETED.getCode(), json -> {
             SubDeviceAddedEventBody data = CommandUtils.parsePushEvent(json, SubDeviceAddedEventBody.class);
             //log.info("中控添加子设备===>pk:{} did:{} mac:{}", data.getProductKey(), data.getDid(), data.getMac());
         });
         //中控删除子设备
-        eventHandlerMap.put(NotiResPushEvents.SUB_DEVICE_DELETED.getCode(), json -> {
+        eventHandlerMap.put(NotiRespPushEvents.SUB_DEVICE_DELETED.getCode(), json -> {
             SubDeviceDeletedEventBody data = CommandUtils.parsePushEvent(json, SubDeviceDeletedEventBody.class);
             //log.info("中控删除子设备===>pk:{} did:{} mac:{}", data.getProductKey(), data.getDid(), data.getMac());
         });
         //设备状态kv
-        eventHandlerMap.put(NotiResPushEvents.DEVICE_STATUS_KV.getCode(), deviceStatusKvHandler);
+        eventHandlerMap.put(NotiRespPushEvents.DEVICE_STATUS_KV.getCode(), deviceStatusKvHandler);
         //设备状态raw
-        eventHandlerMap.put(NotiResPushEvents.DEVICE_STATUS_RAW.getCode(), deviceStatusRawHandler);
+        eventHandlerMap.put(NotiRespPushEvents.DEVICE_STATUS_RAW.getCode(), deviceStatusRawHandler);
         //上线
-        eventHandlerMap.put(NotiResPushEvents.DEVICE_ONLINE.getCode(), deviceOnlineHandler);
+        eventHandlerMap.put(NotiRespPushEvents.DEVICE_ONLINE.getCode(), deviceOnlineHandler);
         //下线
-        eventHandlerMap.put(NotiResPushEvents.DEVICE_OFFLINE.getCode(), deviceOfflineHandler);
+        eventHandlerMap.put(NotiRespPushEvents.DEVICE_OFFLINE.getCode(), deviceOfflineHandler);
         //报警
-        eventHandlerMap.put(NotiResPushEvents.ATTR_ALERT.getCode(), deviceAlertHandler);
+        eventHandlerMap.put(NotiRespPushEvents.ATTR_ALERT.getCode(), deviceAlertHandler);
         //故障
-        eventHandlerMap.put(NotiResPushEvents.ATTR_FAULT.getCode(), deviceFaultHandler);
+        eventHandlerMap.put(NotiRespPushEvents.ATTR_FAULT.getCode(), deviceFaultHandler);
         //控制回调
-        eventHandlerMap.put(NotiResPushEvents.CONTROL_CALLBACK.getCode(), controlCallbackHandler);
+        eventHandlerMap.put(NotiRespPushEvents.CONTROL_CALLBACK.getCode(), controlCallbackHandler);
     }
 
     /**

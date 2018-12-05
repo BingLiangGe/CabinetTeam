@@ -66,6 +66,8 @@ public class LeaseIntercepterConfig  extends WebMvcConfigurerAdapter{
         whiteAuthUri.add("/app/message/advertisementDisplay/detail");
         whiteAuthUri.add("/app/wx/getOpenid");
         whiteAuthUri.add("/app/device/cabinetPosition");
+        whiteAuthUri.add("/app/device/deviceCharge/update");
+
 
         //syh
         whiteAuthUri.add("/app/msg/send");
@@ -74,7 +76,8 @@ public class LeaseIntercepterConfig  extends WebMvcConfigurerAdapter{
         whiteAuthUri.add("/app/device/doorsDetail");
         whiteAuthUri.add("/app/order/calFee");
         whiteAuthUri.add("/app/order/getFee");
-
+        whiteAuthUri.add("/app/order/check");
+        whiteAuthUri.add("/app/data/list");
 
         String[] strings = new String[whiteAuthUri.size()];
         whiteAuthUri.toArray(strings);

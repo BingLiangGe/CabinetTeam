@@ -8,7 +8,7 @@ import com.gizwits.lease.device.service.DeviceRunningRecordService;
 import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.ohmynoti.handler.PushEventHandler;
 import com.gizwits.lease.redis.RedisService;
-import com.gizwits.noti.noticlient.bean.res.body.OffLineEventBody;
+import com.gizwits.noti.noticlient.bean.resp.body.OffLineEventBody;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,10 +41,10 @@ public class DeviceOfflineHandler implements PushEventHandler {
                 mac = data.getMac(),
                 productKey = data.getProductKey();
 
-        //log.info("设备下线===>pk:{} did:{} mac:{}", productKey, did, mac);
+        log.info("DeviceOfflineHandler设备下线===>pk:{} did:{} mac:{}", productKey, did, mac);
         Device offLineDevice = deviceService.getDeviceByMacAndPk(mac, productKey);
         if (offLineDevice == null) {
-            //log.error("====> 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
+            log.error("====>DeviceOfflineHandler 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
             return;
         }
 

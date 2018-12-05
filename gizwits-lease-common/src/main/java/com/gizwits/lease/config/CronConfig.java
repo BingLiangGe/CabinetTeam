@@ -26,6 +26,15 @@ public class CronConfig {
 
     private String everyMin;
 
+    private String everyDaySeventeenTime;
+
+    public String getEveryDaySeventeenTime() {
+        return everyDaySeventeenTime;
+    }
+
+    public void setEveryDaySeventeenTime(String everyDaySeventeenTime) {
+        this.everyDaySeventeenTime = everyDaySeventeenTime;
+    }
 
     public String getDeviceWeather() {
         return deviceWeather;

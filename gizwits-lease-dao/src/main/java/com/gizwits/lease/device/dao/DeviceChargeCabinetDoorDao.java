@@ -24,16 +24,20 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
             @Param("sno") String sno,
             @Param("idx") Integer idx,
             @Param("btype") Integer btype,
+            @Param("info") String info,
             @Param("tm") Integer tm,
-            @Param("info") String info);
+            @Param("gateStat") Integer gate_stat,
+            @Param("chargeStat") Integer charge_stat);
 
     //根据心跳包出入柜子状态
     int insertHeartInfoBySnoAndIdx(
             @Param("sno") String sno,
             @Param("idx") Integer idx,
             @Param("btype") Integer btype,
+            @Param("info") String info,
             @Param("tm") Integer tm,
-            @Param("info") String info);
+            @Param("gateStat") Integer gate_stat,
+            @Param("chargeStat") Integer charge_stat);
 
     //更新柜子canUse状态
     int updateCanuseStatus(
@@ -42,4 +46,41 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
             @Param("canUse") Integer btype
     );
 
+    //订单完成，仓门打开成功，则更新数据信息
+    int updateDoorFinshInfo(
+            @Param("sno") String sno,
+            @Param("idx") Integer idx,
+            @Param("canUse") Integer btype,
+            @Param("tm") Integer tm
+    );
+
+    /**
+     * 获取充电柜使用中的总数
+     *
+     * @param sno
+     * @return
+     */
+    int getCabinetDoorUsingCount(
+            @Param("sno") String sno
+    );
+
+    /**
+     * 获取充电柜空闲的总数
+     *
+     * @param sno
+     * @return
+     */
+    int getCabinetDoorEmptyCount(
+            @Param("sno") String sno
+    );
+
+    /**
+     * 获取充电柜仓门总数
+     *
+     * @param sno
+     * @return
+     */
+    int getCabinetDoorCount(
+            @Param("sno") String sno
+    );
 }

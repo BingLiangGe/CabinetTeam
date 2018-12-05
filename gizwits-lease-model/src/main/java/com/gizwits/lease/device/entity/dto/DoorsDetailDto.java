@@ -30,8 +30,6 @@ public class DoorsDetailDto {
 
     private Integer btype;      //电池类型
 
-
-
     public Integer getIdx()
     {
         return idx;
@@ -70,6 +68,5 @@ public class DoorsDetailDto {
     {
         this.canUse = canUse;
     }
-
 
 }

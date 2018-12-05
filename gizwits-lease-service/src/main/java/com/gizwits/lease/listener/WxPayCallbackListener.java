@@ -101,7 +101,8 @@ public class WxPayCallbackListener {
         if (SpecialProduct.BOLIWEI_CABINET_PK.equals(product.getGizwitsProductKey())) {
             // 博力威特殊处理
             //syh 这里这里发指令。。。。。
-            ctrlBoliwei(device, orderBase);
+            //ctrlBoliwei(device, orderBase);
+            ctrlBaobao(device, orderBase);
         } else {
             Date controlTime = new Date();
             if (sendCommand(orderBase)) {
@@ -111,15 +112,62 @@ public class WxPayCallbackListener {
         }
     }
 
+    /**
+     * @return
+     * @Author fuzball
+     * @Description 宝保发送指令开仓  订单完成
+     * @Date 13:58 2018/11/13
+     * @Param device
+     * @Param orderBase
+     **/
+    private void ctrlBaobao(Device device, OrderBase orderBase) {
+        if (orderBase.getOrderType().equals(1)) {
+            BoliweiCtrlACParam param = new BoliweiCtrlACParam(BoliweiCtrlACParam.CTRL_TYPE_FINISH);
+            logger.info("ctrlbaobao宝保发送指令开仓 订单完成:------------------------------------" + orderBase.getOrderStatus());
+
+            /*
+
+            这里注释掉,因为查不出来,也不知道为什么.临时解决方法:在order_base里加了idx,tm,btype这3个字段。
+
+            OrderChargeByTime orderChargeByTime = orderChargeByTimeService.findOrderChargeInfo(orderBase.getOrderNo());
+
+            if (ParamUtil.isNullOrEmptyOrZero(orderChargeByTime)) {
+                throw new SystemException(LeaseExceEnums.DEVICE_CANNOT_ASSIGN.getCode(), "请求错误:" + orderBase.getOrderNo());
+            }
+            */
+
+            param.setIdx(orderBase.getIdx());
+            param.setBtype(orderBase.getBtype());
+            param.setTm(orderBase.getTm());
+
+            try {
+                boliweiCtrlService.sendByEAPICharge(device, orderBase, param);
+            } catch (SystemException e) {
+                logger.error("【宝保】订单" + orderBase.getOrderNo() + "控制失败！！！", e.getMessage());
+                if (e.getCode().equals(LeaseExceEnums.SEND_CMD_FAIL.getCode())) {
+                    orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.SERVER_TO_DEVICE, JSONObject.toJSONString(param)
+                            , OrderAbnormalReason.SEND_COMMAND_FAIL.getDescription());
+                    orderBaseService.handleAbnormalOrder(orderBase, OrderAbnormalReason.SEND_COMMAND_FAIL);
+                    //refundApplyService.refund(orderBase);
+                    logger.error("【宝保】订单" + orderBase.getOrderNo() + "发送指令失败！！！", e);
+                } else if (e.getCode().equals(LeaseExceEnums.SEND_CMD_TIMEOUT.getCode())) {
+                    orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.DEVICE_TO_SERVER, null
+                            , OrderAbnormalReason.DEVICE_STATUS_TIMEOUT.getDescription());
+                    orderBaseService.handleAbnormalOrder(orderBase, OrderAbnormalReason.DEVICE_STATUS_TIMEOUT);
+                    logger.error("【宝保】订单" + orderBase.getOrderNo() + "发送指令超时！！！", e);
+                }
+            }
+        }
+    }
 
     //syh 修改
     private void ctrlBoliwei(Device device, OrderBase orderBase) {
-
-        //syh 2018.10.08这里要屏蔽掉
-        /*if (StringUtils.isNotBlank(orderBase.getRenewOrderNo())) {
+        /*
+        if (StringUtils.isNotBlank(orderBase.getRenewOrderNo())) {
             logger.info("【博力威】换电池订单{}不需要下发开门指令", orderBase.getOrderNo());
             return;
-        }*/
+        }
+        */
 
         if (orderBase.getOrderType().equals(0)) {
             BoliweiCtrlAParam param = new BoliweiCtrlAParam(BoliweiCtrlAParam.CTRL_TYPE_BORROW);
@@ -176,7 +224,7 @@ public class WxPayCallbackListener {
                     orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.SERVER_TO_DEVICE, JSONObject.toJSONString(param)
                             , OrderAbnormalReason.SEND_COMMAND_FAIL.getDescription());
                     orderBaseService.handleAbnormalOrder(orderBase, OrderAbnormalReason.SEND_COMMAND_FAIL);
-                    refundApplyService.refund(orderBase);
+                    //refundApplyService.refund(orderBase);
                 } else if (e.getCode().equals(LeaseExceEnums.SEND_CMD_TIMEOUT.getCode())) {
                     orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.DEVICE_TO_SERVER, null
                             , OrderAbnormalReason.DEVICE_STATUS_TIMEOUT.getDescription());

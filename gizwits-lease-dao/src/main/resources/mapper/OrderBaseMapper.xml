@@ -6,7 +6,7 @@
     <resultMap id="BaseResultMap" type="com.gizwits.lease.order.entity.OrderBase">
         <id column="order_no" property="orderNo"/>
         <!-- syh 充电柜增加订单类型-->
-        <result column="order_type" property="orderType" />
+        <result column="order_type" property="orderType"/>
 
         <result column="ctime" property="ctime"/>
         <result column="utime" property="utime"/>
@@ -48,13 +48,13 @@
         select IFNULL(sum(amount),0) as amountTotal from order_base where pay_time is not null and order_status = 5 and user_id = #{userId} and date_format(pay_time,'%Y-%m-%d') = #{queryDate}
     </select>
 
-    <select id="listReadyForShareBenefitOrder" resultMap="BaseResultMap" >
+    <select id="listReadyForShareBenefitOrder" resultMap="BaseResultMap">
         select o.*
         from order_base o, order_status_flow os
         where os.now_status=5 and o.order_status=5 and o.sno=#{sno} and o.order_no=os.order_no
-            <if test="lastExecuteTime != null">
-                and os.ctime <![CDATA[ >= ]]> #{lastExecuteTime}
-            </if>
+        <if test="lastExecuteTime != null">
+            and os.ctime <![CDATA[ >= ]]> #{lastExecuteTime}
+        </if>
         group by o.order_no
     </select>
 
@@ -118,6 +118,7 @@
         <result column="sno" property="sno"/>
         <result column="mac" property="deviceMac"/>
         <result column="launch_area_name" property="deviceLaunchArea"/>
+        <result column="device_name" property="deviceName"/>
         <result column="amount" property="pay"/>
         <result column="pay_time" property="payTime"/>
         <result column="pay_type" property="payType"/>
@@ -134,8 +135,9 @@
         select
         b.order_no ,
         b.service_mode_name ,
+        d.name as device_name,
         b.order_status ,b.pay_time ,b.pay_type ,
-        b.amount ,b.sno, b.mac, b.idx ,
+        b.amount ,b.sno, b.mac, b.idx ,b.remark,
         b.user_name ,ifnull(b.launch_area_name,d.launch_area_name) as launch_area_name, b.service_mode_id,
         b.abnormal_reason, u.mobile
         from order_base b join device d on b.mac = d.mac and b.sno = d.sno
@@ -196,7 +198,7 @@
                 and u.mobile like concat('%',#{mobile},'%')
             </if>
             <if test="userId != null and userId != ''">
-                and b.user_id =  #{userId}
+                and b.user_id = #{userId}
             </if>
             <if test="orderNo != null and orderNo != ''">
                 and b.order_no like concat('%', #{orderNo},'%')
@@ -205,9 +207,10 @@
                 and b.order_status = #{status}
             </if>
             <if test="deviceLaunchAreaId != null and deviceLaunchAreaId != ''">
-                and (b.launch_area_id = #{deviceLaunchAreaId} or (b.launch_area_id is null and d.launch_area_id = #{deviceLaunchAreaId}))
+                and (b.launch_area_id = #{deviceLaunchAreaId} or (b.launch_area_id is null and d.launch_area_id =
+                #{deviceLaunchAreaId}))
             </if>
-           <if test="operatorAccountId != null and operatorAccountId != ''">
+            <if test="operatorAccountId != null and operatorAccountId != ''">
                 and d.owner_id = #{operatorAccountId}
             </if>
             <if test="payCardNum != null and payCardNum != ''">
@@ -240,7 +243,7 @@
     <sql id="appListQuery">
         <where>
             <if test="userId != null">
-                and b.user_id =  #{userId}
+                and b.user_id = #{userId}
             </if>
             <if test="beginTime != null ">
                 and b.ctime <![CDATA[ >= ]]> #{beginTime}
@@ -272,7 +275,7 @@
         <include refid="query"></include>
     </select>
 
-    
+
     <select id="countUsingOrderByUserIdAndProductId" resultType="java.lang.Integer">
         select count(*)
         from order_base o, device d
@@ -322,15 +325,15 @@
     <select id="selectDeviceLastOrder" resultMap="BaseResultMap">
         SELECT o.* FROM order_base o
         JOIN (SELECT sno, MAX(ctime) AS ctime FROM order_base
-              <where>
-                  <if test="orderStatusList != null and orderStatusList.size() > 0">
-                      order_status IN
-                      <foreach item="status" collection="orderStatusList" open="(" separator="," close=")">
-                          #{status}
-                      </foreach>
-                  </if>
-              </where>
-              GROUP BY sno) lo
+        <where>
+            <if test="orderStatusList != null and orderStatusList.size() > 0">
+                order_status IN
+                <foreach item="status" collection="orderStatusList" open="(" separator="," close=")">
+                    #{status}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY sno) lo
         ON o.sno = lo.sno AND o.ctime = lo.ctime
         <where>
             <if test="userId != null">
@@ -343,6 +346,30 @@
                 </foreach>
             </if>
         </where>
+    </select>
+
+    <select id="countPeople" resultType="java.lang.Integer">
+        SELECT
+        COUNT(DISTINCT user_id)
+        FROM
+        order_base
+        WHERE order_no IN
+        (SELECT
+        order_no
+        FROM
+        order_base
+        <where>
+            <if test="orderStatu != null">
+                order_status = #{orderStatu}
+            </if>
+            <if test="sno != null">
+                AND sno = #{sno}
+            </if>
+            <if test="time != null">
+                AND DATE_FORMAT(ctime,'%Y-%m-%d') LIKE CONCAT(#{time},'%')
+            </if>
+        </where>
+        )
     </select>
 
 </mapper>

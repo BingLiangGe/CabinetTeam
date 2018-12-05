@@ -751,7 +751,7 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
         //syh bug02 屏蔽掉下面这句
         //orderBaseService.updateOrderChargeStatusAndHandle(orderBase, OrderStatus.PAYING.getCode());
         //保存到map返回到外面使用
-        sysUserExt.setWxPayBody("充电费");
+        sysUserExt.setWxPayBody("消费");
         Map<String, Object> map = new HashMap<>();
         map.put("orderNo", orderBase.getOrderNo());
         map.put("fee", orderBase.getAmount());

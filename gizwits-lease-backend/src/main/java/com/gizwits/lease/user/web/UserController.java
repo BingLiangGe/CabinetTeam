@@ -55,7 +55,7 @@ public class UserController extends BaseController {
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @ApiOperation(value = "用户列表", notes = "分页查询", consumes = "application/json")
     @PostMapping(value = "/page")
-    @DefaultVersion(display = {"avatar","nickname","openid","region","genderDesc","bindMobile","authorizationTime"})
+    @DefaultVersion(display = {"id", "avatar", "nickname", "mobile", "openid", "region", "genderDesc", "bindMobile", "authorizationTime"})
     public ResponseObject<Page<UserForListDto>> page(@RequestBody @Valid RequestObject<Pageable<UserForQueryDto>> requestObject) {
         Pageable<UserForQueryDto> pageable = requestObject.getData();
         if (Objects.isNull(pageable.getQuery())) {

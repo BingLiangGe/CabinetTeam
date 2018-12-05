@@ -1,7 +1,10 @@
 package com.gizwits.lease.device.entity.dto;
 
+import com.gizwits.lease.boliwei.BoliweiCtrlDoorStateRParam;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.util.List;
 
 /**
  * @author yuqing
@@ -10,10 +13,22 @@ import lombok.Data;
 @Data
 public class DeviceExtCabinetDoorDto {
 
+
 	/**
-	 * 电池柜设备序列号
+     * 设备序列号
 	 */
 	private String cabinetSno;
+
+    /**
+     * 柜子mac地址
+     */
+    private String mac;
+
+    /**
+     * 0=启用，1=禁用，2=整柜禁用, 3=整柜启用,当ctrl_type为2和3时可不发doors内容
+     */
+    private Integer ctrlType;
+
 	/**
 	 * 门编号
 	 */
@@ -39,4 +54,12 @@ public class DeviceExtCabinetDoorDto {
 	private String barCode;
 
 	private Integer power;
+
+    /**
+     * 柜门数组
+     */
+    private List<BoliweiCtrlDoorStateRParam.Doors> doors;
+
+
+
 }

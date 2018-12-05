@@ -7,7 +7,7 @@ import com.gizwits.lease.constant.DeviceStatus;
 import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.entity.DeviceAlarm;
 import com.gizwits.lease.ohmynoti.handler.PushEventHandler;
-import com.gizwits.noti.noticlient.bean.res.body.FaultEventBody;
+import com.gizwits.noti.noticlient.bean.resp.body.FaultEventBody;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
@@ -38,7 +38,7 @@ public class DeviceFaultHandler implements PushEventHandler {
                 productKey = data.getProductKey();
         FaultEventBody.Data detail = data.getData();
 
-        //log.info("设备故障===>pk:{} did:{} mac:{} detail:{}", productKey, did, mac, JSONObject.toJSONString(detail));
+        log.info("DeviceFaultHandler 设备故障===>pk:{} did:{} mac:{} detail:{}", productKey, did, mac, JSONObject.toJSONString(detail));
 
         String faultCode = detail.getAttrName();
         String displayName = detail.getAttrDisplayName();

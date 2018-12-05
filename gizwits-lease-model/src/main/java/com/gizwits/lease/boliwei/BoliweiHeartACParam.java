@@ -27,8 +27,4 @@ public class BoliweiHeartACParam {
 
 	private String rssi;//信号强度
 
-
-	// 充电柜状态：
-	// :”fault 故障”/”disable”停用/”normal”正常
-	private String status;
 }

@@ -26,9 +26,11 @@ import com.gizwits.lease.order.dto.*;
 
 import com.gizwits.lease.order.entity.OrderBase;
 import com.gizwits.lease.order.entity.dto.EarlyEndDto;
+import com.gizwits.lease.order.vo.AppOrderChargeVo;
 import com.gizwits.lease.order.vo.AppOrderDetailVo;
 import com.gizwits.lease.order.vo.AppOrderVo;
 import com.gizwits.lease.user.entity.User;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -45,6 +47,23 @@ import java.util.Map;
  * @since 2017-06-30
  */
 public interface OrderBaseService extends IService<OrderBase> {
+
+
+    /**
+     * 扫码时查询设备是否故障,是否有使用中订单
+     *
+     * @param sno
+     * @return
+     */
+    boolean checkDevice(String sno);
+
+    /**
+     * 充电柜，
+     *
+     * @param sno
+     * @return
+     */
+    AppOrderChargeVo getAppOrderChargeVo(String sno);
 
 	OrderBase getOrderBaseByTradeNo(String tradeNo);
 
@@ -248,6 +267,11 @@ public interface OrderBaseService extends IService<OrderBase> {
 	 */
 	void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason);
 
+    /**
+     * 处理异常订单
+     */
+    void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason, String remark);
+
 	/**
 	 * 更新订单卡券优惠金额
 	 */
@@ -266,5 +290,24 @@ public interface OrderBaseService extends IService<OrderBase> {
 	 * @param queryDate 日期，格式“2018-08-30”
 	 * @return double
 	 */
-	double getUserAmountByDay(Integer userId,String queryDate);
+	double getUserAmountByDay(Integer userId, String queryDate);
+
+    /**
+     * @return
+     * @Author fuzball
+     * @Description 获取订单闲时时长，返回单位分钟
+     * @Date 16:38 2018/11/3
+     * @Param
+     **/
+    double getOrderfreeTimeToMinute(Date orderCtime, Date orderEndtime);
+
+    /**
+     * 查询使用人数
+     *
+     * @param orderStatu
+     * @param sno
+     * @param time
+     * @return
+     */
+    Integer countPeople(Integer orderStatu, String sno, String time);
 }

@@ -3,7 +3,7 @@ package com.gizwits.lease.ohmynoti.handler.impl;
 import com.alibaba.fastjson.JSONObject;
 import com.gizwits.lease.util.SpecialProduct;
 import com.gizwits.lease.ohmynoti.handler.PushEventHandler;
-import com.gizwits.noti.noticlient.bean.res.body.StatusRAWEventBody;
+import com.gizwits.noti.noticlient.bean.resp.body.StatusRAWEventBody;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.binary.Base64;
@@ -51,14 +51,14 @@ public class DeviceStatusRawHandler implements PushEventHandler {
             raw = new String(decode, "UTF-8");
 
         } catch (Exception e) {
-            //log.error("设备透传===>pk:{} did:{} mac:{} raw:{}", productKey, did, mac, raw);
+            log.error("设备透传1===>pk:{} did:{} mac:{} raw:{}", productKey, did, mac, raw);
             //log.error("数据包解析失败", e);
             return;
         }
         String time = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss:SSS").format(new Date(data.getCreatedAt() * 1000L));
-        //log.info("设备透传===>pk:{} did:{} mac:{} time:{} raw:{}", productKey, did, mac, time, raw);
+        //log.info("设备透传2===>pk:{} did:{} mac:{} time:{} raw:{}", productKey, did, mac, time, raw);
         if (SpecialProduct.BOLIWEI_CABINET_PK.equals(productKey)) {
-            boliweiCabinetHandler.handle(did, mac, raw);
+            boliweiCabinetHandler.handle(did, mac, raw, time);
         }
     }
 }

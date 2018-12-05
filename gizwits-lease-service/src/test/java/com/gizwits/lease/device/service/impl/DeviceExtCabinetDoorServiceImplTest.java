@@ -3,11 +3,16 @@ package com.gizwits.lease.device.service.impl;
 import com.baomidou.mybatisplus.plugins.Page;
 import com.gizwits.boot.dto.Pageable;
 import com.gizwits.boot.sys.service.SysUserService;
+import com.gizwits.lease.boliwei.BoliweiCtrlService;
+import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDoorDto;
 import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDoorQueryDto;
 import com.gizwits.lease.device.entity.dto.DeviceExtCabinetUploadDto;
 import com.gizwits.lease.device.service.DeviceExtCabinetDoorService;
 import com.gizwits.lease.device.service.DeviceImportService;
+import com.gizwits.lease.device.service.DeviceService;
+import com.gizwits.lease.order.entity.OrderBase;
+import com.gizwits.lease.order.service.OrderBaseService;
 import com.gizwits.lease.service.Application;
 import com.gizwits.lease.service.util.test.CommonUtil;
 import com.gizwits.lease.xls.bean.DataImportResult;
@@ -41,7 +46,16 @@ public class DeviceExtCabinetDoorServiceImplTest {
     private SysUserService sysUserService;
 
     @Autowired
+    private DeviceService deviceService;
+
+    @Autowired
     private DeviceExtCabinetDoorService deviceExtCabinetDoorService;
+
+    @Autowired
+    private BoliweiCtrlService boliweiCtrlService;
+
+    @Autowired
+    private OrderBaseService orderBaseService;
 
     private String sno;
 
@@ -60,5 +74,15 @@ public class DeviceExtCabinetDoorServiceImplTest {
         Page<DeviceExtCabinetDoorDto> pageResult = deviceExtCabinetDoorService.list(queryDtoPageable);
 
         Assert.assertEquals(0, pageResult.getTotal());
+    }
+
+    @Test
+    public void cabinet() {
+        /*CommonUtil.login(sysUserService);
+        Device device =deviceService.getDeviceByMac("96011800396d");
+        deviceExtCabinetDoorService.getBoliweiStateRParam(device);
+*/
+        OrderBase orderBase = orderBaseService.selectById("1015429723122806642");
+        boliweiCtrlService.getChargeDoorInfo("74961311046917703595", orderBase);
     }
 }

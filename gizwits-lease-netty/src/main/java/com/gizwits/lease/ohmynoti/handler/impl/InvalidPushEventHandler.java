@@ -18,6 +18,6 @@ import org.springframework.stereotype.Component;
 public class InvalidPushEventHandler implements PushEventHandler {
     @Override
     public void processPushEventMessage(JSONObject json) {
-        //log.info("推送事件无效===>{}", json.toJSONString());
+        log.info("推送事件无效===>{}", json.toJSONString());
     }
 }

@@ -50,8 +50,8 @@ public class DeviceExtCabinetDto extends DeviceBaseDto {
     private Integer type;
 
     //syh 充电柜状态信息添加
-    private Integer using; //空柜子数
-    private Integer empty; //在用柜子数
+    private Integer using; //在用柜子数
+    private Integer empty; //空柜子数
     //syh 0906
     private BigDecimal energy;
     private String rssi;

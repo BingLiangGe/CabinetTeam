@@ -36,4 +36,12 @@ public interface DeviceChargeService extends IService<DeviceCharge> {
     /*syh 获取充电柜的状态device_charge表*/
     DeviceCharge getDeviceChargeInfoBySno(String deviceSno);
 
+    /**
+     * 更新充电柜忙状态
+     *
+     * @param deviceSno
+     * @param workStaus
+     * @return
+     */
+    DeviceCharge upDeviceChargeWorkStatusBySnoTo(String deviceSno, Integer workStaus);
 }

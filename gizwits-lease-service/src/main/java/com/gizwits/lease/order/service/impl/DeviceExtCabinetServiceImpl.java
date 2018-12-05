@@ -69,13 +69,12 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
     @Autowired
     private ProductServiceModeService productServiceModeService;
 
+    @Autowired
+    private DeviceService deviceService;
+
     //syh-ver1023
     @Autowired
     private DeviceChargeCabinetDoorService deviceChargeCabinetDoorService;
-
-
-    @Autowired
-    private DeviceService deviceService;
 
     @Autowired
     private RedisService redisService;
@@ -215,15 +214,21 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
     @Override
     public DeviceExtCabinetDto getForCharge(String sno) {
         DeviceExtCabinetDto dto = get(sno);
-        //获取电池柜的缓存数据
-        JSONObject jsonObject = redisService.getDeviceCurrentStatus(SpecialProduct.BOLIWEI_CABINET_PK, dto.getMac());
+        //获取充电柜的缓存数据
+        JSONObject jsonObject = null;//redisService.getDeviceCurrentStatus(SpecialProduct.BOLIWEI_CABINET_PK, dto.getMac());
         if (!ParamUtil.isNullOrEmptyOrZero(jsonObject)) {
+            logger.info(jsonObject.toJSONString());
             BoliweiHeartACParam param = JSONObject.parseObject(jsonObject.toJSONString(), BoliweiHeartACParam.class);
             dto.setUsing(param.getUsing());
             dto.setEmpty(param.getEmpty());
             dto.setDoors(param.getDoors());
             //syh 注释掉
             // dto.setExchangeAvail(param.getExchange_avail() != null && param.getExchange_avail() > 0);
+        } else {
+            //否则从数据中查询
+            dto.setEmpty(deviceChargeCabinetDoorService.getEmptyDoorsBySno(sno));
+            dto.setUsing(deviceChargeCabinetDoorService.getUsingDoorsBySno(sno));
+            dto.setDoors(deviceChargeCabinetDoorService.getCountDoorsBySno(sno));
         }
         // 充电柜收费模式
         ProductServiceMode serviceMode = productServiceModeService.getProductServiceModeByProductId(dto.getProductId());
@@ -231,8 +236,7 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
         ProductServiceDetailForDeviceDto serviceDetailDto = deviceService.resolveServiceMode(serviceId);
         dto.setServiceMode(Collections.singletonList(serviceDetailDto));
 
-        //更新柜子可用数量 syh-ver1023
-        dto.setEmpty(deviceChargeCabinetDoorService.getEmptyDoorsBySno(sno));
+
 
         return dto;
     }
@@ -309,7 +313,7 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
                 switch (ctrlType) {
                     case BoliweiCtrlACParam.CTRL_TYPE_CHARGE:
                         if (param.getEmpty() == null || param.getEmpty() < 1) {
-                            //LeaseException.throwSystemException(LeaseExceEnums.BOLIWEI_NO_DOORS_EMPTY);
+                            LeaseException.throwSystemException(LeaseExceEnums.BOLIWEI_NO_DOORS_EMPTY);
                         }
                         break;
                         /*

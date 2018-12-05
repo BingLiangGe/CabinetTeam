@@ -143,6 +143,7 @@ public class DeviceServiceImpl extends ServiceImpl<DeviceDao, Device> implements
     @Autowired
     private DeviceService deviceService;
 
+
     @Autowired
     private ProductService productService;
 

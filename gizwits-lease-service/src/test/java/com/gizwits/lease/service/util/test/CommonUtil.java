@@ -17,8 +17,8 @@ public class CommonUtil {
 
     public static void login(SysUserService sysUserService) {
         LoginDto loginDto = new LoginDto();
-        loginDto.setPassword("gizwits2017");
-        loginDto.setUsername("admin");
+        loginDto.setPassword("123456");
+        loginDto.setUsername("baobaotest");
         JwtAuthenticationDto authenticationDto = sysUserService.login(loginDto);
         String authorization = authenticationDto.getToken();
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();

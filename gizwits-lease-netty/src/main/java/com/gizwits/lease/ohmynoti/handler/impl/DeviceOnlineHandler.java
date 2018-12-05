@@ -11,7 +11,7 @@ import com.gizwits.lease.ohmynoti.handler.PushEventHandler;
 import com.gizwits.lease.order.service.OrderBaseService;
 import com.gizwits.lease.redis.RedisService;
 import com.gizwits.lease.util.DeviceControlAPI;
-import com.gizwits.noti.noticlient.bean.res.body.OnLineEventBody;
+import com.gizwits.noti.noticlient.bean.resp.body.OnLineEventBody;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,10 +50,10 @@ public class DeviceOnlineHandler implements PushEventHandler {
                 mac = data.getMac(),
                 productKey = data.getProductKey();
 
-        //log.info("设备上线===>pk:{} did:{} mac:{} ip:{} city:{}", productKey, did, mac, ip, city);
+        log.info("DeviceOnlineHandler 设备上线===>pk:{} did:{} mac:{} ip:{} city:{}", productKey, did, mac, ip, city);
         Device onlineDevice = deviceService.getDeviceByMacAndPk(mac, productKey);
         if (onlineDevice == null) {
-            //log.error("====> 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
+            log.error("====>DeviceOnlineHandler 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
             return;
         }
 

@@ -61,6 +61,7 @@ import com.gizwits.lease.user.entity.User;
 import com.gizwits.lease.user.service.UserService;
 import com.gizwits.lease.user.service.UserWeixinService;
 import com.gizwits.lease.util.*;
+import io.swagger.models.auth.In;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.RandomStringUtils;
 import org.apache.commons.lang.StringUtils;
@@ -87,10 +88,31 @@ public class DeviceChargeServiceImpl extends ServiceImpl<DeviceChargeDao, Device
 
     protected static Logger logger = LoggerFactory.getLogger("DEVICE_CHARGE_LOGGER");
 
+    @Autowired
+    private DeviceService deviceService;
+
     @Override
     public DeviceCharge getDeviceChargeInfoBySno(String deviceSno){
         EntityWrapper<DeviceCharge> entityWrapper = new EntityWrapper<>();
         entityWrapper.eq("sno", deviceSno);//.eq("is_deleted", DeleteStatus.NOT_DELETED.getCode());
         return selectOne(entityWrapper);
+    }
+
+    /**
+     * 更新充电柜忙状态
+     *
+     * @param deviceSno
+     * @param workStaus
+     * @return
+     */
+    @Override
+    public DeviceCharge upDeviceChargeWorkStatusBySnoTo(String deviceSno, Integer workStaus) {
+        DeviceCharge deviceCharge = getDeviceChargeInfoBySno(deviceSno);
+        Device device = deviceService.selectById(deviceCharge.getSno());
+        device.setWorkStatus(workStaus);
+        deviceCharge.setWorkStatus(workStaus);
+        deviceCharge.updateById();
+        device.updateById();
+        return deviceCharge;
     }
 }

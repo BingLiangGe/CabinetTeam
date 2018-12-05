@@ -30,18 +30,18 @@ public class MpGenerator {
         });
         dsc.setDriverName("com.mysql.jdbc.Driver");
         dsc.setUsername("root");
-        dsc.setPassword("^Gizwits-lease-root$");
-        dsc.setUrl("jdbc:mysql://123.207.70.183:3306/gizwits_lease_demo?characterEncoding=utf8&useSSL=true");
+        dsc.setPassword("mv8io&CSg74C");
+        dsc.setUrl("jdbc:mysql://119.23.16.126:3306/baobao?characterEncoding=utf8&useSSL=true");
 
 
 //       createBean(dsc);
 
-        /*String modelOutputStr="/Users/yehongwei/gizwits/gizwits-lease/gizwits-lease-model/src/main/java";
-        MpGeneratorUtil.createModel(dsc,modelOutputStr,"yinhui","com.gizwits.lease","version",null,
-                new String[]{"app_version"},null);
+        String modelOutputStr = "D:/baoB/project/backend/gizwits-lease-model/src/main/java";
+        MpGeneratorUtil.createModel(dsc, modelOutputStr, "fuzball", "com.gizwits.lease", "order", null,
+                new String[]{"order_charge_by_time"}, null);
 
 
-        String daoOutputStr = "/Users/yehongwei/gizwits/gizwits-lease/gizwits-lease-dao/src/main/java";
+        /*String daoOutputStr = "/Users/yehongwei/gizwits/gizwits-lease/gizwits-lease-dao/src/main/java";
         MpGeneratorUtil.createDao(dsc,daoOutputStr,"yinhui","com.gizwits.lease","version",null,
                 new String[]{"app_version"},null);
 
@@ -55,9 +55,9 @@ public class MpGenerator {
                 new String[]{"app_version"},null);*/
 
 
-       String mapperDir = "/Users/yehongwei/gizwits/gizwits-lease/gizwits-lease-dao/src/main/resources/mapper/";
+      /* String mapperDir = "/Users/yehongwei/gizwits/gizwits-lease/gizwits-lease-dao/src/main/resources/mapper/";
         MpGeneratorUtil.createMapperXml(dsc,mapperDir, "yinhui","com.gizwits.lease","panel",null,
-                new String[]{"personal_panel"},null);
+                new String[]{"order_charge_by_time"},null);*/
     }
 
 

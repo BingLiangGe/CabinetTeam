@@ -7,7 +7,9 @@ public enum OrderDataFlowType {
 	USING(3, "设备使用中"),
 	ABNORMAL(4, "订单异常"),
 	FINISH(5, "设备结束使用"),
-	OTHER(6, "设备其他上报"),;
+    OTHER(6, "设备其他上报"),
+    CHARGE_REPLY(7, "充电柜回复"),
+    CHARGE_REPORT(8, "充电柜上报"),;
 
 	public static OrderDataFlowType get(Integer code) {
 		for (OrderDataFlowType orderDataFlowRoute : values()) {

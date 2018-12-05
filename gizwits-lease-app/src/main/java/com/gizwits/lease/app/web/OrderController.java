@@ -17,11 +17,13 @@ import com.gizwits.lease.common.version.Version;
 import com.gizwits.lease.config.CommonSystemConfig;
 import com.gizwits.lease.constant.OrderStatus;
 import com.gizwits.lease.constant.TradeOrderType;
+import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.entity.DeviceCharge;
 import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
 import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDto;
 import com.gizwits.lease.device.service.DeviceChargeCabinetDoorService;
 import com.gizwits.lease.device.service.DeviceChargeService;
+import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.device.vo.DeviceCtrlStateVo;
 import com.gizwits.lease.device.vo.DeviceOpenDoorVo;
 import com.gizwits.lease.device.vo.DeviceUsingVo;
@@ -40,6 +42,7 @@ import com.gizwits.lease.order.vo.*;
 import com.gizwits.lease.packages.service.TimePackageOrderService;
 import com.gizwits.lease.product.entity.ProductServiceMode;
 import com.gizwits.lease.product.service.ProductServiceModeService;
+import com.gizwits.lease.redis.RedisService;
 import com.gizwits.lease.user.dto.ChargeCardOrderDto;
 import com.gizwits.lease.user.entity.User;
 import com.gizwits.lease.user.entity.UserChargeCardOrder;
@@ -47,20 +50,25 @@ import com.gizwits.lease.user.entity.UserWxExt;
 import com.gizwits.lease.user.service.UserChargeCardOrderService;
 import com.gizwits.lease.user.service.UserService;
 import com.gizwits.lease.user.service.UserWxExtService;
+import com.gizwits.lease.utils.ObjectUtils;
 import com.gizwits.lease.wallet.entity.UserWalletChargeOrder;
 import com.gizwits.lease.wallet.service.UserWalletChargeOrderService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import com.alibaba.fastjson.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
+import sun.util.calendar.CalendarUtils;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -91,18 +99,21 @@ public class OrderController extends BaseController {
     private OrderChargeByTimeService orderChargeByTimeService;
 
     @Autowired
-    private OrderExtByQuantityService orderExtByQuantityService;
-
-    @Autowired
     private DeviceChargeService deviceChargeService;  //syh
 
     //syh 0812
     @Autowired
     private ProductServiceModeService productServiceModeService;
 
+    @Autowired
+    private OrderExtByQuantityService orderExtByQuantityService;
+
     //syh 0812
     @Autowired
     private DeviceChargeCabinetDoorService deviceChargeCabinetDoorService;
+
+    @Autowired
+    private RedisService redisService;
 
     @Autowired
     private UserService userService;
@@ -119,6 +130,8 @@ public class OrderController extends BaseController {
 
     @Autowired
     private TimePackageOrderService timePackageOrderService;
+    @Autowired
+    private DeviceService deviceService;
 
     @ApiOperation(value = "用户端创建消费订单", notes = "此接口主要用户端下单")
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
@@ -132,6 +145,31 @@ public class OrderController extends BaseController {
         return success(order);
     }
 
+    /**
+     * @return
+     * @Author fuzball
+     * @Description 充电柜下发查询指令
+     * @Date 2018/11/17 13:33
+     * @Param
+     **/
+    @ApiOperation(value = "充电柜下发查询指令", notes = "用户查询订单详情信息", consumes = "application/json")
+    @RequestMapping(value = "/getCtrlstatChargeOrder", method = RequestMethod.POST)
+    public @ResponseBody
+    ResponseObject getCtrlStatChargeOrder(@RequestBody @Valid RequestObject<String> requestObject) {
+        User user = userService.getCurrentUser();
+        EntityWrapper wrapper = new EntityWrapper<OrderBase>();
+        wrapper.eq("order_status", OrderStatus.USING.getCode())
+                .eq("user_id", user.getId());
+        OrderBase orderBase = orderBaseService.selectOne(wrapper);
+        if (ObjectUtils.isNullOrEmpty(orderBase)) {
+            LeaseException.throwSystemException(LeaseExceEnums.ORDER_IN_USING_REPEAT_FOR_APP);
+        }
+        boolean isok = boliweiCtrlService.getChargeDoorInfo(requestObject.getData(), orderBase);
+        if (!isok) {
+            LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
+        }
+        return success();
+    }
     //syh 充电柜下单
     @ApiOperation(value = "用户端创建消费订单", notes = "此接口主要用户端下单")
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
@@ -142,15 +180,30 @@ public class OrderController extends BaseController {
     ResponseObject<AppOrderVo> consumeOrderCharge(@RequestBody @Valid RequestObject<PayOrderDto> requestObject, HttpServletRequest request) {
 
         User user = userService.getCurrentUser();
+        /**AppOrderVo
+         *  1、查询整柜使用状态
+         *  2、锁定仓门为占用，锁定柜子状态使用
+         *  3、查询订单有无使用中
+         *  4、下发指令
+         */
+        PayOrderDto payOrderDto = requestObject.getData();
+        Boolean isLock = redisService.containChargeCabinetStatus(payOrderDto.getSno());
+        if (isLock) {
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_NOT_FREE);
+        }
+
+        redisService.cacheChargeCabinetLock(payOrderDto.getSno(), 30L);//设置忙状态30秒锁定
+
         if (orderBaseService.selectCount(new EntityWrapper<OrderBase>().eq("order_status", OrderStatus.USING.getCode())
                 .eq("user_id", user.getId())) > 0) {
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_IN_USING_REPEAT_FOR_APP);
         }
 
-        AppOrderVo order = orderBaseService.createOrderCharge(requestObject.getData(), BrowserUtil.getUserBrowserType(request));
+        AppOrderVo order = orderBaseService.createOrderCharge(payOrderDto, BrowserUtil.getUserBrowserType(request));
         return success(order);
     }
 
+    //zsy  取电接口
     @Version(uri = "/consume/order", version = "boliwei")
     public ResponseObject<AppOrderVo> consumeOrderForBoliwei(@RequestBody @Valid RequestObject<PayOrderDto> requestObject, HttpServletRequest request) {
         User user = userService.getCurrentUser();
@@ -320,14 +373,12 @@ public class OrderController extends BaseController {
     }
 
     //syh 充电柜柜子ctrlstate
-    @ApiOperation(value = "获取博力威控制流程状态")
+    @ApiOperation(value = "获取充电柜控制流程状态")
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @RequestMapping(value = "ctrlStateCharge", method = RequestMethod.POST)
-    public ResponseObject ctrlStateCharge(@RequestBody @Valid RequestObject<DeviceCtrlStateVo> requestObject) {
+    public ResponseObject ctrlStateCharge(@RequestBody @Valid RequestObject<String> requestObject) {
 
-        DeviceCtrlStateVo dto = requestObject.getData();
-
-        return success(boliweiCtrlService.ctrlStateCharge(dto));
+        return success(boliweiCtrlService.ctrlStateCharge(requestObject.getData()));
     }
 
     //syh bug 是否继续租赁(可能没用到)
@@ -345,7 +396,7 @@ public class OrderController extends BaseController {
     }
 
     //syh 充电柜，支付之前计算费用
-    @ApiOperation(value = "收费标准", notes = "收费标准", consumes = "application/json")
+    @ApiOperation(value = "查询充电柜收费标准", notes = "查询充电柜收费标准", consumes = "application/json")
     @RequestMapping(value = "/getFee", method = RequestMethod.POST)
     public @ResponseBody
     ResponseObject<FeeVo> getUser(@RequestBody @Valid RequestObject<String> requestObject) {
@@ -377,172 +428,17 @@ public class OrderController extends BaseController {
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @RequestMapping(value = "calFee", method = RequestMethod.POST)
     ResponseObject<AppOrderChargeVo> calFee(@RequestBody @Valid RequestObject<String> requestObject) {
-
-        AppUsingOrderDto appUsingOrderDto = new AppUsingOrderDto();
-
-        appUsingOrderDto.setSno(requestObject.getData());
-        AppOrderVo order = orderBaseService.getForAppOrder(appUsingOrderDto);
-
-        logger.info("order:" + order.getOrderNo());
-
-        OrderChargeByTime orderChargeByTime = orderChargeByTimeService.findOrderChargeInfo(order.getOrderNo());
-        logger.info(order.getOrderNo());
-        if (Objects.isNull(orderChargeByTime)) {
-            LeaseException.throwSystemException(LeaseExceEnums.ORDER_DONT_EXISTS);
-        }
-
-        //更新order_charge_by_time表
-        Date endTime = new Date();
-
-        //设置停止计时时间
-        orderChargeByTime.setEndTime(endTime);
-
-        //先判断站点有没有设定费用，如果没有则取默认值
-        String sno = requestObject.getData();
-        DeviceExtCabinetDto cabinetDto = deviceExtCabinetService.get(sno);
-
-        Double priceStorage = 0.0;
-        Double priceCharge = 0.0;
-
-        //设置储物价格和充电价格
-        if (ParamUtil.isNullOrEmptyOrZero(cabinetDto.getPriceCharge()) || ParamUtil.isNullOrEmptyOrZero(cabinetDto.getPriceStorage())) {
-
-            priceStorage = SysConfigUtils.get(CommonSystemConfig.class).getPriceStorage();
-            priceCharge = SysConfigUtils.get(CommonSystemConfig.class).getPriceCharge();
-
-        } else {
-            priceStorage = cabinetDto.getPriceStorage().doubleValue();
-            priceCharge = cabinetDto.getPriceCharge().doubleValue();
-        }
-
-        orderChargeByTime.setPriceStorage(priceStorage);
-        orderChargeByTime.setPriceCharge(priceCharge);
-
-        //设置实际充电时长(小时)
-        DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(appUsingOrderDto.getSno(), orderChargeByTime.getIdx());
-
-
-        //syh bug -- 如果是储物，则不计算充电费用
-        //syh bug （如果是储物，则不计算充电时长.理论上工控板会清零，但是实际上不会，会一直计时，所以这里需要做处理) --后面底层软件又处理好了。。。
-
-        if (orderChargeByTime.getTm().equals(0)) {
-            orderChargeByTime.setTmCharge(0.0);
-            orderChargeByTime.setAmountCharge(0.0);
-        } else {
-            orderChargeByTime.setTmCharge((double) deviceChargeCabinetDoor.getTm() / 60);
-            orderChargeByTime.setAmountCharge(priceCharge * (double) deviceChargeCabinetDoor.getTm() / 60);
-        }
-
-        //设置存储时长(小时)
-        long interval = (endTime.getTime() - orderChargeByTime.getCtime().getTime()) / 1000;
-        orderChargeByTime.setTmStorage((double) interval / 3600);
-
-        orderChargeByTime.setUtime(new Date());
-        orderChargeByTime.setAmountStorage(priceStorage * interval / 3600);
-
-        orderChargeByTime.updateById();
-
-        AppOrderChargeVo appOrderChargeVo = new AppOrderChargeVo();
-        appOrderChargeVo.setOrderNo(order.getOrderNo());
-
-        appOrderChargeVo.setPriceCharge(new BigDecimal(orderChargeByTime.getPriceCharge()));
-
-
-        appOrderChargeVo.setTmCharge(orderChargeByTime.getTmCharge());
-
-        appOrderChargeVo.setTmStorage(orderChargeByTime.getTmStorage());
-
-
-        appOrderChargeVo.setPriceCharge(new BigDecimal(orderChargeByTime.getPriceCharge()));
-
-        appOrderChargeVo.setPriceStorage(new BigDecimal(orderChargeByTime.getPriceStorage()));
-
-        appOrderChargeVo.setAmountCharge(new BigDecimal(orderChargeByTime.getAmountCharge()));
-
-        appOrderChargeVo.setAmountStorage(new BigDecimal(orderChargeByTime.getAmountStorage()));
-
-        appOrderChargeVo.setAmountTotal();
-
-        //更新订单金额
-        OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(order.getOrderNo());
-        if (orderBase == null) {
-            LeaseException.throwSystemException(LeaseExceEnums.ORDER_DONT_EXISTS);
-        }
-
-
-        //syh 2018.10.07 处理收费异常问题
-        /* ------------------------ start ------------------------------- */
-        Double currentOrderAmount = appOrderChargeVo.getAmountTotal().doubleValue();
-        Double initOrderAmount = orderBase.getAmount();
-
-        //syh bug (考虑到金额为0 的情况，为0 应该是刚下单又想开门的情况，这里最低支付0.01元)
-        Double amount = 0.01;
-        BigDecimal initOriginalPrice = new BigDecimal(0.01);
-        BigDecimal originalPrice = BigDecimal.valueOf(appOrderChargeVo.getAmountTotal().doubleValue());
-
-        if (currentOrderAmount > 0) {
-            amount = currentOrderAmount;
-            initOriginalPrice = originalPrice;
-        }
-
-        OrderBase orderBaseNew = null;
-
-        if ((currentOrderAmount > initOrderAmount || currentOrderAmount < initOrderAmount) &&
-                orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {
-
-            //如果金额不相等，则设置旧订单为过期
-            orderBase.setOrderStatus(OrderStatus.EXPIRE.getCode());
-            orderBaseService.updateById(orderBase);
-
-            //创建新订单
-            orderBaseNew = orderBase;
-            orderBaseNew.setOrderNo(LeaseUtil.generateOrderNo(TradeOrderType.CONSUME.getCode()));
-            orderBaseNew.setOrderStatus(OrderStatus.USING.getCode());
-
-            orderBaseNew.setAmount(amount);
-            orderBaseNew.setOriginalPrice(initOriginalPrice);
-            orderBaseNew.setUtime(new Date());
-
-            //下面是必须的，支付回调的时候要把第一次下单时候的订单号作为ctrl_number
-            orderBaseNew.setRenewOrderNo(orderBase.getRenewOrderNo());
-            orderBaseService.insert(orderBaseNew);
-
-            //插入新订单的order_charge_by_time
-            OrderChargeByTime orderChargeByTimeNew = orderChargeByTime;
-            orderChargeByTimeNew.setOrderNo(orderBaseNew.getOrderNo());
-            orderChargeByTimeService.insert(orderChargeByTimeNew);
-
-            //插入新订单的order_ext_by_quantity
-
-            OrderExtByQuantity orderExtByQuantity = new OrderExtByQuantity();
-            orderExtByQuantity.setOrderNo(orderBaseNew.getOrderNo());
-            orderExtByQuantity.setCtime(new Date());
-            //下面3个无意义，只是为了插入而插入
-            orderExtByQuantity.setQuantity(0d);
-            orderExtByQuantity.setPrice(0.00);
-            orderExtByQuantity.setServiceType("按分钟收费");
-            orderExtByQuantityService.insert(orderExtByQuantity);
-
-
-            appOrderChargeVo.setOrderNo(orderBaseNew.getOrderNo());
-
-        }
-
-
-        if (orderBaseNew == null) {
-            orderBase.setAmount(amount);
-            orderBase.setOriginalPrice(initOriginalPrice);
-            orderBase.setUtime(new Date());
-            orderBaseService.updateById(orderBase);
-        }
-
-
-
-
-        /* ------------------------ end ------------------------------- */
-
+        AppOrderChargeVo appOrderChargeVo = orderBaseService.getAppOrderChargeVo(requestObject.getData());
         return success(appOrderChargeVo);
+    }
 
+
+    @ApiOperation(value = "扫码时判断柜子是否维修中", notes = "扫码时判断柜子是否维修中", consumes = "application/json")
+    @RequestMapping(value = "/check", method = RequestMethod.POST)
+    @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
+    public @ResponseBody
+    ResponseObject<Boolean> chackDevice(@RequestBody @Valid RequestObject<String> requestObject) {
+        return success(orderBaseService.checkDevice(requestObject.getData()));
     }
 
 }

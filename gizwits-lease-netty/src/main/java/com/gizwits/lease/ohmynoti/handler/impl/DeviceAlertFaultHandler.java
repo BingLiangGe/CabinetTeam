@@ -9,7 +9,7 @@ import com.gizwits.lease.device.entity.DeviceAlarm;
 import com.gizwits.lease.device.service.DeviceAlarmService;
 import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.ohmynoti.handler.PushEventHandler;
-import com.gizwits.noti.noticlient.bean.res.body.AlertEventBody;
+import com.gizwits.noti.noticlient.bean.resp.body.AlertEventBody;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
@@ -34,7 +34,7 @@ public class DeviceAlertFaultHandler {
         if (StringUtils.isNotBlank(faultCode)) {
             Device device = deviceService.getDeviceByMacAndPk(mac, productKey);
             if (device == null) {
-                //log.error("====> 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
+                log.error("====>DeviceAlertFaultHandler 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
                 return;
             }
 

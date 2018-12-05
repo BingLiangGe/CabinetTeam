@@ -80,14 +80,15 @@ public class OrderBaseController extends BaseController {
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @ApiOperation(value = "分页列表", notes = "分页列表", consumes = "application/json")
     @RequestMapping(value = "/list", method = RequestMethod.POST)
-    @DefaultVersion(display = {"orderBaseListDto.orderNo", "orderBaseListDto.userName", "orderBaseListDto.deviceLaunchArea", "orderBaseListDto.deviceMac", "orderBaseListDto.pay", "orderBaseListDto.payTime", "payTypeDesc", "orderBaseListDto.serviceMode", "orderBaseListDto.idx", "orderStatus"})
+    //@DefaultVersion(display = {"orderBaseListDto.orderNo", "orderBaseListDto.userName", "orderBaseListDto.mobile", "leaseLocation", "orderBaseListDto.deviceLaunchArea", "orderBaseListDto.deviceMac", "orderBaseListDto.pay", "orderBaseListDto.payTime", "payTypeDesc", "orderBaseListDto.serviceMode", "orderBaseListDto.idx", "orderStatus"})
     public ResponseObject<Page<OrderListDto>> list(@RequestBody @Valid RequestObject<OrderQueryDto> requestObject) {
-        OrderQueryDto orderQueryDto = requestObject.getData();orderQueryDto.setSysUserIds(sysUserService.resolveSysUserAllSubIds(sysUserService.getCurrentUserOwner()));
+        OrderQueryDto orderQueryDto = requestObject.getData();
+        orderQueryDto.setSysUserIds(sysUserService.resolveSysUserAllSubIds(sysUserService.getCurrentUserOwner()));
         Page<OrderListDto> page = orderBaseService.getOrderListDtoPage(orderQueryDto);
         return success(page);
     }
 
-    @Version(uri = "/list", version = "boliwei", display = {"orderBaseListDto.orderNo", "orderBaseListDto.userName", "leaseLocation", "barCode", "orderBaseListDto.pay", "payTypeDes", "orderBaseListDto.idx","orderStatus"})
+    @Version(uri = "/list", version = "boliwei", display = {"orderBaseListDto.orderNo", "orderBaseListDto.userName", "orderBaseListDto.mobile", "leaseLocation", "orderBaseListDto.deviceLaunchArea", "orderBaseListDto.deviceMac", "orderBaseListDto.pay", "orderBaseListDto.payTime", "payTypeDesc", "orderBaseListDto.serviceMode", "orderBaseListDto.idx", "orderStatus"})
     public ResponseObject<Page<OrderListDto>> list2(@RequestBody @Valid RequestObject<OrderQueryDto> requestObject) {
         OrderQueryDto orderQueryDto = requestObject.getData();
         orderQueryDto.setSysUserIds(sysUserService.resolveSysUserAllSubIds(sysUserService.getCurrentUserOwner()));
@@ -102,17 +103,16 @@ public class OrderBaseController extends BaseController {
         return success(orderBaseService.getOrderListDtoPage(requestObject.getData()));
     }
 
-
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @ApiOperation(value = "订单详情", notes = "订单详情", consumes = "application/json")
     @RequestMapping(value = "/orderDetail", method = RequestMethod.POST)
-    @DefaultVersion(display = {"payTime", "orderNo", "userName", "pay", "idx","payType", "orderStatus", "payTime", "deviceMac", "deviceLaunchArea", "deviceUseTime", "serviceMode", "servicetype"})
+    @DefaultVersion(display = {"payTime", "orderNo", "mobile", "userName", "pay", "idx", "payType", "orderStatus", "payTime", "deviceMac", "deviceLaunchArea\", \"deviceUseTime", "serviceMode", "servicetype"})
     public ResponseObject<OrderDetailDto> orderDetail(@RequestBody @Valid ResponseObject<String> responseObject) {
         OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(responseObject.getData());
         return success(orderBaseService.orderDetail(orderBase));
     }
 
-    @Version(uri = "/orderDetail", version = "boliwei", display = {"rentalTime", "reTurnTime", "returnPlace", "payTime", "orderNo", "userName", "leaseLocation", "barCode", "pay", "idx", "payType", "orderStatus"})
+    @Version(uri = "/orderDetail", version = "boliwei", display = {"rentalTime", "reTurnTime", "returnPlace", "payTime", "orderNo", "deviceName", "mobile", "userName", "leaseLocation", "barCode", "pay", "idx", "payType", "orderStatus"})
     public ResponseObject<OrderDetailDto> orderDetail2(@RequestBody @Valid ResponseObject<String> responseObject) {
         OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(responseObject.getData());
         return success(orderBaseService.orderDetail(orderBase));
@@ -180,10 +180,10 @@ public class OrderBaseController extends BaseController {
         }
 
         //结束订单 这里先不用updateOrderChargeStatusAndHandle,因为没有定义从using到finish的操作
-        orderBaseService.updateOrderStatusAndHandle(orderBase, OrderStatus.FINISH.getCode());
+        //orderBaseService.updateOrderStatusAndHandle(orderBase, OrderStatus.FINISH.getCode());
 
         //改变柜子状态为可使用
-        deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(),orderBase.getIdx(),1);
+        deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(), orderBase.getIdx(), 1);
 
 
         return success();

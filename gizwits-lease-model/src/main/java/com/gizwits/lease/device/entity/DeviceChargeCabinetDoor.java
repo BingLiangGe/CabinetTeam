@@ -48,6 +48,11 @@ public class DeviceChargeCabinetDoor extends Model<DeviceChargeCabinetDoor> {
     @TableField("utime")
     private Date utime;
 
+    @TableField("gate_stat")
+    private Integer gateStat;
+    @TableField("charge_stat")
+    private Integer chargeStat;
+
 
     //单元柜能否使用
     @TableField("can_use")
@@ -146,4 +151,19 @@ public class DeviceChargeCabinetDoor extends Model<DeviceChargeCabinetDoor> {
         return this.sno;
     }
 
+    public Integer getGateStat() {
+        return gateStat;
+    }
+
+    public void setGateStat(Integer gateStat) {
+        this.gateStat = gateStat;
+    }
+
+    public Integer getChargeStat() {
+        return chargeStat;
+    }
+
+    public void setChargeStat(Integer chargeStat) {
+        this.chargeStat = chargeStat;
+    }
 }

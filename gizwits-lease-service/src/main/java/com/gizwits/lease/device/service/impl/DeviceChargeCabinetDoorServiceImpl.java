@@ -7,6 +7,7 @@ import com.gizwits.lease.device.dao.DeviceChargeCabinetDoorDao;
 import com.gizwits.lease.device.dao.DeviceChargeDao;
 import com.gizwits.lease.device.entity.DeviceCharge;
 import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
+import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDto;
 import com.gizwits.lease.device.service.DeviceChargeCabinetDoorService;
 import com.gizwits.lease.device.service.DeviceChargeService;
 import org.slf4j.Logger;
@@ -53,11 +54,31 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
 
     @Override
     public void updateDoorCanuseStatus(String deviceSno, Integer idx, Integer canUse) {
-        deviceChargeCabinetDoorDao.updateCanuseStatus(deviceSno,idx,canUse);
+        deviceChargeCabinetDoorDao.updateCanuseStatus(deviceSno, idx, canUse);
 
     }
 
+    /**
+     * 订单完成，仓门打开成功，则更新数据信息
+     *
+     * @param deviceSno
+     * @param idx
+     * @param canUse
+     * @param tm
+     */
+    @Override
+    public void updateDoorFinshInfo(String deviceSno, Integer idx, Integer canUse, Integer tm) {
+        deviceChargeCabinetDoorDao.updateCanuseStatus(deviceSno, idx, canUse);
+
+    }
     //syh-ver1023
+
+    /**
+     * 获取充电柜总数量
+     *
+     * @param deviceSno
+     * @return
+     */
     @Override
     public Integer getEmptyDoorsBySno(String deviceSno) {
 
@@ -66,5 +87,13 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
         return selectCount(entityWrapper);
     }
 
+    @Override
+    public Integer getUsingDoorsBySno(String deviceSno) {
+        return deviceChargeCabinetDoorDao.getCabinetDoorUsingCount(deviceSno);
+    }
 
+    @Override
+    public Integer getCountDoorsBySno(String deviceSno) {
+        return deviceChargeCabinetDoorDao.getCabinetDoorCount(deviceSno);
+    }
 }

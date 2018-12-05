@@ -1,20 +1,12 @@
 #        指定读取配置文件:dev(开发环境),prod(生产环境),qa(测试环境)
 spring:
   profiles:
-    active: dev
+    active: #spring.profiles.active#
 
-  redis:
-    database: 0
-    host: 47.106.233.47
-    port: 6379
-    password: yXpswO7SjEVp
-    pool:
-      max-active: 8     # 连接池最大连接数（使用负值表示没有限制）
-      max-idle: 8       # 连接池中的最大空闲连接
-      max-wait: -1      # 连接池最大阻塞等待时间（使用负值表示没有限制）
-      min-idle: 0       # 连接池中的最小空闲连接
-    timeout: 0        # 连接超时时间（毫秒）
-
+#日志
+logging:
+  config:
+    classpath: logback-#spring.profiles.active#.xml
 # ================== 开发环境 ================================
 ---
 spring:
@@ -22,9 +14,21 @@ spring:
       datasource:
                type: com.alibaba.druid.pool.DruidDataSource
                driverClassName: com.mysql.jdbc.Driver
-               url:  jdbc:mysql://47.106.233.47:3306/qscd?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
-               username: root
-               password: JCLJc3$8dI6#tB
+               url:  jdbc:mysql://47.107.165.239:3306/baobaotest?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+               username: baobao
+               password: X3ix6kTj8Y
+
+      redis:
+          database: 0
+          host: 47.107.165.239
+          port: 6380
+          password: ba5Rxi7xEtK
+          pool:
+            max-active: 8     # 连接池最大连接数（使用负值表示没有限制）
+            max-idle: 8       # 连接池中的最大空闲连接
+            max-wait: -1      # 连接池最大阻塞等待时间（使用负值表示没有限制）
+            min-idle: 0       # 连接池中的最小空闲连接
+            timeout: 0        # 连接超时时间（毫秒）
 #应用端口配置
 server:
      port: 8089
@@ -59,12 +63,24 @@ server:
 ---
 spring:
       profiles: qa
-      datasource:
-                type: com.alibaba.druid.pool.DruidDataSource
-                driverClassName: com.mysql.jdbc.Driver
-                url:  jdbc:mysql://127.0.0.1:3306/gizwits_lease_demo?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
-                username: root
-                password: 123456
+        datasource:
+          type: com.alibaba.druid.pool.DruidDataSource
+          driverClassName: com.mysql.jdbc.Driver
+          url:  jdbc:mysql://47.107.165.239:3306/baobaotest?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+          username: baobao
+          password: X3ix6kTj8Y
+
+        redis:
+          database: 0
+          host: 47.107.165.239
+          port: 6380
+          password: ba5Rxi7xEtK
+          pool:
+            max-active: 8     # 连接池最大连接数（使用负值表示没有限制）
+            max-idle: 8       # 连接池中的最大空闲连接
+            max-wait: -1      # 连接池最大阻塞等待时间（使用负值表示没有限制）
+            min-idle: 0       # 连接池中的最小空闲连接
+            timeout: 0        # 连接超时时间（毫秒）
 #应用端口配置
 server:
      port: 8081
@@ -76,9 +92,9 @@ spring:
       datasource:
                 type: com.alibaba.druid.pool.DruidDataSource
                 driverClassName: com.mysql.jdbc.Driver
-                url:  jdbc:mysql://rm-qshd-web-prod.mysql.rds.aliyuncs.com:3306/qshd_prod?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
-                username: web_qshd
-                password: qk48G$1jEW6z4uFu
+                url:  jdbc:mysql://119.23.16.126:3306/baobao?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+                username: root
+                password: mv8io&CSg74C
                 sql-script-encoding: utf-8  #指定SQL scripts编码
                 initialize: true  #是不是要初始化这些数据库文件
                 continueOnError: false #有了错误是否继续运行
@@ -98,6 +114,18 @@ spring:
                 connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
                  # 通过connectProperties属性来打开mergeSql功能；慢SQL记录
                 #useGlobalDataSourceStat: true                                 # 合并多个DruidDataSource的监控数据
+
+      redis:
+          database: 0
+          host: localhost
+          port: 6379
+          password: yXpswO7SjEVp
+          pool:
+            max-active: 8     # 连接池最大连接数（使用负值表示没有限制）
+            max-idle: 8       # 连接池中的最大空闲连接
+            max-wait: -1      # 连接池最大阻塞等待时间（使用负值表示没有限制）
+            min-idle: 0       # 连接池中的最小空闲连接
+            timeout: 0        # 连接超时时间（毫秒）
 #应用端口配置
 server:
      port: 8080
@@ -163,6 +191,8 @@ cron:
   deviceWeather: " 22 33 0/2 * * ? " #每隔2小时运行 更新设备天气
   everyHour: " 22 33 0/1 * * ? " #每隔1小时运行 生成数据
   everyMin: "0 */1 * * * ?" #每1分钟
+  everyDaySeventeenTime: "0 0 17 * * ?" #每天17点执行
+
 
 
 

@@ -203,7 +203,8 @@ public class OrderBase extends Model<OrderBase> {
 	@TableField("renew_order_no")
 	private String renewOrderNo;
 
-	public Integer getLaunchAreaId() {
+
+    public Integer getLaunchAreaId() {
 		return launchAreaId;
 	}
 
@@ -227,7 +228,8 @@ public class OrderBase extends Model<OrderBase> {
 		this.abnormalReason = abnormalReason;
 	}
 
-	/**
+
+    /**
 	 * 订单(商品)原价，优惠前的价格
 	 */
 	@TableField("original_price")

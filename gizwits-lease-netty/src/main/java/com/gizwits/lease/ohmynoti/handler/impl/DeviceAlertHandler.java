@@ -3,7 +3,7 @@ package com.gizwits.lease.ohmynoti.handler.impl;
 import com.alibaba.fastjson.JSONObject;
 import com.gizwits.lease.constant.AlarmType;
 import com.gizwits.lease.ohmynoti.handler.PushEventHandler;
-import com.gizwits.noti.noticlient.bean.res.body.AlertEventBody;
+import com.gizwits.noti.noticlient.bean.resp.body.AlertEventBody;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +31,7 @@ public class DeviceAlertHandler implements PushEventHandler {
                 productKey = data.getProductKey();
         AlertEventBody.Data detail = data.getData();
 
-        //log.info("设备告警===>pk:{} did:{} mac:{} detail:{}", productKey, did, mac, JSONObject.toJSONString(detail));
+        log.info("DeviceAlertHandler 设备告警===>pk:{} did:{} mac:{} detail:{}", productKey, did, mac, JSONObject.toJSONString(detail));
 
         String faultCode = detail.getAttrName();
         String displayName = detail.getAttrDisplayName();

@@ -12,7 +12,7 @@ import java.util.List;
 public class OrderChargeStatusMap extends HashMap<Integer, List<Integer>> {
     public OrderChargeStatusMap() {
         Integer[] arrForInit = {OrderStatus.USING.getCode()};
-        Integer[] arrForUsing = {OrderStatus.PAYED.getCode()};
+        Integer[] arrForUsing = {OrderStatus.PAYED.getCode(), OrderStatus.FINISH.getCode()};
         //Integer[] arrForPaying = {OrderStatus.PAYING.getCode(), OrderStatus.PAYED.getCode()};
         Integer[] arrForPayed = {OrderStatus.FINISH.getCode()};
 

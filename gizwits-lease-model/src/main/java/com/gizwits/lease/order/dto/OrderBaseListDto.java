@@ -26,6 +26,11 @@ public class OrderBaseListDto implements Serializable{
     /** 投放点名称 */
     private String deviceLaunchArea;
 
+    /**
+     * 设备名称
+     */
+    private String deviceName;
+
     /** 对应设备序列号 **/
     private String sno;
 
@@ -63,6 +68,17 @@ public class OrderBaseListDto implements Serializable{
 
     /** 用户手机 */
     private String mobile;
+
+    /***/
+    private String remark;
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
 
     public String getMobile() {
         return mobile;
@@ -186,5 +202,13 @@ public class OrderBaseListDto implements Serializable{
 
     public void setCardDiscount(BigDecimal cardDiscount) {
         this.cardDiscount = cardDiscount;
+    }
+
+    public String getDeviceName() {
+        return deviceName;
+    }
+
+    public void setDeviceName(String deviceName) {
+        this.deviceName = deviceName;
     }
 }

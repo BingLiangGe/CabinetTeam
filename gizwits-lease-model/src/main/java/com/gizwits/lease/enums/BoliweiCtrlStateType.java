@@ -14,9 +14,15 @@ public enum BoliweiCtrlStateType {
 	STAT_BORROW_WAITING_BATTERY_OUT("1102", "请取出电池"),//借电池过程：等待取出电池
 	STAT_BORROW_WAITING_CLOSE_DOOR("1103", "请关闭仓门"),//借电池过程：等待关门
 
+    /**
+     * 充电柜错误码
+     **/
+    BAOBAO_CHARGE_OPEN_DOOR_SUCCESS("1105", "柜门已打开，充电请关闭仓门"),
+    BAOBAO_CHARGE_OPEN_DOOR_STAT("1106", "门锁打开中"),
+    BAOBAO_CHARGE_OPEN_DOOR_ERROR("1107", "柜门打开失败"),
+    BAOBAO_CHARGE_CLOSE_DOOR_ERROR("1108", "柜门没有关闭"),
+    BAOBAO_CHARGE_CLOSE_DOOR_SUCCESS("1109", "柜门已关闭"),
 
-	//syh 1105-门锁打开成功
-	SUCCESS_CHARGE_OPEN_DOOR("1105","门已打开"),
 
 	STAT_EXCHANGE_REMAND_OPENING_D_LOCK("100", "门锁打开中"),//换电池过程中的还电池过程：开门锁中
 	STAT_EXCHANGE_REMAND_OPENING_B_LOCK("101", "电池锁打开中"),//换电池过程中的还电池过程：开电池锁中

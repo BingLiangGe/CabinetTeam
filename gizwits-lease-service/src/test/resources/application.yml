@@ -5,9 +5,9 @@ spring:
 
   redis:
     database: 0
-    host: localhost
-    port: 6379
-    password:
+    host: 47.107.165.239
+    port: 6380
+    password: ba5Rxi7xEtK
     pool:
       max-active: 8     # 连接池最大连接数（使用负值表示没有限制）
       max-idle: 8       # 连接池中的最大空闲连接
@@ -33,9 +33,9 @@ spring:
       datasource:
                type: com.alibaba.druid.pool.DruidDataSource
                driverClassName: com.mysql.jdbc.Driver
-               url:  jdbc:mysql://116.62.4.120:3306/gizwits_lease?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
-               username: root
-               password: charge@2017
+               url:  jdbc:mysql://47.107.165.239:3306/baobaotest?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+               username: baobao
+               password: X3ix6kTj8Y
 #应用端口配置
 server:
      port: 8090

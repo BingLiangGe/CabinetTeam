@@ -82,17 +82,19 @@ public interface CommonSystemConfig {
     //syh 充电收费模式id和收费价格
     @SysConfig(value = "88",remark = "宝保充电柜收费模式id")
     Integer getChargeServiceModeId();
-    @SysConfig(value = " ",remark = "宝保充电收费价格(元/小时)")
+
+    @SysConfig(value = "0.4", remark = "宝保充电收费价格(元/小时)")
     Double getPriceCharge();
-    @SysConfig(value = " ",remark = "宝保储物收费价格(元/小时)")
+
+    @SysConfig(value = "0.2", remark = "宝保储物收费价格(元/小时)")
     Double getPriceStorage();
     /**
      * 微信访问的路径 syh
      */
-    @SysConfig(value = "https://app-qscd.qishihuandian.com", remark = "APP服务器域名")
+    @SysConfig(value = "https://app.dgqishihddz.com", remark = "APP服务器域名")
     String getHostWithContext();
 
-    @SysConfig(value = "https://app-qscd.qishihuandian.com", remark = "静态资源访问地址")
+    @SysConfig(value = "https://app.dgqishihddz.com", remark = "静态资源访问地址")
     String getStaticResourceHost();
 
     @SysConfig(value = "/qrcode/wx_mini.jpg", remark = "微信小程序二维码地址")
@@ -158,10 +160,10 @@ public interface CommonSystemConfig {
     @SysConfig(value = "/data/lease/files/avatar/", remark = "头像存放位置")
     String getAvatarPath();
 
-    @SysConfig(value = "wx6cd6579fe9b54a7b", remark = "微信公众号APPID")
+    @SysConfig(value = "wxd1f9d4fc829fda1e", remark = "微信公众号APPID")
     String getWxAppId();
 
-    @SysConfig(value = "590acd1c881c0d89301e2eefa732603e", remark = "微信公众号APPSECRET")
+    @SysConfig(value = "caea14dd05acde6b5bd44eda1c5657c6", remark = "微信公众号APPSECRET")
     String getWxAppSecret();
 
     @SysConfig(value = "欢迎关注设备租赁", remark = "微信公众号关注推送")
@@ -259,16 +261,16 @@ public interface CommonSystemConfig {
     /**
      * app微信支付参数
      */
-    @SysConfig(value = "wx6cd6579fe9b54a7b", remark = "app微信支付appId")
+    @SysConfig(value = "wx5ae5cefee2694503", remark = "app微信支付appId")
     String getAppId();
 
-    @SysConfig(value = "590acd1c881c0d89301e2eefa732603e", remark = "app微信支付appSecret")
+    @SysConfig(value = "caea14dd05acde6b5bd44eda1c5657c6", remark = "app微信支付appSecret")
     String getAppSecret();
 
-    @SysConfig(value = "1503166951", remark = "app微信支付商户id")
+    @SysConfig(value = "1511100061", remark = "app微信支付商户id")
     String getPartnerId();
 
-    @SysConfig(value = "if4vy2zwyyplpaxgbdawxoo3y00o4hvq", remark = "app微信支付密钥")
+    @SysConfig(value = "XclMr2jJfuaWLUuRxPajuOStq9SfPzv7", remark = "app微信支付密钥")
     String getPartnerSecret();
 
     @SysConfig(value = "600",remark = "押金金额")

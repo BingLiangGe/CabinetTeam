@@ -29,7 +29,7 @@ import com.gizwits.lease.order.service.OrderExtCabinetService;
 import com.gizwits.lease.redis.RedisService;
 import com.gizwits.lease.user.service.UserChargeCardService;
 import com.gizwits.lease.util.DeviceUtil;
-import com.gizwits.noti.noticlient.bean.res.body.StatusKvEventBody;
+import com.gizwits.noti.noticlient.bean.resp.body.StatusKvEventBody;
 import com.gizwits.noti.noticlient.util.CommandUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.binary.Hex;
@@ -82,20 +82,20 @@ public class DeviceStatusKvHandler implements PushEventHandler {
                 productKey = data.getProductKey();
         JSONObject kv = data.getData();
 
-        //log.info("设备数据点===>pk:{} did:{} mac:{} kv:{}", productKey, did, mac, kv.toJSONString());
+        log.info("DeviceStatusKvHandler 设备数据点===>pk:{} did:{} mac:{} kv:{}", productKey, did, mac, kv.toJSONString());
         long startTime = System.currentTimeMillis();
         JSONObject existDevice = redisService.getDeviceCurrentStatus(productKey, mac);
         //Redis中还未缓存设备上报数据
         if (existDevice == null || existDevice.toJSONString().equals("{}")) {
-            log.info("======Device {} do not find in redis cache=====", mac);
+            log.info("==DeviceStatusKvHandler====Device {} do not find in redis cache=====", mac);
             Device dbDevice = deviceService.getDeviceByMacAndPk(mac, productKey);
             if (dbDevice == null) {
-                //log.error("====> 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
+                log.error("==DeviceStatusKvHandler==> 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
                 return;
             }
             if(dbDevice.getOnlineStatus().equals(DeviceStatus.OFFLINE.getCode())
                     || StringUtils.isBlank(dbDevice.getGizDid())){
-                log.info("======Device {} status is {} or GizDid is {}, update Device Status to ONLINE and GizDid====", mac, dbDevice.getOnlineStatus(), dbDevice.getGizDid());
+                log.info("==DeviceStatusKvHandler====Device {} status is {} or GizDid is {}, update Device Status to ONLINE and GizDid====", mac, dbDevice.getOnlineStatus(), dbDevice.getGizDid());
                 deviceService.updateDeviceOnOffLineStatus(mac, productKey, did, true);//数据库设备在线状态
             }
 
@@ -118,7 +118,7 @@ public class DeviceStatusKvHandler implements PushEventHandler {
             if (!equalRealTimeDataAndCacheData(productKey, mac, kv, existDevice)) {
                 Device dbDevice = deviceService.getDeviceByMacAndPk(mac, productKey);
                 if (dbDevice == null) {
-                    log.error("====> 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
+                    log.error("==DeviceStatusKvHandler==> 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
                     return;
                 }
 
@@ -132,7 +132,7 @@ public class DeviceStatusKvHandler implements PushEventHandler {
                 existDevice = redisService.getDeviceCurrentStatus(productKey, mac);
                 if(dbDevice.getOnlineStatus().equals(DeviceStatus.OFFLINE.getCode())
                         || StringUtils.isBlank(dbDevice.getGizDid())){
-                    log.info("======Device {} status is {} or GizDid is {}, update Device Status to ONLINE and GizDid====", mac, dbDevice.getOnlineStatus(), dbDevice.getGizDid());
+                    log.info("==DeviceStatusKvHandler====Device {} status is {} or GizDid is {}, update Device Status to ONLINE and GizDid====", mac, dbDevice.getOnlineStatus(), dbDevice.getGizDid());
                     redisService.cacheDeviceOnlineStatus(productKey, mac, true);//在线状态
                     deviceService.updateDeviceOnOffLineStatus(mac, productKey, did, true);//数据库设备在线状态
                 }
@@ -141,7 +141,7 @@ public class DeviceStatusKvHandler implements PushEventHandler {
             }
         }
         long costTime = System.currentTimeMillis() - startTime;
-        //if(costTime > 99) log.info("电池数据处理时间大于100毫秒===>{}", costTime);
+        if (costTime > 99) log.info("电池数据处理时间大于100毫秒===>{}", costTime);
     }
     
     /**
@@ -227,26 +227,26 @@ public class DeviceStatusKvHandler implements PushEventHandler {
     }
     
     private Boolean resolveDeviceStatus(String productKey, Device device, JSONObject jsonData) {
-        if(productKey.equals("158c6efa9eb64a72b259b18ca06b91af")){
+        /*if(productKey.equals("158c6efa9eb64a72b259b18ca06b91af")){
             if(jsonData.containsKey("Working_Mode")&&jsonData.getString("Working_Mode").equals("free")){
                 //log.info("====Product:{} ,Device:{} Working_Mode is Free.===",productKey, device.getMac());
                 updateDeviceStatus(device, DeviceStatus.FREE);
                 return true;
             }
-        }
+        }*/
 
         //使用完成,要修改订单状态和设备状态
         if (redisService.containsProductStatusCommand(productKey, StatusCommandType.FINISH.getCode())) {
             JSONObject commandJson = redisService.getProductStatusCommand(productKey, StatusCommandType.FINISH.getCode());
             if (DeviceUtil.equalCommandAndRealTimeData(commandJson, jsonData)) {
                 // TODO: 2017/8/21 享智云产品定制化
-                if (productKey.equals("438b24987e2f48ff85211227cc680892")) {
+                /*if (productKey.equals("438b24987e2f48ff85211227cc680892")) {
                     if (!jsonData.containsKey("DayRemaining")
                             || jsonData.getInteger("DayRemaining") != 0) {
 
                         return false;
                     }
-                }
+                }*/
 
                 //log.info("====Product:{} ,Device:{} upload data is equals FINISH command ,start finish order and update device status.===",productKey, device.getMac());
                 OrderBase orderBase = orderBaseService.getDeviceLastUsingOrder(device.getSno());
@@ -269,13 +269,13 @@ public class DeviceStatusKvHandler implements PushEventHandler {
             JSONObject commandJson = redisService.getProductStatusCommand(productKey, StatusCommandType.FREE.getCode());
             if (DeviceUtil.equalCommandAndRealTimeData(commandJson, jsonData)) {
                 // TODO: 2017/8/21 享智云产品定制化
-                if (productKey.equals("438b24987e2f48ff85211227cc680892")) {
+                /*if (productKey.equals("438b24987e2f48ff85211227cc680892")) {
                     if (!jsonData.containsKey("DayRemaining")
                             || jsonData.getInteger("DayRemaining") != 0) {
 
                         return false;
                     }
-                }
+                }*/
                 //log.info("====Product:{} ,Device:{} upload data is equals FREE command .===",productKey, device.getMac());
                 updateDeviceStatus(device, DeviceStatus.FREE);
                 return true;
@@ -287,13 +287,13 @@ public class DeviceStatusKvHandler implements PushEventHandler {
             JSONObject commandJson = redisService.getProductStatusCommand(productKey, StatusCommandType.USING.getCode());
             if (DeviceUtil.equalCommandAndRealTimeData(commandJson, jsonData)) {
                 // TODO: 2017/8/21 享智云产品定制化
-                if (productKey.equals("438b24987e2f48ff85211227cc680892")) {
+                /*if (productKey.equals("438b24987e2f48ff85211227cc680892")) {
                     if (!jsonData.containsKey("DayRemaining")
                             || jsonData.getInteger("DayRemaining") == 0) {
 
                         return false;
                     }
-                }
+                }*/
                 //log.info("====Product:{} ,Device:{} upload data is equals USING command .===",productKey, device.getMac());
                 updateDeviceStatus(device, DeviceStatus.USING);
                 return true;
