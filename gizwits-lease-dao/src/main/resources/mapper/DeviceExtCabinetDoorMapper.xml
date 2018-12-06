@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.device.dao.DeviceExtCabinetDoorDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.gizwits.lease.device.entity.DeviceExtCabinetDoor">
+        <id column="mac" property="mac"/>
+        <result column="serial" property="serial"/>
+        <result column="name" property="name"/>
+        <result column="door_enable" property="doorEnable"/>
+        <result column="utime" property="utime"/>
+    </resultMap>
+
+    <select id="listPage" resultMap="BaseResultMap"
+            parameterType="com.gizwits.lease.device.entity.dto.DeviceExtCabinetDoorQueryDto">
+        select
+        *
+        from device_ext_cabinet_door d
+        <include refid="query"></include>
+
+        order by d.utime DESC
+        limit #{begin},#{size}
+    </select>
+
+    <select id="findTotalSize" resultType="int">
+		 select count(d.mac) as cnt from device_ext_cabinet_door d
+		 where
+		 d.door_enable =1
+	</select>
+
+    <sql id="cloumns_list">
+        d.mac,d.serial,d.name, d.door_enable,d.utime
+    </sql>
+
+    <sql id="query">
+        <where>
+            <if test="doorEnable != null">
+                and d.door_enable = #{doorEnable}
+            </if>
+            <if test="name != null and name != ''">
+                and d.name like concat('%',#{name},'%')
+            </if>
+            <if test="beginTime != null ">
+                and d.utime <![CDATA[ >= ]]> #{beginTime}
+            </if>
+            <if test="beginTime != null  and endTime != null">
+                and d.utime  <![CDATA[ <= ]]> #{endTime }
+            </if>
+        </where>
+
+    </sql>
+
+    <sql id="limit_data">
+		limit #{begin},#{size}
+
+	</sql>
+
+</mapper>

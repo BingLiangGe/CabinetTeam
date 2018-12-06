@@ -1,0 +1,1 @@
+ALTER TABLE order_base ADD COLUMN is_abnormal int(1) COMMENT '异常状态：1，异常；正常订单默认为空';
