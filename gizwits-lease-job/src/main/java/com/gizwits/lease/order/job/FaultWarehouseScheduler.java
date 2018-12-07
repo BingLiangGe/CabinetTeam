@@ -38,7 +38,7 @@ public class FaultWarehouseScheduler {
     /**
      * 定时自动设置故障仓
      */
-    @Scheduled(cron = "#{cronConfig.orderAnalysis()}")
+    @Scheduled(cron = "#{cronConfig.getOrderAnalysis()}")
     public void FaultWarehouse() {
         logger.info("定时任务FaultWarehouseScheduler开始执行，时间为：" + DateKit.getTimestampString(new Date()));
         //根据异常订单判断，一天有3个订单异常，则修改为故障仓

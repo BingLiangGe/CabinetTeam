@@ -14,6 +14,13 @@
 
   <!--  开发的时候使用 jrebel 热部署  -->
 
+    <groupId>com.gizwits</groupId>
+    <artifactId>gizwits-lease-backend</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>gizwits-lease-backend</name>
+    <url>http://maven.apache.org</url>
+
+
     <profiles>
         <profile>
             <id>qa</id>
@@ -46,13 +53,7 @@
         </profile>
     </profiles>
 
-    <groupId>com.gizwits</groupId>
-  <artifactId>gizwits-lease-backend</artifactId>
-  <version>1.0-SNAPSHOT</version>
-  <name>gizwits-lease-backend</name>
-  <url>http://maven.apache.org</url>
-
-  <properties>
+    <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 

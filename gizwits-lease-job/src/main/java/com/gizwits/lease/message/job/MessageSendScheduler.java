@@ -26,7 +26,7 @@ public class MessageSendScheduler {
     @Autowired
     private CronConfig cronConfig;
 
-    @Scheduled(cron = "#{cronConfig. getEveryFiveMin()}")
+    @Scheduled(cron = "#{cronConfig.getEveryFiveMin()}")
     public void startSendMessage(){
         //开始时间
         Date date = new Date();
