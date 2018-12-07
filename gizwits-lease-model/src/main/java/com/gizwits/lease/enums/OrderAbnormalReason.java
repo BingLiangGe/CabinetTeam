@@ -5,7 +5,12 @@ public enum  OrderAbnormalReason {
 	SEND_COMMAND_FAIL(2, "云端下发指令失败"),
 	DEVICE_STATUS_WRONG(3, "设备上报状态有误"),
 	DEVICE_STATUS_TIMEOUT(4, "设备没有上报"),
-	USER_WRONG_OPERATE(5, "用户操作失误");
+	USER_WRONG_OPERATE(5, "用户操作失误"),
+	BAOBAO_CHARGE_OPEN_DOOR_SUCCESS(1105, "柜门已打开"),
+	BAOBAO_CHARGE_OPEN_DOOR_STAT(1106, "门锁打开中"),
+	BAOBAO_CHARGE_OPEN_DOOR_ERROR(1107, "柜门打开失败"),
+	BAOBAO_CHARGE_CLOSE_DOOR_ERROR(1108, "柜门没有关闭"),
+	BAOBAO_CHARGE_CLOSE_DOOR_SUCCESS(1109, "柜门已关闭"),;
 
 	OrderAbnormalReason(Integer code, String description) {
 		this.code = code;

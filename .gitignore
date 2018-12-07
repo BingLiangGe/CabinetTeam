@@ -1,0 +1,7 @@
+/.idea
+/gizwits-lease-backend/target
+/gizwits-lease-backend/data
+/gizwits-lease-common/target
+/gizwits-lease-dao/target
+/gizwits-lease-model/target
+/gizwits-lease-service/target

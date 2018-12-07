@@ -18,6 +18,7 @@ import com.gizwits.lease.device.service.DeviceChargeCabinetDoorService;
 import com.gizwits.lease.device.service.DeviceChargeService;
 import com.gizwits.lease.device.service.DeviceExtCabinetDoorService;
 import com.gizwits.lease.enums.DeviceCabinetDoorEnableStatus;
+import com.gizwits.lease.enums.OrderAbnormalReason;
 import com.gizwits.lease.exceptions.LeaseExceEnums;
 import com.gizwits.lease.order.entity.OrderBase;
 import com.gizwits.lease.order.entity.OrderChargeByTime;
@@ -323,14 +324,16 @@ public class BoliweiCabinetHandler {
             case BoliweiCtrlACParam.CTRL_TYPE_USED:
                 log.info("充电柜的短时间同一个仓门重复充电开仓指令 回复{}的{}流程，操作编号：{}", device.getMac(), param.getType(), protocol.getCtrl_number());
                 //判断当前订单是触发的哪个指令，柜子端做了处理，上报只有充电的才有
-                //更新订单为已完成
+                //更新整柜状态为空闲
+                deviceChargeService.upDeviceChargeWorkStatusBySnoTo(device.getSno(), DeviceWorkStatus.FREE.getCode());
                 //订单变更已完成
                 boliweiCtrlService.chargeFinishOrderC(device, protocol, "短时间重复指令开 " + param.getIdx() + " 号柜");
+                //设置柜子不忙
+                redisService.removeChargeCabinetLock(device.getSno());
                 break;
             default:
                 break;
         }
-
         boliweiCtrlService.saveChargeReplyData(device, protocol);
     }
 
@@ -476,7 +479,7 @@ public class BoliweiCabinetHandler {
         switch (type) {
             case BAOBAO_CHARGE_OPEN_DOOR_SUCCESS:
                 logger.info("充电柜，柜门已打开，订单变为已完成");
-                boliweiCtrlService.chargeFinishOrderC(device, protocol, type.getMsg());
+                boliweiCtrlService.chargeFinishOrderC(device, protocol, "finish：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());
                 break;
             case BAOBAO_CHARGE_OPEN_DOOR_STAT:
                 logger.info("充电柜，门锁打开中");
@@ -485,7 +488,7 @@ public class BoliweiCabinetHandler {
             case BAOBAO_CHARGE_OPEN_DOOR_ERROR:
                 logger.warn("充电柜，门锁打开失败，订单进入异常");
                 // 取电池，门没开，将订单变为异常
-                boliweiCtrlService.chargeAbnormalOrderCauseDevice(protocol, type.getMsg());
+                boliweiCtrlService.chargeAbnormalOrderCauseDevice(protocol, "finish：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_ERROR.getDescription());
                 break;
             case BAOBAO_CHARGE_CLOSE_DOOR_SUCCESS:
                 logger.info("充电柜，门锁已关闭");
@@ -595,6 +598,43 @@ public class BoliweiCabinetHandler {
         BoliweiCabinetProtocol protocolForSend = new BoliweiCabinetProtocol(BoliweiCabinetProtocol.OP_CTRL_STATE_FC);
         protocolForSend.setCtrl_number(protocol.getCtrl_number());
         boliweiCtrlService.sendBySnoti(device, protocolForSend);
+    }
+
+    @Data
+    private class FollowStateTimeTask extends TimerTask {
+
+        private String ctrlType;
+        private long startTime;
+        private Device device;
+        private BoliweiCabinetProtocol protocol;
+
+        FollowStateTimeTask(String ctrlType, long startTime, Device device, BoliweiCabinetProtocol protocol) {
+            this.ctrlType = ctrlType;
+            this.startTime = startTime;
+            this.device = device;
+            this.protocol = protocol;
+        }
+
+        @Override
+        public void run() {
+            if (System.currentTimeMillis() - startTime > 2 * 60 * 1000L) {
+                log.error("【博力威】跟踪控制过程{}超时还没有结束！！！", protocol.getCtrl_number());
+                //已修改成宝保，这里未用到 2018-11-17
+                /*BoliweiCtrlChargeRCParam ctrlChargeeRCParam = new BoliweiCtrlChargeRCParam();
+                ctrlChargeeRCParam.setResult(BoliweiCtrlStateRCParam.RESULT_FAILURE);
+                ctrlChargeeRCParam.setType(BoliweiCtrlStateType.TIMEOUT.getType()); //syh 备注 type
+                protocol.setParam(ctrlChargeeRCParam);
+                boliweiCtrlService.cacheCtrlState(protocol, 1);*/
+                this.cancel();
+                return;
+            }
+            try {
+                boliweiCtrlService.sendBySnoti(device, protocol);
+            } catch (Exception e) {
+                log.error("【博力威】跟踪控制过程" + protocol.getCtrl_number() + "下发指令失败", e);
+                this.cancel();
+            }
+        }
     }
 
     /**
@@ -717,43 +757,6 @@ public class BoliweiCabinetHandler {
                 }*/
 
 
-            }
-        }
-    }
-
-    @Data
-    private class FollowStateTimeTask extends TimerTask {
-
-        private String ctrlType;
-        private long startTime;
-        private Device device;
-        private BoliweiCabinetProtocol protocol;
-
-        FollowStateTimeTask(String ctrlType, long startTime, Device device, BoliweiCabinetProtocol protocol) {
-            this.ctrlType = ctrlType;
-            this.startTime = startTime;
-            this.device = device;
-            this.protocol = protocol;
-        }
-
-        @Override
-        public void run() {
-            if (System.currentTimeMillis() - startTime > 2 * 60 * 1000L) {
-                log.error("【博力威】跟踪控制过程{}超时还没有结束！！！", protocol.getCtrl_number());
-                //已修改成宝保，这里未用到 2018-11-17
-                /*BoliweiCtrlChargeRCParam ctrlChargeeRCParam = new BoliweiCtrlChargeRCParam();
-                ctrlChargeeRCParam.setResult(BoliweiCtrlStateRCParam.RESULT_FAILURE);
-                ctrlChargeeRCParam.setType(BoliweiCtrlStateType.TIMEOUT.getType()); //syh 备注 type
-                protocol.setParam(ctrlChargeeRCParam);
-                boliweiCtrlService.cacheCtrlState(protocol, 1);*/
-                this.cancel();
-                return;
-            }
-            try {
-                boliweiCtrlService.sendBySnoti(device, protocol);
-            } catch (Exception e) {
-                log.error("【博力威】跟踪控制过程" + protocol.getCtrl_number() + "下发指令失败", e);
-                this.cancel();
             }
         }
     }
