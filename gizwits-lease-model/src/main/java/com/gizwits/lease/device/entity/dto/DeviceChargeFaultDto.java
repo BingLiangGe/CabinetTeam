@@ -9,9 +9,7 @@ public class DeviceChargeFaultDto {
      */
     private List<String> snos;
 
-    /**
-     * 1,正常；6，故障
-     */
+    /** 1,正常；6，故障 */
     private Integer state;
 
     public List<String> getSnos() {

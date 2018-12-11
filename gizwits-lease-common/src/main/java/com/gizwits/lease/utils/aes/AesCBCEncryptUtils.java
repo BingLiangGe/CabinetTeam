@@ -21,7 +21,6 @@ public class AesCBCEncryptUtils {
 
     /**
      * AES加密字符串
-     *
      * @param key
      * @param initVector
      * @param value
@@ -51,7 +50,6 @@ public class AesCBCEncryptUtils {
 
     /**
      * AES解密字符串
-     *
      * @param key
      * @param initVector
      * @param encrypted
@@ -75,9 +73,7 @@ public class AesCBCEncryptUtils {
         return null;
     }
 
-    /**
-     * 将16进制转换为二进制
-     *
+    /**将16进制转换为二进制
      * @param hexStr
      * @return
      */
@@ -93,9 +89,7 @@ public class AesCBCEncryptUtils {
         return result;
     }
 
-    /**
-     * 将二进制转换成16进制
-     *
+    /**将二进制转换成16进制
      * @param buf
      * @return
      */

@@ -270,7 +270,7 @@ public interface OrderBaseService extends IService<OrderBase> {
     /**
      * 处理异常订单
      */
-    void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason, String remark);
+    void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason,String remark);
 
 	/**
 	 * 更新订单卡券优惠金额
@@ -288,16 +288,16 @@ public interface OrderBaseService extends IService<OrderBase> {
 	 *
 	 * @param userId 会员id
 	 * @param queryDate 日期，格式“2018-08-30”
-	 * @return double
-	 */
-	double getUserAmountByDay(Integer userId, String queryDate);
+     * @return double
+     */
+    double getUserAmountByDay(Integer userId,String queryDate);
 
     /**
-     * @return
      * @Author fuzball
      * @Description 获取订单闲时时长，返回单位分钟
      * @Date 16:38 2018/11/3
      * @Param
+     * @return
      **/
     double getOrderfreeTimeToMinute(Date orderCtime, Date orderEndtime);
 

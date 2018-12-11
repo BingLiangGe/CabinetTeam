@@ -5,6 +5,7 @@
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.gizwits.lease.statistical.entity.CountPeopleEnergy">
         <id column="id" property="id"/>
+        <result column="ctime" property="ctime"/>
         <result column="name" property="name"/>
         <result column="count_people" property="countPeople"/>
         <result column="count_use" property="countUse"/>
@@ -15,7 +16,7 @@
     <select id="listPage" resultMap="BaseResultMap"
             parameterType="com.gizwits.lease.statistical.dto.DataStatisticQueryDto">
         select
-        id,name,count_people,count_use,energy,time_str
+        id,name,count_people,count_use,energy,time_str,ctime
         from count_people_energy
         <include refid="query"></include>
         order by ctime DESC
@@ -26,6 +27,12 @@
         <where>
             <if test="name != null and name != ''">
                 and name like concat('%',#{name},'%')
+            </if>
+            <if test="beginTime != null ">
+                and ctime <![CDATA[ >= ]]> #{beginTime}
+            </if>
+            <if test="beginTime != null  and endTime != null">
+                and ctime  <![CDATA[ <= ]]> #{endTime }
             </if>
         </where>
     </sql>

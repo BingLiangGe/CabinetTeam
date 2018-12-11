@@ -38,7 +38,6 @@ public interface DeviceChargeService extends IService<DeviceCharge> {
 
     /**
      * 更新充电柜忙状态
-     *
      * @param deviceSno
      * @param workStaus
      * @return

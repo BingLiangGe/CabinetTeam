@@ -32,7 +32,6 @@ public class DeviceChargeController extends BaseController {
 
     /**
      * 设置充电柜状态为故障/启用
-     *
      * @param requestObject
      * @return
      */

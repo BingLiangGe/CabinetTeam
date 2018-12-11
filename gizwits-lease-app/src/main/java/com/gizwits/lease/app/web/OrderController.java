@@ -146,11 +146,11 @@ public class OrderController extends BaseController {
     }
 
     /**
-     * @return
      * @Author fuzball
      * @Description 充电柜下发查询指令
      * @Date 2018/11/17 13:33
      * @Param
+     * @return
      **/
     @ApiOperation(value = "充电柜下发查询指令", notes = "用户查询订单详情信息", consumes = "application/json")
     @RequestMapping(value = "/getCtrlstatChargeOrder", method = RequestMethod.POST)

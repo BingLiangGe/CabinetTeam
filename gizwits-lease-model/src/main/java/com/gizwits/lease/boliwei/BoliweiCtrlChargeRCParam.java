@@ -5,9 +5,9 @@ import lombok.Data;
 /**
  * @Author fuzball
  * @Description 充电柜查询指令返回数据
- * @Date 2018/11/16 16:28
+ * @Date 2018/11/16 16:28 
  * @Param
- * @return
+ * @return 
  **/
 @Data
 public class BoliweiCtrlChargeRCParam {

@@ -30,11 +30,9 @@ public interface DeviceChargeCabinetDoorService extends IService<DeviceChargeCab
 
     /**
      * 获取充电柜使用中总数
-     *
      * @param deviceSno
      * @return
      */
     Integer getUsingDoorsBySno(String deviceSno);
-
     Integer getCountDoorsBySno(String deviceSno);
 }

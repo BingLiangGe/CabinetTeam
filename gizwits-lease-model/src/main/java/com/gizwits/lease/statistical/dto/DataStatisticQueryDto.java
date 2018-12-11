@@ -2,6 +2,7 @@ package com.gizwits.lease.statistical.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.gizwits.boot.annotation.Query;
 import io.swagger.annotations.ApiModelProperty;
 
 import java.io.Serializable;
@@ -22,6 +23,32 @@ public class DataStatisticQueryDto implements Serializable {
     private Integer begin;
     @JsonIgnore
     private Integer end;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    private Date beginTime;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    private Date endTime;
+
+    @JsonIgnore
+    @Query(field = "name", operator = Query.Operator.in)
+    private List<String> ids;
+
+    public List<String> getIds() {
+        return ids;
+    }
+
+    public void setIds(List<String> ids) {
+        this.ids = ids;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 
     public Integer getCurrentPage() {
         return currentPage;
@@ -55,12 +82,19 @@ public class DataStatisticQueryDto implements Serializable {
         this.end = end;
     }
 
-    public String getName() {
-        return name;
+    public Date getBeginTime() {
+        return beginTime;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setBeginTime(Date beginTime) {
+        this.beginTime = beginTime;
     }
 
+    public Date getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(Date endTime) {
+        this.endTime = endTime;
+    }
 }

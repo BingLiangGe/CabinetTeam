@@ -18,7 +18,7 @@ public class BoliweiCtrlDoorStateRParam {
     public static final Integer CTRL_TYPE_ALL_ENABLE = 3;
 
     /**
-     * 柜子类型，，2=充电柜，3=换和充电一体，柜子出厂默认换电
+     *     柜子类型，，2=充电柜，3=换和充电一体，柜子出厂默认换电
      */
 //    public static final Integer MACHINE_TYPE_EXCHAGE = 1;//
 //    public static final Integer MACHINE_TYPE_CHARGING = 2;

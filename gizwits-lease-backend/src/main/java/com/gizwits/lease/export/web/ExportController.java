@@ -55,6 +55,12 @@ import com.gizwits.lease.product.service.ProductServiceModeService;
 import com.gizwits.lease.refund.dto.RefundInfoDto;
 import com.gizwits.lease.refund.dto.RefundListQueryDto;
 import com.gizwits.lease.refund.service.RefundApplyService;
+import com.gizwits.lease.statistical.dao.CountPeopleEnergyDao;
+import com.gizwits.lease.statistical.dto.DataQueryDto;
+import com.gizwits.lease.statistical.dto.DataStatisticListDto;
+import com.gizwits.lease.statistical.dto.DataStatisticQueryDto;
+import com.gizwits.lease.statistical.entity.CountPeopleEnergy;
+import com.gizwits.lease.statistical.service.CountPeopleEnergyService;
 import com.gizwits.lease.user.dto.UserForListDto;
 import com.gizwits.lease.user.dto.UserForQueryDto;
 import com.gizwits.lease.user.service.UserService;
@@ -147,6 +153,23 @@ public class ExportController extends BaseController {
     @Autowired
     private DeviceExtBatteryService deviceExtBatteryService;
 
+    @Autowired
+    private CountPeopleEnergyService dateStatisticsService;
+
+
+    @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
+    @ApiOperation(value = "设备列表导出", consumes = "application/json")
+    @PostMapping("/data/data/export")
+    @DefaultVersion
+    public void DateStatisticsDate(@RequestBody @Valid RequestObject<ExportHelper<DataStatisticQueryDto, String>> requestObject, HttpServletResponse response) {
+        ExportHelper<DataStatisticQueryDto, String> helper = requestObject.getData();
+        Pageable<DataStatisticQueryDto> pageable = getPageable();
+        pageable.setQuery(Objects.isNull(helper.getQuery()) ? new DataStatisticQueryDto() : helper.getQuery());
+        pageable.getQuery().setIds(helper.getIds());
+        Page<CountPeopleEnergy> result = dateStatisticsService.getDataListDtoPage(pageable);
+        export("站点数据", helper, result.getRecords(), response);
+
+    }
 
 
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)

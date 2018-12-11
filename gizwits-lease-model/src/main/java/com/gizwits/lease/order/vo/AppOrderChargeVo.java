@@ -90,6 +90,10 @@ public class AppOrderChargeVo {
         this.amountFreetime = amountFreetime;
     }
 
+    public BigDecimal getTmStorage() {
+        return tmStorage;
+    }
+
     public Date getChargeEndTime() {
         return chargeEndTime;
     }
@@ -120,10 +124,6 @@ public class AppOrderChargeVo {
 
     public void setAmountBusyTime(BigDecimal amountBusyTime) {
         this.amountBusyTime = amountBusyTime;
-    }
-
-    public BigDecimal getTmStorage() {
-        return tmStorage;
     }
 
     public String getOrderNo() {
@@ -158,6 +158,10 @@ public class AppOrderChargeVo {
         this.idx = idx;
     }
 
+    public BigDecimal getAmountTotal() {
+        return amountTotal;
+    }
+
     public void setTmStorage(BigDecimal tmStorage) {
         this.tmStorage = tmStorage;
     }
@@ -168,10 +172,6 @@ public class AppOrderChargeVo {
 
     public void setTmCharge(BigDecimal tmCharge) {
         this.tmCharge = tmCharge;
-    }
-
-    public BigDecimal getAmountTotal() {
-        return amountTotal;
     }
 
     public BigDecimal getPriceStorage() {

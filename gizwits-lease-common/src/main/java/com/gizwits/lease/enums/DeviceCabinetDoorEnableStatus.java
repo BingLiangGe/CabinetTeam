@@ -24,21 +24,12 @@ public enum DeviceCabinetDoorEnableStatus {
     Integer code;
     String desc;
 
-    DeviceCabinetDoorEnableStatus(Integer code, String desc) {
-        this.code = code;
-        this.desc = desc;
-    }
-
     public static String getName(Integer code) {
         return map.get(code);
     }
-
-    public static Map<Integer, String> getMap() {
-        return map;
-    }
-
-    public static void setMap(Map<Integer, String> map) {
-        DeviceActiveStatusType.map = map;
+    DeviceCabinetDoorEnableStatus(Integer code, String desc) {
+        this.code = code;
+        this.desc = desc;
     }
 
     public Integer getCode() {
@@ -55,5 +46,13 @@ public enum DeviceCabinetDoorEnableStatus {
 
     public void setDesc(String desc) {
         this.desc = desc;
+    }
+
+    public static Map<Integer, String> getMap() {
+        return map;
+    }
+
+    public static void setMap(Map<Integer, String> map) {
+        DeviceActiveStatusType.map = map;
     }
 }

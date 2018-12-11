@@ -1003,24 +1003,22 @@ public class RedisService {
         }
         return JSONObject.parseObject(json);
     }
-
     /**
-     * @return
      * @Author fuzball
      * @Description 缓存订单仓门信息
-     * @Date 2018/11/26 15:53
+     * @Date 2018/11/26 15:53 
      * @Param
+     * @return 
      **/
     public void cacheChargeOrderCabinetCtrlState(String orderNo, JSONObject jsonObject) {
         redisTemplate.opsForValue().set(ORDER_CHARGE_DOOR + orderNo, jsonObject.toJSONString(), 120L, TimeUnit.SECONDS);
     }
-
     /**
-     * @return
      * @Author fuzball
      * @Description 获取缓存的订单仓门信息
-     * @Date 2018/11/26 15:53
+     * @Date 2018/11/26 15:53 
      * @Param
+     * @return 
      **/
     public JSONObject getChargeOrderCabinetCtrlState(String orderNo) {
         String json = (String) redisTemplate.opsForValue().get(ORDER_CHARGE_DOOR + orderNo);
@@ -1205,7 +1203,6 @@ public class RedisService {
 
     /**
      * 故障仓门禁用启用状态回应结果缓存
-     *
      * @param mac
      * @param doorIndex
      * @param EnableStatus
@@ -1219,9 +1216,9 @@ public class RedisService {
 
     /**
      * 获取故障仓门禁用启用状态回应结果缓存
-     *
      * @param mac
      * @param doorIndex
+     *
      */
     public Integer getFaultDoorOpConfigRCommand(String mac, Integer doorIndex) {
         if (StringUtils.isEmpty(mac) || Objects.isNull(doorIndex)) {

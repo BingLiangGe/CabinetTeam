@@ -113,12 +113,12 @@ public class WxPayCallbackListener {
     }
 
     /**
-     * @return
      * @Author fuzball
      * @Description 宝保发送指令开仓  订单完成
      * @Date 13:58 2018/11/13
      * @Param device
      * @Param orderBase
+     * @return
      **/
     private void ctrlBaobao(Device device, OrderBase orderBase) {
         if (orderBase.getOrderType().equals(1)) {

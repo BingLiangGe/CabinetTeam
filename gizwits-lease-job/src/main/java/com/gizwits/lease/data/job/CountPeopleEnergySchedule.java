@@ -68,6 +68,9 @@ public class CountPeopleEnergySchedule {
         logger.info("定时任务CountPeopleEnergySchedule执行结束，时间为：" + DateKit.getTimestampString(new Date()));
 
 
+
+
+
     }
 
 

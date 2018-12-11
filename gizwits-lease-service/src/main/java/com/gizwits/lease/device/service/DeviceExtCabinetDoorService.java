@@ -30,7 +30,6 @@ public interface DeviceExtCabinetDoorService extends IService<DeviceExtCabinetDo
 
     /**
      * 仓门禁用和启用接口
-     *
      * @param deviceExtCabinetDoorDto
      * @return
      */
@@ -38,7 +37,6 @@ public interface DeviceExtCabinetDoorService extends IService<DeviceExtCabinetDo
 
     /**
      * 故障仓列表
-     *
      * @param pageable
      * @return
      */
@@ -47,7 +45,6 @@ public interface DeviceExtCabinetDoorService extends IService<DeviceExtCabinetDo
     /**
      * 根据柜子sno 和柜子仓门编号获取具体的仓门信息
      * micheal.chen
-     *
      * @param cabinetSno
      * @param serial
      * @return

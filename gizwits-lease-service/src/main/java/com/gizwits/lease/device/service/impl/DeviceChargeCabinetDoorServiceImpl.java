@@ -75,7 +75,6 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
 
     /**
      * 获取充电柜总数量
-     *
      * @param deviceSno
      * @return
      */
@@ -91,7 +90,6 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
     public Integer getUsingDoorsBySno(String deviceSno) {
         return deviceChargeCabinetDoorDao.getCabinetDoorUsingCount(deviceSno);
     }
-
     @Override
     public Integer getCountDoorsBySno(String deviceSno) {
         return deviceChargeCabinetDoorDao.getCabinetDoorCount(deviceSno);

@@ -11,13 +11,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 订单异常记录表 mapper 接口
  *
+ * 订单异常记录表 mapper 接口
  * @author zsy
  */
 public interface OrderAbnormalReasonDao extends BaseMapper<OrderAbnormalReason> {
 
     /**
+     *
      * @return COUNT(idx), idx
      */
     List<EntityMap> countBySno(@Param("date") Date date);

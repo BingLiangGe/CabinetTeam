@@ -77,14 +77,10 @@ public class OrderDetailDto implements Serializable{
      * 充电价格
      */
     private Double amountCharge;
-    /**
-     * 免费储物开始时间
-     */
+    /** 免费储物开始时间 */
     @JsonFormat(pattern = Constants.DEFAULT_DATE_PATTERN, timezone = "GMT+8")
     private Date freeStorageStartTime;
-    /**
-     * 免费储物结束时间
-     */
+    /**免费储物结束时间*/
     @JsonFormat(pattern = Constants.DEFAULT_DATE_PATTERN, timezone = "GMT+8")
     private Date freeStorageEndTime;
     /**
@@ -94,10 +90,8 @@ public class OrderDetailDto implements Serializable{
     /**
      * 储物价格
      */
-    private Double storageAmount;
-    /**
-     * 仓门编号
-     */
+    private  Double storageAmount;
+    /** 仓门编号 */
     private Integer idx;
 
     public Integer getIdx() {

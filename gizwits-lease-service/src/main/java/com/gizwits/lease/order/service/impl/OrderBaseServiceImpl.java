@@ -233,7 +233,6 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
     /**
      * 充电柜，支付之前计算费用
      * zsy
-     *
      * @param sno
      * @return
      */
@@ -417,7 +416,6 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
     /**
      * 更新OrderChargeByTime，修改储物时长、充电时长、更新时间等字段
-     *
      * @param orderBase
      * @return
      */
@@ -754,7 +752,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
     public OrderDetailDto orderDetail(OrderBase orderBase) {
 
         /**  运营前台查看订单详情时，更新数据库订单信息 */
-        if (orderBase.getOrderStatus() != 5)
+        if (orderBase.getOrderStatus() == 4)
             updateOrderChargeByTime(orderBase);
 
         OrderDetailDto orderDetailDto = createOrderDetailDto(orderBase);
@@ -3114,11 +3112,11 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
     }
 
     /**
-     * @return
      * @Author fuzball
      * @Description 改进方法，增加备注，方便记录订单异常的情况，且故障原因
-     * @Date 2018/11/26 11:13
+     * @Date 2018/11/26 11:13 
      * @Param
+     * @return 
      **/
     @Override
     public void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason, String remark) {
@@ -3260,7 +3258,6 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
     /**
      * 查询使用人数
-     *
      * @param orderStatu
      * @param sno
      * @param time

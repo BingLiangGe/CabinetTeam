@@ -6,8 +6,8 @@ import com.gizwits.lease.report.entity.OrderAbnormalReason;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * 订单异常记录 interf
  *
+ *订单异常记录 interf
  * @author zsy
  */
 public interface OrderAbnormalReasonService extends IService<OrderAbnormalReason> {

@@ -86,7 +86,6 @@ public class DeviceExtCabinetController extends BaseController {
 
     /**
      * 故障仓设置
-     *
      * @param requestObject
      * @return
      */

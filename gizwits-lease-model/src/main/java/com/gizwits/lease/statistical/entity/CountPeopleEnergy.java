@@ -53,10 +53,6 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
 
     private Date ctime;
 
-    public static long getSerialVersionUID() {
-        return serialVersionUID;
-    }
-
     public Date getCtime() {
         return ctime;
     }
@@ -87,6 +83,10 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
 
     public void setCountPeople(Integer countPeople) {
         this.countPeople = countPeople;
+    }
+
+    public static long getSerialVersionUID() {
+        return serialVersionUID;
     }
 
     public Integer getCountUse() {

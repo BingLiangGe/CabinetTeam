@@ -75,7 +75,7 @@ public class OrderBase extends Model<OrderBase> {
 	@TableField("service_mode_detail_id")
 	private Integer serviceModeDetailId;
     /**
-     * 订单状态,0:创建 1:支付中 2:支付完成 3:服务中 4:订单完成 5:订单失败
+     * 订单状态,0:创建 1:支付中 2:支付完成 3:服务中 4:订单完成 5:订单失败（这个订单状态注解是错的）
      */
 	@TableField("order_status")
 	private Integer orderStatus;
@@ -202,11 +202,11 @@ public class OrderBase extends Model<OrderBase> {
 
 	@TableField("renew_order_no")
 	private String renewOrderNo;
-
-
-    public Integer getLaunchAreaId() {
-		return launchAreaId;
-	}
+    /**
+     * 订单(商品)原价，优惠前的价格
+     */
+    @TableField("original_price")
+    private BigDecimal originalPrice;
 
 	public void setLaunchAreaId(Integer launchAreaId) {
 		this.launchAreaId = launchAreaId;
@@ -226,14 +226,11 @@ public class OrderBase extends Model<OrderBase> {
 
 	public void setAbnormalReason(Integer abnormalReason) {
 		this.abnormalReason = abnormalReason;
+    }
+
+    public Integer getLaunchAreaId() {
+        return launchAreaId;
 	}
-
-
-    /**
-	 * 订单(商品)原价，优惠前的价格
-	 */
-	@TableField("original_price")
-	private BigDecimal originalPrice;
 
 	/**
 	 * 使用的卡券ID

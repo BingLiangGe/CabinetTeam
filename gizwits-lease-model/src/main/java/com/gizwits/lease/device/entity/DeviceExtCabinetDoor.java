@@ -90,6 +90,6 @@ public class DeviceExtCabinetDoor extends Model<DeviceExtCabinetDoor> {
     @Override
     protected Serializable pkVal() {
         return this.mac;
-    }
+	}
 
 }

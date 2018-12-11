@@ -42,4 +42,21 @@ public class CountPeopleEnergyServiecImpl extends ServiceImpl<CountPeopleEnergyD
         return page;
     }
 
+    @Override
+    public Page<CountPeopleEnergy> getDataListDtoPage(Pageable<DataStatisticQueryDto> pageable) {
+
+        DataStatisticQueryDto query = pageable.getQuery();
+        if (pageable.getCurrent() < 1) {
+            pageable.setCurrent(1);
+        }
+        query.setBegin((pageable.getCurrent() - 1) * pageable.getSize());
+        query.setEnd(pageable.getCurrent() * pageable.getSize());
+        query.setPagesize(pageable.getSize());
+        List<CountPeopleEnergy> orderBaseListDtos = countPeopleEnergyDao.listPage(query);
+        Page<CountPeopleEnergy> page = new Page<>();
+        page.setSize(pageable.getSize());
+        page.setCurrent(pageable.getCurrent());
+        page.setRecords(orderBaseListDtos);
+        return page;
+    }
 }
