@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="3b417774-a741-4b20-bf12-8efeb58c6018" name="Default" comment="fix bug job配置文件">
+    <list default="true" id="3b417774-a741-4b20-bf12-8efeb58c6018" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/BoliweiCabinetHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/gizwits-lease-netty/src/main/java/com/gizwits/lease/ohmynoti/handler/impl/BoliweiCabinetHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java" beforeDir="false" afterPath="$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/gizwits-lease-service/target/" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-dao/target/" />
@@ -60,11 +58,20 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="BoliweiCtrlService.java" pinned="false" current-in-tab="true">
+      <file leaf-file-name="BoliweiCtrlService.java" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="430">
-              <caret line="619" column="13" selection-start-line="619" selection-start-column="13" selection-end-line="619" selection-end-column="13" />
+            <state relative-caret-position="680">
+              <caret line="623" selection-start-line="623" selection-end-line="623" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="application.yml" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/application.yml">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="2275">
+              <caret line="91" column="8" selection-start-line="91" selection-start-column="8" selection-end-line="91" selection-end-column="8" />
             </state>
           </provider>
         </entry>
@@ -73,7 +80,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>OP_CTRL_STATE_FC</find>
       <find>控制失败</find>
       <find>ILLEGAL_PARAMETERS</find>
       <find>cacheDoors</find>
@@ -103,6 +109,7 @@
       <find>everyFiveMin</find>
       <find>everyDaySeventeenTime</find>
       <find>orderAnalysis</find>
+      <find>remark</find>
     </findStrings>
     <dirStrings>
       <dir>D:\baoB\project\backend</dir>
@@ -237,6 +244,32 @@
             <path>
               <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
               <item name="CabinetTeam" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="CabinetTeam" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-backend" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="CabinetTeam" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-backend" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="CabinetTeam" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-backend" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="main" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
+              <item name="CabinetTeam" type="462c0819:PsiDirectoryNode" />
+              <item name="gizwits-lease-backend" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="main" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="gizwits-lease" type="b2602c69:ProjectViewProjectNode" />
@@ -812,21 +845,7 @@
       <workItem from="1544061326696" duration="785000" />
       <workItem from="1544171662614" duration="7113000" />
       <workItem from="1544180911015" duration="524000" />
-      <workItem from="1544496744618" duration="463000" />
-    </task>
-    <task id="LOCAL-00024" summary="fix bug 查询仓门状态信息">
-      <created>1542714242699</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
-      <option name="project" value="LOCAL" />
-      <updated>1542714242699</updated>
-    </task>
-    <task id="LOCAL-00025" summary="拆分打包环境配置文件">
-      <created>1542785808587</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1542785808587</updated>
+      <workItem from="1544496744618" duration="1358000" />
     </task>
     <task id="LOCAL-00026" summary="fix 拆分redis打包环境配置文件 默认打包dev">
       <created>1542790742138</created>
@@ -1157,7 +1176,21 @@
       <option name="project" value="LOCAL" />
       <updated>1544180090335</updated>
     </task>
-    <option name="localTasksCounter" value="73" />
+    <task id="LOCAL-00073" summary="fix bug 订单反馈原因内容的展示">
+      <created>1544497309199</created>
+      <option name="number" value="00073" />
+      <option name="presentableId" value="LOCAL-00073" />
+      <option name="project" value="LOCAL" />
+      <updated>1544497309199</updated>
+    </task>
+    <task id="LOCAL-00074" summary="同步宝保代码">
+      <created>1544497826016</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1544497826016</updated>
+    </task>
+    <option name="localTasksCounter" value="75" />
     <servers />
   </component>
   <component name="TestHistory">
@@ -1193,7 +1226,7 @@
     </history-entry>
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="389827000" />
+    <option name="totallyTimeSpent" value="390722000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -1206,7 +1239,6 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
-    <editor active="true" />
     <layout>
       <window_info anchor="right" id="Palette" order="10" />
       <window_info anchor="bottom" id="Event Log" order="17" sideWeight="0.5010661" side_tool="true" weight="0.50108224" />
@@ -1228,11 +1260,11 @@
       <window_info anchor="bottom" id="Java Enterprise" order="12" weight="0.32900432" />
       <window_info anchor="right" id="Capture Analysis" order="5" />
       <window_info anchor="bottom" id="Run Dashboard" order="18" sideWeight="0.49573562" weight="0.36471862" />
-      <window_info anchor="bottom" id="Version Control" order="14" sideWeight="0.49946696" weight="0.29144096" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="14" sideWeight="0.49946696" visible="true" weight="0.5557963" />
       <window_info anchor="bottom" id="Run" order="2" weight="0.32827735" />
       <window_info anchor="bottom" id="Spring" order="8" />
-      <window_info anchor="bottom" id="Terminal" order="9" weight="0.14842904" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.1673774" />
+      <window_info anchor="bottom" id="Terminal" order="9" weight="0.59371614" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.1673774" />
       <window_info anchor="bottom" id="Problems" order="16" weight="0.32827735" />
       <window_info anchor="right" id="Bean Validation" order="9" />
       <window_info id="Web" order="7" side_tool="true" />
@@ -1323,8 +1355,6 @@
     <option name="myLimit" value="2678400000" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="fix bug 查询指令下发后，上报仓门信息缓存到redis" />
-    <MESSAGE value="fix bug 更新查询指令到数据库" />
     <MESSAGE value="fix bug 修改下发指令为当前订单号" />
     <MESSAGE value="fix bug 后台结束订单" />
     <MESSAGE value="fix bug 后台手动结束订单，从使用中变为订单完成" />
@@ -1348,7 +1378,9 @@
     <MESSAGE value="fix 更新构建配置文件" />
     <MESSAGE value="fix 补充文件" />
     <MESSAGE value="fix bug job配置文件" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix bug job配置文件" />
+    <MESSAGE value="fix bug 订单反馈原因内容的展示" />
+    <MESSAGE value="同步宝保代码" />
+    <option name="LAST_COMMIT_MESSAGE" value="同步宝保代码" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />
   </component>
@@ -1641,13 +1673,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/application.yml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="450">
-          <caret line="93" column="15" lean-forward="true" selection-start-line="71" selection-end-line="93" selection-end-column="15" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/gizwits-lease-job/src/main/resources/application.yml">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="175">
@@ -1692,8 +1717,15 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="430">
-          <caret line="619" column="13" selection-start-line="619" selection-start-column="13" selection-end-line="619" selection-end-column="13" />
+        <state relative-caret-position="680">
+          <caret line="623" selection-start-line="623" selection-end-line="623" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/gizwits-lease-backend/src/main/resources/application.yml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="2275">
+          <caret line="91" column="8" selection-start-line="91" selection-start-column="8" selection-end-line="91" selection-end-column="8" />
         </state>
       </provider>
     </entry>
