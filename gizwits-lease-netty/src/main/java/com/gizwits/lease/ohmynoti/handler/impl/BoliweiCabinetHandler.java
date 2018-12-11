@@ -441,7 +441,7 @@ public class BoliweiCabinetHandler {
             case BAOBAO_CHARGE_OPEN_DOOR_SUCCESS:  //1105
                 logger.info("充电柜，柜门已打开，订单使用中");
                 //订单不做处理
-                boliweiCtrlService.chargeUsingOrderC(device, protocol, type.getMsg());
+                boliweiCtrlService.chargeUsingOrderC(device, protocol, OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());
                 break;
             case BAOBAO_CHARGE_OPEN_DOOR_STAT:  // 1106
                 logger.info("充电柜，门锁打开中,无需处理");
@@ -450,7 +450,7 @@ public class BoliweiCabinetHandler {
             case BAOBAO_CHARGE_OPEN_DOOR_ERROR:  // 1107
                 logger.warn("充电柜，门锁打开失败 ,订单变更已完成");
                 //订单变更已完成
-                boliweiCtrlService.chargeFinishOrderC(device, protocol, type.getMsg());
+                boliweiCtrlService.chargeFinishOrderC(device, protocol, OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_ERROR.getDescription());
                 break;
             case BAOBAO_CHARGE_CLOSE_DOOR_ERROR:  //1108
                 logger.info("充电柜，没有关闭仓门");

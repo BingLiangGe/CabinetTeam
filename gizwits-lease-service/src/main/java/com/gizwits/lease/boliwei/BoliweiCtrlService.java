@@ -613,7 +613,11 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
         redisService.lock(BoliweiCabinetProtocol.class, protocol.getCtrl_number(), () -> {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
             String remark = orderBase.getRemark();
-            remark = remark + "|" + reason;
+            if (remark == null) {
+                remark = reason;
+            } else {
+                remark = remark + " | " + reason;
+            }
             orderBase.setRemark(remark);
             orderBase.updateById();
             orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
@@ -637,7 +641,11 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             log.info("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
             orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
             String remark = orderBase.getRemark();
-            remark = remark + "|" + reason;
+            if (remark == null) {
+                remark = reason;
+            } else {
+                remark = remark + " | " + reason;
+            }
             orderBase.setRemark(remark);
             if (!orderBase.getOrderStatus().equals(OrderStatus.FINISH.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.FINISH.getCode());
@@ -666,7 +674,11 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
             log.warn("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
             String remark = orderBase.getRemark();
-            remark = remark + "|" + reason;
+            if (remark == null) {
+                remark = reason;
+            } else {
+                remark = remark + " | " + reason;
+            }
             orderBase.setRemark(remark);
             if (!orderBase.getOrderStatus().equals(OrderStatus.ABNORMAL.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.ABNORMAL.getCode());
