@@ -20,6 +20,8 @@ public class OrderQueryDto implements Serializable{
     private Integer userId;
     private  String orderNo;
 
+    private String deviceName;
+
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss",timezone="GMT+8")
     private Date beginTime;
 
@@ -59,6 +61,14 @@ public class OrderQueryDto implements Serializable{
     private List<String> snos;
 
     private String sno;
+
+    public String getDeviceName() {
+        return deviceName;
+    }
+
+    public void setDeviceName(String deviceName) {
+        this.deviceName = deviceName;
+    }
 
     public String getMobile() {
         return mobile;

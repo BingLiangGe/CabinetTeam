@@ -9,14 +9,14 @@ import java.util.Date;
  * 统计查询dto
  * Created by yinhui on 2017/7/20.
  */
-public class DataStatisticListDto implements Serializable {
+public class DataStatisticListDto implements Serializable{
 
-    private Integer id;
-    private String name;
-    private Integer countPeople;
-    private Integer countUse;
-    private double energy;
-    private String timeStr;
+    private  Integer id;
+    private  String name;
+    private  Integer countPeople;
+    private  Integer countUse;
+    private  double energy;
+    private  String timeStr;
 
     public Integer getId() {
         return id;

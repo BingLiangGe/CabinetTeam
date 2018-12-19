@@ -4,21 +4,21 @@
 
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.gizwits.lease.report.entity.OrderAbnormalReason">
-        <id column="id" property="id"/>
-        <result column="ctime" property="ctime"/>
-        <result column="utime" property="utime"/>
-        <result column="order_no" property="orderNo"/>
-        <result column="type" property="type"/>
-        <result column="sno" property="sno"/>
-        <result column="mac" property="mac"/>
-        <result column="idx" property="idx"/>
-        <result column="order_status" property="orderStatus"/>
+        <id column="id" property="id" />
+        <result column="ctime" property="ctime" />
+        <result column="utime" property="utime" />
+        <result column="order_no" property="orderNo" />
+        <result column="type" property="type" />
+        <result column="sno" property="sno" />
+        <result column="mac" property="mac" />
+        <result column="idx" property="idx" />
+        <result column="order_status" property="orderStatus" />
     </resultMap>
 
     <resultMap id="entityMap" type="com.gizwits.lease.report.entity.EntityMap">
-        <id column="sno" property="sno"/>
-        <result column="idx" property="idx"/>
-        <result column="counts" property="counts"/>
+        <id column="sno" property="sno" />
+        <result column="idx" property="idx" />
+        <result column="counts" property="counts" />
     </resultMap>
 
     <select id="countBySno" resultMap="entityMap">

@@ -67,19 +67,6 @@ public class NotiService implements InitializingBean, ApplicationListener<Remote
         pushEventRouter.dispatch(json);
     }
 
-    private static AuthorizationData convertLoginAuthorize(Product product) {
-        return
-                new AuthorizationData()
-                        .setSubkey(product.getSubkey())
-                        .setAuth_id(product.getAuthId())
-                        //.addEvents(NotiReqPushEvents.values())
-                        .addEvents(Stream.of(NotiReqPushEvents.values()).filter(
-                                NotiReqPushEvents -> !StringUtils.contains(NotiReqPushEvents.getCode(), "app2dev"))
-                                .toArray(NotiReqPushEvents[]::new))
-                        .setAuth_secret(product.getAuthSecret())
-                        .setProduct_key(product.getGizwitsProductKey());
-    }
-
     /**
      * 获取所有noti启动信息
      *
@@ -91,17 +78,17 @@ public class NotiService implements InitializingBean, ApplicationListener<Remote
         if (CollectionUtils.isEmpty(orgData)) {
             LeaseException.throwSystemException(LeaseExceEnums.PARAMS_ERROR);
         }
-        Product mProduct = null;
-        if ("cabinet".equals(getProductType())) {
-            for (Product product : orgData) {
-                if (SpecialProduct.BOLIWEI_CABINET_PK.equals(product.getGizwitsProductKey())) {
+        Product mProduct=null;
+       if ("cabinet".equals(getProductType())){
+            for (Product product:orgData) {
+                if (SpecialProduct.BOLIWEI_CABINET_PK.equals(product.getGizwitsProductKey())){
                     mProduct = product;
                     break;
                 }
             }
         }
 
-        if (!Objects.isNull(mProduct)) {
+        if (!Objects.isNull(mProduct)){
             orgData.clear();
             orgData.add(mProduct);
         }
@@ -111,13 +98,26 @@ public class NotiService implements InitializingBean, ApplicationListener<Remote
                         .toArray(AuthorizationData[]::new);
     }
 
+    private static AuthorizationData convertLoginAuthorize(Product product) {
+        return
+                new AuthorizationData()
+                        .setSubkey(product.getSubkey())
+                        .setAuth_id(product.getAuthId())
+                        //.addEvents(NotiReqPushEvents.values())
+                        .addEvents(Stream.of(NotiReqPushEvents.values()).filter(
+                                NotiReqPushEvents -> !StringUtils.contains(NotiReqPushEvents.getCode(),"app2dev"))
+                                .toArray(NotiReqPushEvents[]::new))
+                        .setAuth_secret(product.getAuthSecret())
+                        .setProduct_key(product.getGizwitsProductKey());
+    }
+
     /**
      * 启动noti
      */
     private void startup() {
         log.info("开始准备启动snoti 客户端");
 
-        if (Objects.nonNull(client)) {
+        if (Objects.nonNull(client)){
             log.warn("snoti 客户端已经初始化，启动snoti 客户端失败");
             return;
         }

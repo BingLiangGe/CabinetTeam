@@ -43,15 +43,15 @@ public class AppOrderChargeVo {
     private BigDecimal amountTotal; //这个要计算出来   //次处要修改
 
     //充电结束时间
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss",timezone = "GMT+8")
     private Date chargeEndTime;
 
     //免费储物开始时间
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss",timezone = "GMT+8")
     private Date freeStorageStartTime;
 
     //免费储物结束时间
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss",timezone = "GMT+8")
     private Date freeStorageEndTime;
 
     //闲时储物累计时长(小时)
@@ -61,7 +61,7 @@ public class AppOrderChargeVo {
     private BigDecimal busyStorageTime;
 
     //忙时累计金额(元)
-    private BigDecimal amountBusyTime;
+    private  BigDecimal amountBusyTime;
 
     //闲时储物费用
     private BigDecimal amountFreetime;
@@ -90,8 +90,8 @@ public class AppOrderChargeVo {
         this.amountFreetime = amountFreetime;
     }
 
-    public BigDecimal getTmStorage() {
-        return tmStorage;
+    public void setAmountTotal(BigDecimal amountTotal) {
+        this.amountTotal = amountTotal;
     }
 
     public Date getChargeEndTime() {
@@ -158,8 +158,8 @@ public class AppOrderChargeVo {
         this.idx = idx;
     }
 
-    public BigDecimal getAmountTotal() {
-        return amountTotal;
+    public BigDecimal getTmStorage() {
+        return tmStorage;
     }
 
     public void setTmStorage(BigDecimal tmStorage) {
@@ -222,7 +222,8 @@ public class AppOrderChargeVo {
 //
 //    }
 
-    public void setAmountTotal(BigDecimal amountTotal) {
-        this.amountTotal = amountTotal;
+
+    public BigDecimal getAmountTotal() {
+        return amountTotal;
     }
 }

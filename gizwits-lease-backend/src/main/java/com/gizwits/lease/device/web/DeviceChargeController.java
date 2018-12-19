@@ -5,9 +5,11 @@ import com.gizwits.boot.base.Constants;
 import com.gizwits.boot.base.RequestObject;
 import com.gizwits.boot.base.ResponseObject;
 import com.gizwits.lease.constant.DeviceStatus;
+import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.entity.DeviceCharge;
 import com.gizwits.lease.device.entity.dto.DeviceChargeFaultDto;
 import com.gizwits.lease.device.service.DeviceChargeService;
+import com.gizwits.lease.device.service.DeviceService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
@@ -30,8 +32,12 @@ public class DeviceChargeController extends BaseController {
     @Autowired
     private DeviceChargeService deviceChargeService;
 
+    @Autowired
+    private DeviceService deviceService;
+
     /**
      * 设置充电柜状态为故障/启用
+     *
      * @param requestObject
      * @return
      */
@@ -40,16 +46,24 @@ public class DeviceChargeController extends BaseController {
     @PostMapping("/update")
     public ResponseObject updateDeviceCharge(@RequestBody @Valid RequestObject<DeviceChargeFaultDto> requestObject) {
         DeviceCharge deviceCharge = new DeviceCharge();
-        if (requestObject.getData().getSnos() != null && requestObject.getData().getSnos().size() > 0) {
-            for (int i = 0; i < requestObject.getData().getSnos().size(); i++) {
-                deviceCharge.setSno(requestObject.getData().getSnos().get(i));
-                if (DeviceStatus.FAULT.getCode().equals(requestObject.getData().getState())) {
-                    deviceCharge.setWorkStatus(DeviceStatus.FAULT.getCode());
-                } else {
-                    deviceCharge.setWorkStatus(DeviceStatus.ONLINE.getCode());
-                }
-                deviceChargeService.updateById(deviceCharge);
+        Device device = new Device();
+        if (requestObject.getData().getSno() != null) {
+            deviceCharge.setSno(requestObject.getData().getSno());
+            device.setSno(requestObject.getData().getSno());
+            if (DeviceStatus.FAULT.getCode().equals(requestObject.getData().getState())) {
+                deviceCharge.setWorkStatus(DeviceStatus.FAULT.getCode());
+                deviceCharge.setOnlineStatus(DeviceStatus.OFFLINE.getCode());
+                device.setWorkStatus(DeviceStatus.FAULT.getCode());
+                device.setOnlineStatus(DeviceStatus.OFFLINE.getCode());
+            } else {
+                deviceCharge.setWorkStatus(DeviceStatus.FREE.getCode());
+                deviceCharge.setOnlineStatus(DeviceStatus.ONLINE.getCode());
+                device.setWorkStatus(DeviceStatus.FREE.getCode());
+                device.setOnlineStatus(DeviceStatus.ONLINE.getCode());
             }
+            deviceChargeService.updateById(deviceCharge);
+            //同时修改device表
+            deviceService.updateById(device);
         }
         return success();
     }

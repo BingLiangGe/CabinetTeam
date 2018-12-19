@@ -17,7 +17,7 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
     /**
      * 主键，id
      */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value="id", type= IdType.AUTO)
     private int id;
 
     /**

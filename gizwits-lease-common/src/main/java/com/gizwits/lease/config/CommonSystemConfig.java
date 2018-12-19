@@ -82,11 +82,9 @@ public interface CommonSystemConfig {
     //syh 充电收费模式id和收费价格
     @SysConfig(value = "88",remark = "宝保充电柜收费模式id")
     Integer getChargeServiceModeId();
-
-    @SysConfig(value = "0.4", remark = "宝保充电收费价格(元/小时)")
+    @SysConfig(value = "0.4",remark = "宝保充电收费价格(元/小时)")
     Double getPriceCharge();
-
-    @SysConfig(value = "0.2", remark = "宝保储物收费价格(元/小时)")
+    @SysConfig(value = "0.2",remark = "宝保储物收费价格(元/小时)")
     Double getPriceStorage();
     /**
      * 微信访问的路径 syh

@@ -31,23 +31,23 @@ public class BoliweiCabinetProtocol {
 	public static final String OP_CTRL_STATE_AC = "ctrl_state_ac";  	//服务器->设备,查询充电单元柜状态
 	public static final String OP_CTRL_STATE_RC = "ctrl_state_rc";  	//设备->服务器,回复状态
 
-    public static final String OP_CTRL_CHARGE_RC = "ctrl_charge_rc";    //设备->服务器,告知关门状态
+	public static final String OP_CTRL_CHARGE_RC = "ctrl_charge_rc";  	//设备->服务器,告知关门状态
 	public static final String OP_CTRL_STATE_FC = "ctrl_state_fc";	//syh 充电柜 服务器->设备,增加订单结束的回复
 
-    public static final String OP_STATE_A = "state_a";
-    public static final String OP_STATE_R = "state_r";
+	public static final String OP_STATE_A = "state_a";
+	public static final String OP_STATE_R = "state_r";
 
-    public static final String OP_STATE_AC = "state_ac";    //充电柜整柜查询
-    public static final String OP_STATE_RC = "state_rc";    //充电柜整柜查询回复
+	public static final String OP_STATE_AC = "state_ac";    //充电柜整柜查询
+	public static final String OP_STATE_RC = "state_rc";    //充电柜整柜查询回复
 
-    //仓门开启和禁用设置
-    public static final String OP_CONFIG_A = "config_a";
-    public static final String OP_CONFIG_R = "config_r";
+	//仓门开启和禁用设置
+	public static final String OP_CONFIG_A = "config_a";
+	public static final String OP_CONFIG_R = "config_r";
 
 	//操作码。“ctrl”、“state”、“qrcode”
 	private String op;
 	//协议版本号。1.00
-    private String ver = "1.8.7";
+	private String ver = "1.8.7";
 	//参数。该字段内包含与操作相关的参数，不同项目可能包含的参数也不同。
 	private Object param;
 	//订单号+操作序号，防止重复操作
@@ -56,8 +56,8 @@ public class BoliweiCabinetProtocol {
 	private String index;
 	//Unix时间戳。字符串格式，1510030614
 	private String ts;
-    //TODO 下发密码专用
-    private Object crypt_conent;
+	//TODO 下发密码专用
+	private Object crypt_conent;
 
 	public String getCtrl_number()
 	{

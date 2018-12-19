@@ -19,8 +19,8 @@ public interface OrderAbnormalReasonDao extends BaseMapper<OrderAbnormalReason> 
 
     /**
      *
-     * @return COUNT(idx), idx
+     * @return COUNT(idx),idx
      */
-    List<EntityMap> countBySno(@Param("date") Date date);
+    List<EntityMap> countBySno(@Param("date")Date date);
 
 }

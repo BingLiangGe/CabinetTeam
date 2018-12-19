@@ -90,6 +90,6 @@ public interface OrderBaseDao extends BaseMapper<OrderBase> {
      * @param time
      * @return
      */
-    Integer countPeople(@Param("orderStatu") Integer orderStatu, @Param("sno") String sno, @Param("time") String time);
+    Integer countPeople(@Param("orderStatu")Integer orderStatu,@Param("sno")String sno,@Param("time")String time);
 
 }

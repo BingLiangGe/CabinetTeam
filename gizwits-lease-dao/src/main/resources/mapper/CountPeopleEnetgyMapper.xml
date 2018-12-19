@@ -2,45 +2,45 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.gizwits.lease.statistical.dao.CountPeopleEnergyDao">
 
-    <!-- 通用查询映射结果 -->
-    <resultMap id="BaseResultMap" type="com.gizwits.lease.statistical.entity.CountPeopleEnergy">
-        <id column="id" property="id"/>
-        <result column="ctime" property="ctime"/>
-        <result column="name" property="name"/>
-        <result column="count_people" property="countPeople"/>
-        <result column="count_use" property="countUse"/>
-        <result column="energy" property="energy"/>
-        <result column="time_str" property="timeStr"/>
-    </resultMap>
+	<!-- 通用查询映射结果 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.statistical.entity.CountPeopleEnergy">
+		<id column="id" property="id" />
+		<result column="ctime" property="ctime" />
+		<result column="name" property="name" />
+		<result column="count_people" property="countPeople" />
+		<result column="count_use" property="countUse" />
+		<result column="energy" property="energy" />
+		<result column="time_str" property="timeStr" />
+	</resultMap>
 
-    <select id="listPage" resultMap="BaseResultMap"
-            parameterType="com.gizwits.lease.statistical.dto.DataStatisticQueryDto">
-        select
-        id,name,count_people,count_use,energy,time_str,ctime
-        from count_people_energy
-        <include refid="query"></include>
-        order by ctime DESC
-        <include refid="limit_data"></include>
-    </select>
+	<select id="listPage" resultMap="BaseResultMap" parameterType="com.gizwits.lease.statistical.dto.DataStatisticQueryDto">
+		select
+		id,name,count_people,count_use,energy,time_str,ctime
+		from count_people_energy
+		<include refid="query"></include>
+		order by ctime DESC
+		<include refid="limit_data"></include>
+	</select>
 
-    <sql id="query">
-        <where>
-            <if test="name != null and name != ''">
-                and name like concat('%',#{name},'%')
-            </if>
-            <if test="beginTime != null ">
-                and ctime <![CDATA[ >= ]]> #{beginTime}
-            </if>
-            <if test="beginTime != null  and endTime != null">
-                and ctime  <![CDATA[ <= ]]> #{endTime }
-            </if>
-        </where>
-    </sql>
+	<sql id="query">
+		<where>
+			<if test="name != null and name != ''">
+				and name like concat('%',#{name},'%')
+			</if>
+			<if test="beginTime != null ">
+				and ctime <![CDATA[ >= ]]> #{beginTime}
+			</if>
+			<if test="beginTime != null  and endTime != null">
+				and ctime  <![CDATA[ <= ]]> #{endTime }
+			</if>
+		</where>
+	</sql>
 
-    <sql id="limit_data">
+	<sql id="limit_data">
 		limit #{begin},#{pagesize}
 
 	</sql>
+
 
 
 </mapper>

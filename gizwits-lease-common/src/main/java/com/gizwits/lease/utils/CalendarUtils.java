@@ -33,33 +33,31 @@ public class CalendarUtils {
 		return c;
 	}
 
-    /**
-     * 获取前一天时间
-     *
-     * @return
-     */
-    public static Date getYesterday() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE, -1);
-        return calendar.getTime();
-    }
+	/**
+	 * 获取前一天时间
+	 * @return
+	 */
+	public static Date getYesterday(){
+		Calendar calendar = Calendar.getInstance();
+		calendar.add(Calendar.DATE, -1);
+		return calendar.getTime();
+	}
 
-    /**
-     * 给时间加上几个小时
-     *
-     * @param date   当前时间   Date
-     * @param minute 需要加的时间 分钟
-     * @return
-     */
-    public static Date addDateMinut(Date date, int minute) {
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-        if (date == null)
-            return null;
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(date);
-        cal.add(Calendar.MINUTE, minute);// 24小时制
-        date = cal.getTime();
-        return date;
-    }
+	/**
+	 * 给时间加上几个小时
+	 * @param date 当前时间   Date
+	 * @param minute 需要加的时间 分钟
+	 * @return
+	 */
+	public static Date addDateMinut(Date date, int minute){
+		SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+		if (date == null)
+			return null;
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		cal.add(Calendar.MINUTE, minute);// 24小时制
+		date = cal.getTime();
+		return date;
+	}
 
 }

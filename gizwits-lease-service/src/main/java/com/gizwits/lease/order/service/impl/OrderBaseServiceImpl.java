@@ -217,13 +217,13 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
     private OrderBaseService orderBaseService;
 
 
-    public boolean checkDevice(String sno) {
+    public boolean checkDevice(String sno){
         User user = userService.getCurrentUser();
         //查询是否有可用订单
-        OrderBase orderBase = getUsingOrderByOpenid(sno, user.getOpenid());
+        OrderBase orderBase = getUsingOrderByOpenid(sno,user.getOpenid());
         DeviceCharge deviceCharge = deviceChargeService.getDeviceChargeInfoBySno(sno);
 
-        if (DeviceStatus.FAULT.equals(deviceCharge.getWorkStatus()) && ParamUtil.isNullOrEmptyOrZero(orderBase)) {
+        if(DeviceStatus.FAULT.getCode() == deviceCharge.getWorkStatus() && ParamUtil.isNullOrEmptyOrZero(orderBase)){
             return false;
         }
         return true;
@@ -236,7 +236,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
      * @param sno
      * @return
      */
-    public AppOrderChargeVo getAppOrderChargeVo(String sno) {
+    public AppOrderChargeVo getAppOrderChargeVo(String sno){
 
         loggerOrder.info("查询使用中的订单.baobao");
         User user = userService.getCurrentUser();
@@ -244,69 +244,6 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         OrderBase orderBase = getUsingOrderByOpenid(sno, userWxExt.getOpenid());
 
         loggerOrder.info("order:" + orderBase.getOrderNo());
-
-        //zsy 重复代码，封装成一个方法
-       /* OrderChargeByTime orderChargeByTime = orderChargeByTimeService.findOrderChargeInfo(orderBase.getOrderNo());
-        loggerOrder.info("用户订单详情：{}", JSONObject.toJSONString(orderChargeByTime));
-        if (Objects.isNull(orderChargeByTime)) {
-            LeaseException.throwSystemException(LeaseExceEnums.ORDER_DONT_EXISTS);
-        }
-
-        //更新order_charge_by_time表
-        Date endTime = new Date();
-
-        //设置停止计时时间
-        orderChargeByTime.setEndTime(endTime);
-
-        //先判断站点有没有设定费用，如果没有则取默认值
-//        String sno = requestObject.getData();
-        DeviceExtCabinetDto cabinetDto = deviceExtCabinetService.get(sno);
-
-        Double priceStorage = 0.0;//储物单价(元/分钟)
-        Double priceCharge = 0.0;//充电单价(元/分钟)
-
-        //设置储物价格和充电价格
-        if (ParamUtil.isNullOrEmptyOrZero(cabinetDto.getPriceCharge()) || ParamUtil.isNullOrEmptyOrZero(cabinetDto.getPriceStorage())) {
-
-            priceStorage = SysConfigUtils.get(CommonSystemConfig.class).getPriceStorage();
-            priceCharge = SysConfigUtils.get(CommonSystemConfig.class).getPriceCharge();
-
-        } else {
-            priceStorage = cabinetDto.getPriceStorage().doubleValue();
-            priceCharge = cabinetDto.getPriceCharge().doubleValue();
-        }
-        //储物单价(元/分钟)
-        orderChargeByTime.setPriceStorage(priceStorage);
-        //充电单价(元/分钟)
-        orderChargeByTime.setPriceCharge(priceCharge);
-
-        //设置实际充电时长(小时)
-        DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(sno, orderChargeByTime.getIdx());
-
-
-        //syh bug -- 如果是储物，则不计算充电费用
-        //syh bug （如果是储物，则不计算充电时长.理论上工控板会清零，但是实际上不会，会一直计时，所以这里需要做处理) --后面底层软件又处理好了。。。
-
-        if (orderChargeByTime.getTm().equals(0)) {
-            orderChargeByTime.setTmCharge(0.0);
-            orderChargeByTime.setAmountCharge(0.0);
-        } else {
-            //实际充电时长(小时)
-            orderChargeByTime.setTmCharge((double) deviceChargeCabinetDoor.getTm() / 60);
-            //实际充电总金额
-            orderChargeByTime.setAmountCharge(priceCharge * (double) deviceChargeCabinetDoor.getTm() / 60);
-        }
-
-        //计算存储时长(秒)
-        long interval = (endTime.getTime() - orderChargeByTime.getCtime().getTime()) / 1000;
-
-        orderChargeByTime.setTmStorage((double) interval / 3600);//设置实际储物时长(小时)
-
-        orderChargeByTime.setUtime(new Date());//设置更新时间
-
-        orderChargeByTime.setAmountStorage(priceStorage * interval / 3600);//设置实际储物费用
-
-        orderChargeByTime.updateById();*/
 
         //修改OrderChargeByTime
         OrderChargeByTime orderChargeByTime = updateOrderChargeByTime(orderBase);
@@ -364,7 +301,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         }
 
         OrderBase orderBaseNew = null;
-
+        ProductServiceDetail productServiceDetail = productServiceDetailService.getProductServiceDetail(orderBase.getServiceModeDetailId());
         if ((currentOrderAmount > initOrderAmount || currentOrderAmount < initOrderAmount) &&
                 orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {
 
@@ -395,10 +332,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             OrderExtByQuantity orderExtByQuantity = new OrderExtByQuantity();
             orderExtByQuantity.setOrderNo(orderBaseNew.getOrderNo());
             orderExtByQuantity.setCtime(new Date());
-            //下面3个无意义，只是为了不报错
-            orderExtByQuantity.setQuantity(0d);
-            orderExtByQuantity.setPrice(0.00);
-            orderExtByQuantity.setServiceType("按分钟收费");
+            //修改过期后订单变为储物类型bug
+            orderExtByQuantity.setQuantity(productServiceDetail.getNum());
+            orderExtByQuantity.setPrice(productServiceDetail.getPrice());
+            orderExtByQuantity.setServiceType(productServiceDetail.getServiceType());
             orderExtByQuantityService.insert(orderExtByQuantity);
 
             appOrderChargeVo.setOrderNo(orderBaseNew.getOrderNo());
@@ -419,7 +356,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
      * @param orderBase
      * @return
      */
-    private OrderChargeByTime updateOrderChargeByTime(OrderBase orderBase) {
+    private OrderChargeByTime updateOrderChargeByTime(OrderBase orderBase){
 
         OrderChargeByTime orderChargeByTime = orderChargeByTimeService.findOrderChargeInfo(orderBase.getOrderNo());
         loggerOrder.info("用户订单详情：{}", JSONObject.toJSONString(orderChargeByTime));
@@ -460,10 +397,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         //syh bug -- 如果是储物，则不计算充电费用
         //syh bug （如果是储物，则不计算充电时长.理论上工控板会清零，但是实际上不会，会一直计时，所以这里需要做处理) --后面底层软件又处理好了。。。
         //先取改柜子的充电模式
-        EntityWrapper<ProductServiceDetail> entityWrapper = new EntityWrapper<>();
-        entityWrapper.eq("id", orderBase.getServiceModeDetailId());
-        //当前模式详情
-        ProductServiceDetail productServiceDetail = productServiceDetailService.selectOne(entityWrapper);
+        ProductServiceDetail productServiceDetail = productServiceDetailService.getProductServiceDetail(orderBase.getServiceModeDetailId());
         if (productServiceDetail.getNum() == 0) {
             orderChargeByTime.setTmCharge(0.0);
             orderChargeByTime.setAmountCharge(0.0);
@@ -482,7 +416,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         //充电开始时间
         orderChargeByTime.setStartTime(orderCtime);
         //充电结束时间
-        orderChargeByTime.setChargeEndTime(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()));
+        orderChargeByTime.setChargeEndTime(CalendarUtils.addDateMinut(orderCtime,deviceChargeCabinetDoor.getTm()));
 
         double idleTime = 0.0;
         double busyTime = 0.0;
@@ -752,7 +686,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
     public OrderDetailDto orderDetail(OrderBase orderBase) {
 
         /**  运营前台查看订单详情时，更新数据库订单信息 */
-        if (orderBase.getOrderStatus() == 4)
+        if(orderBase.getOrderStatus() == 4 )
             updateOrderChargeByTime(orderBase);
 
         OrderDetailDto orderDetailDto = createOrderDetailDto(orderBase);
@@ -764,7 +698,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         orderDetailDto.setIdx(orderBase.getIdx());
         //orderDetailDto
         //取仓门状态、充电状态
-        DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(orderBase.getSno(), orderBase.getIdx());
+        DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(orderBase.getSno(),orderBase.getIdx());
         orderDetailDto.setGateState(deviceChargeCabinetDoor.getGateStat());
         orderDetailDto.setChargeState(deviceChargeCabinetDoor.getChargeStat());
         //取各种金额、时间
@@ -775,19 +709,19 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         orderDetailDto.setFreeStorageStartTime(orderChargeByTime.getFreeStorageStartTime());
         orderDetailDto.setFreeStorageEndTime(orderChargeByTime.getFreeStorageEndTime());
         //储物时长 = 闲时时长 + 忙时时长
-        if (Objects.isNull(orderChargeByTime.getBusyStorageTime())) {
+        if(Objects.isNull(orderChargeByTime.getBusyStorageTime()) ){
             orderChargeByTime.setBusyStorageTime(0.0);
         }
-        if (Objects.isNull(orderChargeByTime.getFreeStorageTime())) {
+        if(Objects.isNull(orderChargeByTime.getFreeStorageTime()) ){
             orderChargeByTime.setFreeStorageTime(0.0);
         }
 
         double storageTm = orderChargeByTime.getBusyStorageTime() + orderChargeByTime.getFreeStorageTime();
         orderDetailDto.setStorageTime(storageTm);
         //储物价格 = 闲时储物价格 + 忙时储物价格
-        if (orderChargeByTime.getAmountFreetime() == null)
+        if(orderChargeByTime.getAmountFreetime() == null)
             orderChargeByTime.setAmountFreetime(0.0);
-        if (orderChargeByTime.getAmountBusyTime() == null)
+        if(orderChargeByTime.getAmountBusyTime() == null)
             orderChargeByTime.setAmountBusyTime(0.0);
         double storageAmount = orderChargeByTime.getAmountFreetime() + orderChargeByTime.getAmountBusyTime();
         orderDetailDto.setStorageAmount(storageAmount);
@@ -801,7 +735,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         orderDetailDto.setDeviceName(device.getName());
         if (!ParamUtil.isNullOrEmptyOrZero(orderExtByQuantity)) {
             //只留充电时间
-            String serviceType = /*orderExtByQuantity.getPrice() + "元"*/ +orderExtByQuantity.getQuantity() + orderExtByQuantity.getUnit();
+            String serviceType = /*orderExtByQuantity.getPrice() + "元"*/  orderExtByQuantity.getQuantity()+"" /*+ orderExtByQuantity.getUnit()*/;
             orderDetailDto.setServicetype(serviceType);
         }
         orderDetailDto.setServiceMode(orderBase.getServiceModeName());
@@ -842,7 +776,9 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         }
         orderDetailDto.setUserName(orderBase.getUserName());
         User userinfo = userService.selectById(orderBase.getUserId());
-        orderDetailDto.setMobile(userinfo.getMobile());
+        if(Objects.nonNull(userinfo)){
+            orderDetailDto.setMobile(userinfo.getMobile());
+        }
         //归还时间 归还地点
         OrderExtCabinet orderExtCabinet = orderExtCabinetService.selectById(orderBase.getOrderNo());
         if (!ParamUtil.isNullOrEmptyOrZero(orderExtCabinet)) {
@@ -1164,7 +1100,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         if (Objects.isNull(orderBase.getOrderStatus()) || Objects.isNull(status)) {
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
         }
-        loggerOrder.info("充电柜订单状态流转:{}，现在订单状态为：{}", orderBase.getOrderNo(), OrderStatus.getOrderStatus(orderBase.getOrderStatus()));
+        loggerOrder.info("充电柜订单状态流转:{}，现在订单状态为：{}" , orderBase.getOrderNo(),OrderStatus.getOrderStatus(orderBase.getOrderStatus()));
         Date utime = new Date();
         //获取订单流程map
         OrderChargeStatusMap map = new OrderChargeStatusMap();
@@ -1612,6 +1548,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         }
 
         boolean canRenew = false;
+
         if (!DeviceStatus.FREE.getCode().equals(deviceCharge.getWorkStatus())) {
             // 获取设备当前订单
             OrderBase orderBase = getDeviceLastUsingOrder(deviceCharge.getSno());
@@ -1623,6 +1560,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                 LeaseException.throwSystemException(LeaseExceEnums.DEVICE_NOT_FREE);
             }
         }
+
 
         Device device = deviceService.getDeviceInfoBySno(sno);
 
@@ -1673,7 +1611,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             LeaseException.throwSystemException(LeaseExceEnums.PARAMS_ERROR);
         }
         //更新设备忙状态
-        deviceChargeService.upDeviceChargeWorkStatusBySnoTo(payOrderDto.getSno(), DeviceWorkStatus.USING.getCode());
+        deviceChargeService.upDeviceChargeWorkStatusBySnoTo(payOrderDto.getSno(),DeviceWorkStatus.USING.getCode());
 
         User user = (User) map.get("user");
         Device device = (Device) map.get("device");
@@ -3108,18 +3046,18 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
     public void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason) {
         /*orderBase.setAbnormalReason(reason.getCode());
         updateOrderStatusAndHandle(orderBase, OrderStatus.ABNORMAL.getCode());*/
-        handleAbnormalOrder(orderBase, reason, null);
+        handleAbnormalOrder(orderBase,reason,null);
     }
 
     /**
      * @Author fuzball
      * @Description 改进方法，增加备注，方便记录订单异常的情况，且故障原因
      * @Date 2018/11/26 11:13 
-     * @Param
+     * @Param 
      * @return 
      **/
     @Override
-    public void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason, String remark) {
+    public void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason,String remark) {
         orderBase.setAbnormalReason(reason.getCode());
         orderBase.setRemark(remark);
         updateOrderStatusAndHandle(orderBase, OrderStatus.ABNORMAL.getCode());
@@ -3163,7 +3101,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         SimpleDateFormat ctime23Format = new SimpleDateFormat("yyyy-MM-dd 23:00:00");
         SimpleDateFormat todayFormat = new SimpleDateFormat("yyyy-MM-dd");
-        if (orderEndtime.before(orderCtime)) { //错误参数判断
+        if(orderEndtime.before(orderCtime)){ //错误参数判断
             return 0;
         }
 
@@ -3183,11 +3121,11 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         try {
 
             stat.setTime(ctime);//订单当天23点
-            if (stat.get(Calendar.HOUR_OF_DAY) < 5) {
-                stat.add(Calendar.DATE, -1);
+            if(stat.get(Calendar.HOUR_OF_DAY)<5){
+                stat.add(Calendar.DATE,-1);
             }
             stat.set(Calendar.HOUR_OF_DAY, 0);
-            stat.set(Calendar.MINUTE, 0);
+            stat.set(Calendar.MINUTE,0);
             stat.set(Calendar.SECOND, 0);
             stat.set(Calendar.MILLISECOND, 0);
             stat.add(Calendar.HOUR_OF_DAY, 23);
@@ -3210,10 +3148,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                     loggerOrder.info("判断是否在次日结束5点之后：" + (mortime.before(endtime)));
                     if (mortime.before(endtime)) {
                         //计算闲时时间长 + 6
-                        if (ctime23.before(ctime)) {
+                        if(ctime23.before(ctime)){
                             loggerOrder.info("创建时间是否在闲时内：" + format.format(ctime));
                             leisure = leisure + mortime.getTime() - ctime.getTime();
-                        } else {
+                        }else{
                             leisure = leisure + mortime.getTime() - ctime23.getTime();
                         }
                         loggerOrder.info("闲时时间1：" + leisure / 1000 / 60 + "分钟");
@@ -3229,7 +3167,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                             mortime = stat.getTime();
                             loggerOrder.info("下个结束5点：" + format.format(mortime));
                         } else {
-                            loggerOrder.info("是否在" + format.format(mortime.getTime()) + " 之前：" + (mortime.after(endtime)));
+                            loggerOrder.info("是否在"+format.format(mortime.getTime())+" 之前：" + (mortime.after(endtime)));
                             if (mortime.after(endtime)) {
                                 leisure = leisure + endtime.getTime() - mortime.getTime();
                                 loggerOrder.info("闲时时间3：" + leisure / 1000 / 60 + "分钟");
@@ -3263,9 +3201,9 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
      * @param time
      * @return
      */
-    public Integer countPeople(Integer orderStatu, String sno, String time) {
+    public Integer countPeople(Integer orderStatu, String sno, String time){
 
-        return orderBaseDao.countPeople(orderStatu, sno, time);
+        return orderBaseDao.countPeople(orderStatu,sno,time);
 
     }
 

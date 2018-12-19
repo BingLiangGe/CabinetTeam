@@ -58,7 +58,7 @@ public class DeviceStatusRawHandler implements PushEventHandler {
         String time = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss:SSS").format(new Date(data.getCreatedAt() * 1000L));
         //log.info("设备透传2===>pk:{} did:{} mac:{} time:{} raw:{}", productKey, did, mac, time, raw);
         if (SpecialProduct.BOLIWEI_CABINET_PK.equals(productKey)) {
-            boliweiCabinetHandler.handle(did, mac, raw, time);
+            boliweiCabinetHandler.handle(did, mac, raw,time);
         }
     }
 }

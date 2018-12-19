@@ -20,7 +20,7 @@ public class EncodeType {
     //    AES/PCBC/NoPadding                  16                          不支持
     //    AES/PCBC/PKCS5Padding               32                          16
     //    AES/PCBC/ISO10126Padding            32                          16
-    //默认为 ECB/PKCS5Padding
+        //默认为 ECB/PKCS5Padding
     public final static String AES_DEFAULT = "AES";
     public final static String AES_CBC_NoPadding = "AES/CBC/NoPadding";
     public final static String AES_CBC_PKCS5Padding = "AES/CBC/PKCS5Padding";

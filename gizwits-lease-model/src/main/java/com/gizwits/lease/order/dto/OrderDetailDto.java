@@ -61,21 +61,13 @@ public class OrderDetailDto implements Serializable{
     @ApiModelProperty("归还地点")
     private String returnPlace;
 
-    /**
-     * 当前仓门状态
-     */
-    private Integer gateState;
-    /**
-     * 充电状态
-     */
-    private Integer chargeState;
-    /**
-     * 充电时间
-     */
-    private Double chargeTm;
-    /**
-     * 充电价格
-     */
+    /** 当前仓门状态 */
+    private  Integer gateState;
+    /** 充电状态 */
+    private  Integer chargeState;
+    /** 充电时间 */
+    private  Double chargeTm;
+    /** 充电价格 */
     private Double amountCharge;
     /** 免费储物开始时间 */
     @JsonFormat(pattern = Constants.DEFAULT_DATE_PATTERN, timezone = "GMT+8")
@@ -83,13 +75,9 @@ public class OrderDetailDto implements Serializable{
     /**免费储物结束时间*/
     @JsonFormat(pattern = Constants.DEFAULT_DATE_PATTERN, timezone = "GMT+8")
     private Date freeStorageEndTime;
-    /**
-     * 储物时长
-     */
-    private Double storageTime;
-    /**
-     * 储物价格
-     */
+    /**储物时长*/
+    private  Double storageTime;
+    /**储物价格*/
     private  Double storageAmount;
     /** 仓门编号 */
     private Integer idx;

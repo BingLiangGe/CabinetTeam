@@ -47,78 +47,6 @@ public class DataQueryDto {
      */
     @Query(field = "time_str")
     private String timeStr;
-    @JsonIgnore
-    @Query(field = "origin", operator = Query.Operator.ne)
-    private Integer ignoreOrigin;
-    @Query(field = "product_id")
-    private Integer productId;
-    @Query(field = "sno", operator = Query.Operator.like)
-    private String sno;
-    @Query(field = "mac", operator = Query.Operator.like)
-    private String mac;
-    @Query(field = "name", operator = Query.Operator.like)
-    private String deviceName;
-    @Query(field = "launch_area_name", operator = Query.Operator.like)
-    private String deviceLaunchArea;
-    @Query(field = "launch_area_id")
-    private String deviceLaunchAreaId;
-    @Query(field = "status")
-    private Integer status;
-    @Query(field = "online_status")
-    private Integer onlineStatus;
-    @Query(field = "work_status")
-    private Integer workStatus;
-    @JsonIgnore
-    @Query(field = "fault_status")
-    private Integer faultStatus;
-    @JsonIgnore
-    @Query(field = "owner_id", operator = Query.Operator.in)
-    private List<Integer> accessableOwnerIds;
-    /**
-     * 所属投放点ID列表
-     */
-    @JsonIgnore
-    @Query(field = "launch_area_id", operator = Query.Operator.in)
-    private List<Integer> deviceLaunchAreaIdList;
-    /**
-     * 设备组为空
-     */
-    @JsonIgnore
-    @Query(field = "group_id", operator = Query.Operator.isNull, condition = "-1")
-    private Integer deviceGroupId;
-    @JsonIgnore
-    @Query(field = "is_deleted")
-    private Integer isDeleted = DeleteStatus.NOT_DELETED.getCode();
-    @JsonIgnore
-    @Query(field = "sno", operator = Query.Operator.in)
-    private List<String> ids;
-    /**
-     * 排除
-     */
-    @JsonIgnore
-    @Query(field = "sno", operator = Query.Operator.notIn)
-    private List<String> excludeIds;
-    /**
-     * 排除待入库的数据
-     */
-    @JsonIgnore
-    @Query(field = "status", operator = Query.Operator.ne)
-    private Integer excludeStatus = 6;
-    /**
-     * 直接被分配的运营商绑定的账号
-     */
-    private Integer operatorAccountId;
-    /**
-     * 创建人
-     */
-    private Integer creatorId;
-    /**
-     * 当前用户设备是否分配投放点 1未分配 2已分配
-     */
-    private Integer type;
-    @JsonIgnore
-    @Query(field = "type", operator = Query.Operator.eq)
-    private Integer deviceType;
 
     public String getName() {
         return name;
@@ -159,6 +87,89 @@ public class DataQueryDto {
     public void setTimeStr(String timeStr) {
         this.timeStr = timeStr;
     }
+
+    @JsonIgnore
+    @Query(field = "origin", operator = Query.Operator.ne)
+    private Integer ignoreOrigin;
+
+    @Query(field = "product_id")
+    private Integer productId;
+
+    @Query(field = "sno",operator = Query.Operator.like)
+    private String  sno;
+
+    @Query(field = "mac",operator = Query.Operator.like)
+    private String mac;
+
+    @Query(field = "name",operator = Query.Operator.like)
+    private String deviceName;
+
+    @Query(field = "launch_area_name",operator = Query.Operator.like)
+    private String deviceLaunchArea;
+
+    @Query(field = "launch_area_id")
+    private String deviceLaunchAreaId;
+
+    @Query(field = "status")
+    private Integer status;
+
+    @Query(field = "online_status")
+    private Integer onlineStatus;
+
+    @Query(field = "work_status")
+    private Integer workStatus;
+
+    @JsonIgnore
+    @Query(field = "fault_status")
+    private Integer faultStatus;
+
+    @JsonIgnore
+    @Query(field = "owner_id", operator = Query.Operator.in)
+    private List<Integer> accessableOwnerIds;
+
+    /**
+     * 所属投放点ID列表
+     */
+    @JsonIgnore
+    @Query(field = "launch_area_id", operator = Query.Operator.in)
+    private List<Integer> deviceLaunchAreaIdList;
+
+    /** 设备组为空 */
+    @JsonIgnore
+    @Query(field = "group_id", operator = Query.Operator.isNull, condition = "-1")
+    private Integer deviceGroupId;
+
+    @JsonIgnore
+    @Query(field = "is_deleted")
+    private Integer isDeleted = DeleteStatus.NOT_DELETED.getCode();
+
+
+    @JsonIgnore
+    @Query(field = "sno", operator = Query.Operator.in)
+    private List<String> ids;
+
+    /** 排除 */
+    @JsonIgnore
+    @Query(field = "sno", operator = Query.Operator.notIn)
+    private List<String> excludeIds;
+
+    /** 排除待入库的数据 */
+    @JsonIgnore
+    @Query(field = "status", operator = Query.Operator.ne)
+    private Integer excludeStatus = 6;
+
+
+    /** 直接被分配的运营商绑定的账号 */
+    private Integer operatorAccountId;
+
+    /** 创建人 */
+    private Integer creatorId;
+    /**当前用户设备是否分配投放点 1未分配 2已分配*/
+    private Integer type;
+
+    @JsonIgnore
+    @Query(field = "type", operator = Query.Operator.eq)
+    private Integer deviceType;
 
     public List<Integer> getDeviceLaunchAreaIdList() {
         return deviceLaunchAreaIdList;
@@ -216,13 +227,9 @@ public class DataQueryDto {
         this.deviceLaunchArea = deviceLaunchArea;
     }
 
-    public String getDeviceLaunchAreaId() {
-        return deviceLaunchAreaId;
-    }
+    public String getDeviceLaunchAreaId() {return deviceLaunchAreaId;}
 
-    public void setDeviceLaunchAreaId(String deviceLaunchAreaId) {
-        this.deviceLaunchAreaId = deviceLaunchAreaId;
-    }
+    public void setDeviceLaunchAreaId(String deviceLaunchAreaId) {this.deviceLaunchAreaId = deviceLaunchAreaId;}
 
     public Integer getStatus() {
         return status;
@@ -255,14 +262,9 @@ public class DataQueryDto {
     public void setAccessableOwnerIds(List<Integer> accessableOwnerIds) {
         this.accessableOwnerIds = accessableOwnerIds;
     }
+    public Integer getWorkStatus() {return workStatus;}
 
-    public Integer getWorkStatus() {
-        return workStatus;
-    }
-
-    public void setWorkStatus(Integer workStatus) {
-        this.workStatus = workStatus;
-    }
+    public void setWorkStatus(Integer workStatus) {this.workStatus = workStatus;}
 
     public Integer getDeviceGroupId() {
         return deviceGroupId;
@@ -305,21 +307,13 @@ public class DataQueryDto {
         this.creatorId = creatorId;
     }
 
-    public Integer getFaultStatus() {
-        return faultStatus;
-    }
+    public Integer getFaultStatus() { return faultStatus; }
 
-    public void setFaultStatus(Integer faultStatus) {
-        this.faultStatus = faultStatus;
-    }
+    public void setFaultStatus(Integer faultStatus) { this.faultStatus = faultStatus; }
 
-    public Integer getType() {
-        return type;
-    }
+    public Integer getType() {return type;}
 
-    public void setType(Integer type) {
-        this.type = type;
-    }
+    public void setType(Integer type) {this.type = type;}
 
     public Integer getExcludeStatus() {
         return excludeStatus;

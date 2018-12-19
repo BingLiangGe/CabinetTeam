@@ -70,7 +70,7 @@ public class OrderBaseListDto implements Serializable{
     private String mobile;
 
     /***/
-    private String remark;
+    private  String remark;
 
     public String getRemark() {
         return remark;

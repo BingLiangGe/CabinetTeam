@@ -71,9 +71,9 @@ public class OrderDataFlowServiceImpl extends ServiceImpl<OrderDataFlowDao, Orde
 	/**
 	 * @Author fuzball
 	 * @Description 充电柜回复状态存储
-     * @Date 2018/11/17 0:19
+	 * @Date 2018/11/17 0:19 
 	 * @Param
-     * @return
+	 * @return 
 	 **/
 	@Override
 	public void saveChargeReplyData(OrderBase orderBase, String data) {
@@ -85,7 +85,7 @@ public class OrderDataFlowServiceImpl extends ServiceImpl<OrderDataFlowDao, Orde
 	 * @Description 充电柜主动上报状态存储
 	 * @Date 2018/11/17 0:19
 	 * @Param
-     * @return
+	 * @return
 	 **/
 	@Override
 	public void saveChargeReportData(OrderBase orderBase, String data) {

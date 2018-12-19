@@ -25,71 +25,72 @@ public class DeviceExtCabinetDoor extends Model<DeviceExtCabinetDoor> {
      * 电池柜设备序列号
      */
     @TableId("mac")
-    private String mac;
+	private String mac;
     /**
      * 门编号
      */
-    private Integer serial;
+	private Integer serial;
 
-    /**
-     * 站点名称
-     */
-    private String name;
+	/**
+	 * 站点名称
+	 */
+	private String name;
 
     /**
      * 禁用的状态：0启用，1禁用
      */
-    @TableField("door_enable")
-    private Integer doorEnable;
+	@TableField("door_enable")
+	private Integer doorEnable;
 
     /**
      * 更新时间
      */
-    private Date utime;
+	private Date utime;
 
-    public String getMac() {
-        return mac;
-    }
 
-    public void setMac(String mac) {
-        this.mac = mac;
-    }
+	public void setMac(String mac) {
+		this.mac = mac;
+	}
 
-    public Integer getSerial() {
-        return serial;
-    }
+	public String getMac() {
+		return mac;
+	}
 
-    public void setSerial(Integer serial) {
-        this.serial = serial;
-    }
+	public Integer getSerial() {
+		return serial;
+	}
 
-    public Integer getDoorEnable() {
-        return doorEnable;
-    }
+	public void setSerial(Integer serial) {
+		this.serial = serial;
+	}
 
-    public void setDoorEnable(Integer doorEnable) {
-        this.doorEnable = doorEnable;
-    }
+	public Integer getDoorEnable() {
+		return doorEnable;
+	}
 
-    public String getName() {
-        return name;
-    }
+	public void setDoorEnable(Integer doorEnable) {
+		this.doorEnable = doorEnable;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-    public Date getUtime() {
-        return utime;
-    }
+	public String getName() {
+		return name;
+	}
 
-    public void setUtime(Date utime) {
-        this.utime = utime;
-    }
+	public Date getUtime() {
+		return utime;
+	}
 
-    @Override
-    protected Serializable pkVal() {
-        return this.mac;
+	public void setUtime(Date utime) {
+		this.utime = utime;
+	}
+
+	@Override
+	protected Serializable pkVal() {
+		return this.mac;
 	}
 
 }

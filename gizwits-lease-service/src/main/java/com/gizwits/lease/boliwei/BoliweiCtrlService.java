@@ -612,13 +612,8 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
     public void chargeUsingOrderC(Device device, BoliweiCabinetProtocol protocol, String reason) {
         redisService.lock(BoliweiCabinetProtocol.class, protocol.getCtrl_number(), () -> {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
-            String remark = orderBase.getRemark();
-            if (remark == null) {
-                remark = reason;
-            } else {
-                remark = remark + " | " + reason;
-            }
-            orderBase.setRemark(remark);
+            orderBase.setCommand(reason);
+            orderBase.setRemark(reason);
             orderBase.updateById();
             orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
 
@@ -640,13 +635,14 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
             log.info("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
             orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
-            String remark = orderBase.getRemark();
-            if (remark == null) {
-                remark = reason;
+            String command = orderBase.getCommand();
+            if (command == null) {
+                command = reason;
             } else {
-                remark = remark + " | " + reason;
+                command = command + " | " + reason;
             }
-            orderBase.setRemark(remark);
+            orderBase.setCommand(command);
+            orderBase.setRemark(reason);
             if (!orderBase.getOrderStatus().equals(OrderStatus.FINISH.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.FINISH.getCode());
                 orderBase.updateById();
@@ -663,6 +659,37 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
     }
 
     /**
+     * @Author fuzball
+     * @Description 充电柜，订单完成之后，指令下发，但是柜子没有开仓，进入支付完成，不让用户再次支付，让后台操作结束并开仓
+     * @Date 2018/11/26 10:45
+     * @Param
+     **/
+    @Async
+    public void chargePayedOrderC(Device device, BoliweiCabinetProtocol protocol, String reason) {
+        redisService.lock(BoliweiCabinetProtocol.class, protocol.getCtrl_number(), () -> {
+            OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
+            log.info("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
+            orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
+            String command = orderBase.getCommand();
+            if (command == null) {
+                command = reason;
+            } else {
+                command = command + " | " + reason;
+            }
+            orderBase.setCommand(command);
+            orderBase.setRemark(reason);
+            if (!orderBase.getOrderStatus().equals(OrderStatus.PAYED.getCode())) {
+                orderBase.setOrderStatus(OrderStatus.PAYED.getCode());
+                orderBase.updateById();
+                //先清掉订单上一次的控制状态
+                redisService.deleteBoliweiCabinetCtrlState(orderBase.getOrderNo());
+            }
+
+            return null;
+        });
+    }
+
+    /**
      * 充电柜，订单完成之后，指令下发，但是柜子没有开仓，进入异常
      *
      * @param protocol
@@ -673,13 +700,14 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
         redisService.lock(BoliweiCabinetProtocol.class, protocol.getCtrl_number(), () -> {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
             log.warn("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
-            String remark = orderBase.getRemark();
-            if (remark == null) {
-                remark = reason;
+            String command = orderBase.getCommand();
+            if (command == null) {
+                command = reason;
             } else {
-                remark = remark + " | " + reason;
+                command = command + " | " + reason;
             }
-            orderBase.setRemark(remark);
+            orderBase.setCommand(command);
+            orderBase.setRemark(reason);
             if (!orderBase.getOrderStatus().equals(OrderStatus.ABNORMAL.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.ABNORMAL.getCode());
                 orderBase.updateById();

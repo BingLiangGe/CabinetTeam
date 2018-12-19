@@ -49,21 +49,19 @@ import java.util.Map;
 public interface OrderBaseService extends IService<OrderBase> {
 
 
-    /**
-     * 扫码时查询设备是否故障,是否有使用中订单
-     *
-     * @param sno
-     * @return
-     */
-    boolean checkDevice(String sno);
+	/**
+	 * 扫码时查询设备是否故障,是否有使用中订单
+	 * @param sno
+	 * @return
+	 */
+	boolean checkDevice(String sno);
 
-    /**
-     * 充电柜，
-     *
-     * @param sno
-     * @return
-     */
-    AppOrderChargeVo getAppOrderChargeVo(String sno);
+	/**
+	 * 充电柜，
+	 * @param sno
+	 * @return
+	 */
+	AppOrderChargeVo getAppOrderChargeVo(String sno);
 
 	OrderBase getOrderBaseByTradeNo(String tradeNo);
 
@@ -266,11 +264,10 @@ public interface OrderBaseService extends IService<OrderBase> {
 	 * 处理异常订单
 	 */
 	void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason);
-
-    /**
-     * 处理异常订单
-     */
-    void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason,String remark);
+	/**
+	 * 处理异常订单
+	 */
+	void handleAbnormalOrder(OrderBase orderBase, OrderAbnormalReason reason,String remark);
 
 	/**
 	 * 更新订单卡券优惠金额
@@ -288,9 +285,9 @@ public interface OrderBaseService extends IService<OrderBase> {
 	 *
 	 * @param userId 会员id
 	 * @param queryDate 日期，格式“2018-08-30”
-     * @return double
-     */
-    double getUserAmountByDay(Integer userId,String queryDate);
+	 * @return double
+	 */
+	double getUserAmountByDay(Integer userId,String queryDate);
 
     /**
      * @Author fuzball
@@ -299,15 +296,14 @@ public interface OrderBaseService extends IService<OrderBase> {
      * @Param
      * @return
      **/
-    double getOrderfreeTimeToMinute(Date orderCtime, Date orderEndtime);
+	double getOrderfreeTimeToMinute(Date orderCtime,Date orderEndtime);
 
-    /**
-     * 查询使用人数
-     *
-     * @param orderStatu
-     * @param sno
-     * @param time
-     * @return
-     */
-    Integer countPeople(Integer orderStatu, String sno, String time);
+	/**
+	 * 查询使用人数
+	 * @param orderStatu
+	 * @param sno
+	 * @param time
+	 * @return
+	 */
+	Integer countPeople(Integer orderStatu, String sno, String time);
 }

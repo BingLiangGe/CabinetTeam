@@ -49,7 +49,7 @@ public interface DeviceExtCabinetDoorService extends IService<DeviceExtCabinetDo
      * @param serial
      * @return
      */
-    DeviceExtCabinetDoor getDeviceExtCabinetDoor(String cabinetSno, Integer serial);
+    DeviceExtCabinetDoor getDeviceExtCabinetDoor(String cabinetSno,Integer serial);
 
     boolean updateDeviceExtCabinetDoor(DeviceExtCabinetDoor deviceExtCabinetDoor);
 

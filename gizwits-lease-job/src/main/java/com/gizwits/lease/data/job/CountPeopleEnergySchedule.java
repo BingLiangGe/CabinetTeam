@@ -9,6 +9,7 @@ import com.gizwits.lease.order.entity.OrderBase;
 import com.gizwits.lease.order.service.OrderBaseService;
 import com.gizwits.lease.statistical.dao.CountPeopleEnergyDao;
 import com.gizwits.lease.statistical.entity.CountPeopleEnergy;
+import com.gizwits.lease.statistical.service.CountPeopleEnergyService;
 import com.gizwits.lease.utils.ObjectUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Component;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class CountPeopleEnergySchedule {
@@ -34,44 +36,66 @@ public class CountPeopleEnergySchedule {
     @Autowired
     private CountPeopleEnergyDao countPeopleEnergyDao;
 
-    @Scheduled(cron = "#{cronConfig.getEveryHour()}")
+    @Autowired
+    private CountPeopleEnergyService countPeopleEnergyService;
+
+    @Scheduled(cron = "#{cronConfig.getDaily()}")
     public void makeData() {
-        logger.info("定时任务CountPeopleEnergySchedule开始执行，时间为：" + DateKit.getTimestampString(new Date()));
+        logger.info("定时任务CountPeopleEnergySchedule开始执行，时间为："+ DateKit.getTimestampString(new Date()));
         //取各站点数据
         EntityWrapper<Device> deviceEntityWrapper = new EntityWrapper<>();
         List<Device> list = deviceService.selectList(deviceEntityWrapper);
 
-        if (!ObjectUtils.isNullOrEmpty(list)) {
+        if(!ObjectUtils.isNullOrEmpty(list)){
             for (int i = 0; i < list.size(); i++) {
                 SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
                 SimpleDateFormat form = new SimpleDateFormat("yyyy/MM/dd");
 
                 //获取当天已完成订单数(使用次数)
                 EntityWrapper<OrderBase> entityWrapper = new EntityWrapper<>();
-                entityWrapper.eq("sno", list.get(i).getSno()).eq("order_status", 5).like("ctime", format.format(new Date()));
+                entityWrapper.eq("sno",list.get(i).getSno()).eq("order_status",5).like("ctime",format.format(new Date()));
                 int countUse = orderBaseService.selectCount(entityWrapper);
                 //获取使用人数
-                int countPeople = orderBaseService.countPeople(5, list.get(i).getSno(), format.format(new Date()));
-
+                int countPeople = orderBaseService.countPeople(5,list.get(i).getSno(),format.format(new Date()));
+                EntityWrapper<CountPeopleEnergy> ec = new EntityWrapper<>();
+                ec.like("ctime",format.format(new Date()));
+                CountPeopleEnergy countPeopleE =countPeopleEnergyService.selectOne(ec);
                 //构建存储数据
                 CountPeopleEnergy countPeopleEnergy = new CountPeopleEnergy();
-                countPeopleEnergy.setCountUse(countUse);
-                countPeopleEnergy.setEnergy(list.get(i).getEnergy().doubleValue());
-                countPeopleEnergy.setCountPeople(countPeople);
-                countPeopleEnergy.setName(list.get(i).getName());
-                countPeopleEnergy.setTimeStr(form.format(new Date()));
-                countPeopleEnergy.setCtime(new Date());
-                countPeopleEnergyDao.insert(countPeopleEnergy);
+                if(Objects.nonNull(countPeopleE)){
+                    countPeopleEnergy.setId(countPeopleE.getId());
+                    countPeopleEnergy.setCountUse(countUse);
+                    if(Objects.nonNull(list.get(i).getEnergy())){
+                        countPeopleEnergy.setEnergy(list.get(i).getEnergy().doubleValue());
+                    }
+                    countPeopleEnergy.setCountPeople(countPeople);
+                    countPeopleEnergy.setName(list.get(i).getName());
+                    countPeopleEnergy.setTimeStr(form.format(new Date()));
+                    countPeopleEnergy.setCtime(new Date());
+                    countPeopleEnergyService.updateById(countPeopleEnergy);
+                }else {
+                    countPeopleEnergy.setCountUse(countUse);
+                    if(Objects.nonNull(list.get(i).getEnergy())){
+                        countPeopleEnergy.setEnergy(list.get(i).getEnergy().doubleValue());
+                    }
+                    countPeopleEnergy.setCountPeople(countPeople);
+                    countPeopleEnergy.setName(list.get(i).getName());
+                    countPeopleEnergy.setTimeStr(form.format(new Date()));
+                    countPeopleEnergy.setCtime(new Date());
+                    countPeopleEnergyDao.insert(countPeopleEnergy);
+                }
+
             }
         }
 
-        logger.info("定时任务CountPeopleEnergySchedule执行结束，时间为：" + DateKit.getTimestampString(new Date()));
+        logger.info("定时任务CountPeopleEnergySchedule执行结束，时间为："+ DateKit.getTimestampString(new Date()));
 
 
 
 
 
     }
+
 
 
 }

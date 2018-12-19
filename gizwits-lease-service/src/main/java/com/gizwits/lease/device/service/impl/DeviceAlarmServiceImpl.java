@@ -169,7 +169,7 @@ public class DeviceAlarmServiceImpl extends ServiceImpl<DeviceAlarmDao, DeviceAl
         return deviceAlramInfoDtos;
     }
 
-    public List<DeviceAlramAppInfoDto> appListPage(DeviceAlarmAppListDto deviceAlarmAppListDto) {
+    public List<DeviceAlramAppInfoDto> appListPage(DeviceAlarmAppListDto deviceAlarmAppListDto){
         List<DeviceAlramAppInfoDto> deviceAlramAppInfoDtos = new ArrayList<>();
         List<DeviceAlramInfoDto> deviceAlramInfoDtos = new ArrayList<>();
 

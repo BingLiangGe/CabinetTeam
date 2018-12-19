@@ -187,5 +187,11 @@ public class ProductServiceDetailServiceImpl extends ServiceImpl<ProductServiceD
         return appServiceModeDetailDto;
     }
 
-
+    @Override
+    public ProductServiceDetail getProductServiceDetail(Integer id) {
+        EntityWrapper<ProductServiceDetail> entityWrapper = new EntityWrapper<>();
+        entityWrapper.eq("id",id);
+        ProductServiceDetail productServiceDetail = selectOne(entityWrapper);
+        return productServiceDetail;
+    }
 }

@@ -86,10 +86,10 @@
                 and u.mobile is null
             </if>
             <if test="mobile != null and mobile !='' ">
-                and u.mobile like #{mobile}
+                and u.mobile  like concat(#{mobile},'%')
             </if>
             <if test="id != null and id !='' ">
-                and u.id like #{id}
+                and u.id  like concat(#{id},'%')
             </if>
             <if test="startTime != null ">
                 and u.ctime <![CDATA[ >= ]]> #{startTime}

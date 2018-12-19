@@ -15,7 +15,7 @@ public class TimeUtils {
             return 0L;
         }
     };
-
+ 
     public static void mark(String key) {
         long temp = System.currentTimeMillis();
         if (currentTimeMillis.get() > 0) {
@@ -26,18 +26,18 @@ public class TimeUtils {
         currentTimeMillis.set(temp);
     }
 
-    public static int dayDiff(Date before, Date current) {
+    public static int dayDiff(Date before,Date current){
         SimpleDateFormat simpleFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
         /*天数差*/
         long from1 = before.getTime();
         long to1 = current.getTime();
         int days = (int) ((to1 - from1) / (1000 * 60 * 60 * 24));
-        days = days + 1;
+        days = days+1;
         return days;
     }
 
     //取日期时间相减，得间隔日期
-    public static int dayDiffX(Date before, Date current) {
+    public static int dayDiffX(Date before,Date current){
         SimpleDateFormat simpleFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
         /*天数差*/
         Calendar stat = Calendar.getInstance();
@@ -48,6 +48,7 @@ public class TimeUtils {
         int days = end - start - 1;
         return days >= 1 ? days : 0;
     }
+
 
 
 }

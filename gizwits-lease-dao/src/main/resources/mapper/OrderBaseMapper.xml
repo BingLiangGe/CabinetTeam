@@ -188,6 +188,9 @@
                     #{item}
                 </foreach>
             </if>
+            <if test="deviceName != null and deviceName != ''">
+                and d.name like concat(#{deviceName},'%')
+            </if>
             <if test="sno != null">
                 and b.sno = #{sno}
             </if>

@@ -17,7 +17,7 @@ public class OrderAbnormalReason extends Model<OrderAbnormalReason> {
     /**
      * 自增ID
      */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value="id", type= IdType.AUTO)
     private Integer id;
     /**
      * 创建时间

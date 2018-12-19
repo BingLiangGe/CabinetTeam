@@ -122,8 +122,8 @@ public class WxPayCallbackListener {
      **/
     private void ctrlBaobao(Device device, OrderBase orderBase) {
         if (orderBase.getOrderType().equals(1)) {
-            BoliweiCtrlACParam param = new BoliweiCtrlACParam(BoliweiCtrlACParam.CTRL_TYPE_FINISH);
-            logger.info("ctrlbaobao宝保发送指令开仓 订单完成:------------------------------------" + orderBase.getOrderStatus());
+            BoliweiCtrlACParam param =new BoliweiCtrlACParam(BoliweiCtrlACParam.CTRL_TYPE_FINISH);
+            logger.info("ctrlbaobao宝保发送指令开仓 订单完成:------------------------------------"+orderBase.getOrderStatus());
 
             /*
 

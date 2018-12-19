@@ -16,10 +16,8 @@ import com.gizwits.boot.base.Constants;
  */
 public class UserForQueryDto {
 
-    /**
-     * 用户id
-     */
-    private Integer id;
+    /** 用户id */
+    private  Integer id;
 
     @Query(field = "u.nickname", operator = Query.Operator.like)
     private String nickname;

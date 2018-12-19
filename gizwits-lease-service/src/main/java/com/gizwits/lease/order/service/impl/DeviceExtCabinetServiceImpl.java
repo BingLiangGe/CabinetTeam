@@ -224,7 +224,7 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
             dto.setDoors(param.getDoors());
             //syh 注释掉
             // dto.setExchangeAvail(param.getExchange_avail() != null && param.getExchange_avail() > 0);
-        } else {
+        }else{
             //否则从数据中查询
             dto.setEmpty(deviceChargeCabinetDoorService.getEmptyDoorsBySno(sno));
             dto.setUsing(deviceChargeCabinetDoorService.getUsingDoorsBySno(sno));
@@ -263,6 +263,7 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
                 resolveCabinetInfo(cabinetDto);
                 BeanUtils.copyProperties(cabinetDto, positionDto);
             }
+            positionDto.setEmpty(deviceChargeCabinetDoorService.getEmptyDoorsBySno(positionDto.getSno()));
             cabinetPositionDtos.add(positionDto);
         }
 

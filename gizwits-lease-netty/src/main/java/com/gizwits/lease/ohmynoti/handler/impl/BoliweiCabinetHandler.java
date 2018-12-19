@@ -387,7 +387,6 @@ public class BoliweiCabinetHandler {
 
     }
 
-
     /**
      * 中断-还电池
      */
@@ -441,7 +440,7 @@ public class BoliweiCabinetHandler {
             case BAOBAO_CHARGE_OPEN_DOOR_SUCCESS:  //1105
                 logger.info("充电柜，柜门已打开，订单使用中");
                 //订单不做处理
-                boliweiCtrlService.chargeUsingOrderC(device, protocol, OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());
+                boliweiCtrlService.chargeUsingOrderC(device, protocol, "充电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());
                 break;
             case BAOBAO_CHARGE_OPEN_DOOR_STAT:  // 1106
                 logger.info("充电柜，门锁打开中,无需处理");
@@ -450,7 +449,7 @@ public class BoliweiCabinetHandler {
             case BAOBAO_CHARGE_OPEN_DOOR_ERROR:  // 1107
                 logger.warn("充电柜，门锁打开失败 ,订单变更已完成");
                 //订单变更已完成
-                boliweiCtrlService.chargeFinishOrderC(device, protocol, OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_ERROR.getDescription());
+                boliweiCtrlService.chargeFinishOrderC(device, protocol, "充电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_ERROR.getDescription());
                 break;
             case BAOBAO_CHARGE_CLOSE_DOOR_ERROR:  //1108
                 logger.info("充电柜，没有关闭仓门");
@@ -479,16 +478,16 @@ public class BoliweiCabinetHandler {
         switch (type) {
             case BAOBAO_CHARGE_OPEN_DOOR_SUCCESS:
                 logger.info("充电柜，柜门已打开，订单变为已完成");
-                boliweiCtrlService.chargeFinishOrderC(device, protocol, "finish：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());
+                boliweiCtrlService.chargeFinishOrderC(device, protocol, "取电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());
                 break;
             case BAOBAO_CHARGE_OPEN_DOOR_STAT:
                 logger.info("充电柜，门锁打开中");
                 //boliweiCtrlService.finishOrderC(device, protocol);
                 break;
             case BAOBAO_CHARGE_OPEN_DOOR_ERROR:
-                logger.warn("充电柜，门锁打开失败，订单进入异常");
+                logger.warn("充电柜，门锁打开失败，订单进入支付完成");
                 // 取电池，门没开，将订单变为异常
-                boliweiCtrlService.chargeAbnormalOrderCauseDevice(protocol, "finish：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_ERROR.getDescription());
+                boliweiCtrlService.chargePayedOrderC(device, protocol, "取电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_ERROR.getDescription());
                 break;
             case BAOBAO_CHARGE_CLOSE_DOOR_SUCCESS:
                 logger.info("充电柜，门锁已关闭");

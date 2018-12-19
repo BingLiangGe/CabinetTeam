@@ -21,8 +21,7 @@ public interface OrderDataFlowService extends IService<OrderDataFlow> {
 	void saveFinishData(OrderBase orderBase, String data);
 	void saveOtherData(OrderBase orderBase, String data);
 
-    //充电柜
-    void saveChargeReplyData(OrderBase orderBase, String data);//充电柜回复
-
-    void saveChargeReportData(OrderBase orderBase, String data);//充电柜上报
+	//充电柜
+	void saveChargeReplyData(OrderBase orderBase, String data);//充电柜回复
+	void saveChargeReportData(OrderBase orderBase, String data);//充电柜上报
 }

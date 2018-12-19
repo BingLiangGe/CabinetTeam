@@ -73,6 +73,7 @@ public enum LeaseExceEnums {
     CANNOT_UNBIND_DEVICE("2000017", "设备无法解绑"),
     DEVICE_ASSIGN_OPERATOR_NOT_EXIST("2000018", "分配的运营商不存在"),
     DEVICE_ASSIGN_AGENT_NOT_EXIST("2000019", "分配的代理商不存在"),
+    DEVICE_REPAIR_STOP_USE("2000020","设备维修，暂停使用"),
 
 
     DEVICE_NOT_IN_LAUNCH_AREA("2000022", "投放点下无设备"),
@@ -276,7 +277,7 @@ public enum LeaseExceEnums {
     GOVERNMENT_AREA_ERROR("1200001", "行政区错误"),
 
     //syh 充电柜判断是否有空位可租赁
-    BOLIWEI_NO_DOORS_EMPTY("330000", "该充电柜暂无空闲充电仓"),
+    BOLIWEI_NO_DOORS_EMPTY("330000","该充电柜暂无空闲充电仓"),
 
     // 13xxxxx 博力威
     BOLIWEI_NO_STATUS("1300000", "无法获取柜门状态"),
@@ -290,7 +291,7 @@ public enum LeaseExceEnums {
     //异常订单原因写入失败
     ORDER_ABNORMAL_REASON_ERROR("1400001", "充电柜订单异常原因写入失败"),
     //充电柜仓门情况
-    DOORS_USINGHIS_ERROR("1400002", "您选中的柜子已经被他人选用，请重新选择"),
+    DOORS_USINGHIS_ERROR("1400002","您选中的柜子已经被他人选用，请重新选择"),
     ;
     private String code;
     private String message;

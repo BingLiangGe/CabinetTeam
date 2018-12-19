@@ -33,7 +33,7 @@ public class OrderAbnormalReasonServiceImpl extends ServiceImpl<OrderAbnormalRea
      * @param dto
      * @return
      */
-    public void failureOpenDoor(DoorHttpReportDto dto) {
+    public void failureOpenDoor(DoorHttpReportDto dto){
         //参数非空校验
         /*if(ObjectUtils.isNullOrEmpty(dto.getOrderNo()) || ObjectUtils.isNullOrEmpty(dto.getCabinetDoors()) || ObjectUtils.isNullOrEmpty(dto.getMac()) ||
                 (ObjectUtils.isNullOrEmpty(dto.getAbnormalCode()) || ObjectUtils.isNullOrEmpty(dto.getAbnormalReason())) ){
@@ -42,10 +42,10 @@ public class OrderAbnormalReasonServiceImpl extends ServiceImpl<OrderAbnormalRea
 
         //查询数据库，没有则插入
         EntityWrapper<OrderAbnormalReason> entityWrapper = new EntityWrapper<>();
-        entityWrapper.eq("order_no", dto.getOrderNo());
+        entityWrapper.eq("order_no",dto.getOrderNo());
         OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(dto.getOrderNo());
         OrderAbnormalReason report = new OrderAbnormalReason();
-        if (ObjectUtils.isNullOrEmpty(selectOne(entityWrapper))) {
+        if(ObjectUtils.isNullOrEmpty(selectOne(entityWrapper))){
             report.setCtime(new Date());
             report.setUtime(new Date());
             report.setOrderNo(dto.getOrderNo());
@@ -54,14 +54,14 @@ public class OrderAbnormalReasonServiceImpl extends ServiceImpl<OrderAbnormalRea
             report.setMac(dto.getMac());
             report.setIdx(dto.getIdx());
             report.setOrderStatus(orderBase.getOrderStatus());
-            if (!insert(report)) {
+            if(!insert(report)){
                 LeaseException.throwSystemException(LeaseExceEnums.ORDER_ABNORMAL_REASON_ERROR);
             }
-        } else {
+        }else{
             report.setUtime(new Date());
             report.setType(dto.getType());
             report.setOrderStatus(orderBase.getOrderStatus());
-            if (!updateById(report)) {
+            if(!updateById(report)){
                 LeaseException.throwSystemException(LeaseExceEnums.ORDER_ABNORMAL_REASON_ERROR);
             }
         }

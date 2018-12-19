@@ -97,7 +97,7 @@ public class RedisService {
     private static final String BOLIWEI_OPEN_DOOR = "BOLIWEI_OPEN_DOOR"; // 博力威开的门对应的用户（用于关门后，设备上报后找到对应的用户id）
     private static final String BOLIWEI_OPEN_DOOR_USER_FLAG = "BOLIWEI_OPEN_DOOR_USER_FLAG"; // 博力威用户开门标记（防止同一个用户开两个门）
 
-    private static final String BOLIWEI_FAULT_DOOR_OP_CONFIG_R = "FAULT_DOOR_OP_CONFIG_R";//设置故障仓缓存
+    private static final String BOLIWEI_FAULT_DOOR_OP_CONFIG_R ="FAULT_DOOR_OP_CONFIG_R";//设置故障仓缓存
     private static final String BOLIWEI_DOOR = "BOLIWEI_DOOR"; // 博力威的门
     private static final String ORDER_CHARGE_DOOR = "ORDER_CHARGE_DOOR"; // 充电柜仓门
 
@@ -1007,7 +1007,7 @@ public class RedisService {
      * @Author fuzball
      * @Description 缓存订单仓门信息
      * @Date 2018/11/26 15:53 
-     * @Param
+     * @Param 
      * @return 
      **/
     public void cacheChargeOrderCabinetCtrlState(String orderNo, JSONObject jsonObject) {
@@ -1220,24 +1220,23 @@ public class RedisService {
      * @param doorIndex
      *
      */
-    public Integer getFaultDoorOpConfigRCommand(String mac, Integer doorIndex) {
+    public Integer  getFaultDoorOpConfigRCommand(String mac, Integer doorIndex) {
         if (StringUtils.isEmpty(mac) || Objects.isNull(doorIndex)) {
             return null;
         }
         Object result = null;
-        result = redisTemplate.opsForHash().get(BOLIWEI_FAULT_DOOR_OP_CONFIG_R, mac + "_" + doorIndex);
+        result =   redisTemplate.opsForHash().get(BOLIWEI_FAULT_DOOR_OP_CONFIG_R, mac + "_" + doorIndex);
         if (result == null) {
             return null;
         }
-        return Integer.valueOf(result.toString());
+        return  Integer.valueOf(result.toString());
     }
-
-    public void cacheDoors(String mac, JSONObject jsonObject) {
+    public void cacheDoors(String mac, JSONObject jsonObject){
         jsonObject.put("status_time", new Date());
         redisTemplate.opsForHash().put(BOLIWEI_DOOR, mac, jsonObject.toJSONString());
     }
 
-    public JSONObject getDoors(String mac) {
+    public JSONObject getDoors(String mac){
         Object o = redisTemplate.opsForHash().get(BOLIWEI_DOOR, mac);
         return o == null ? null : JSONObject.parseObject(o.toString());
     }

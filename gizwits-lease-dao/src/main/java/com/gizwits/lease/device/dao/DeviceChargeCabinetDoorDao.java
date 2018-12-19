@@ -60,7 +60,7 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
      * @return
      */
     int getCabinetDoorUsingCount(
-            @Param("sno") String sno
+         @Param("sno") String sno
     );
     /**
      * 获取充电柜空闲的总数

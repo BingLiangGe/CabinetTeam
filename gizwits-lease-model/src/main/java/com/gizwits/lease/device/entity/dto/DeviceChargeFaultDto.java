@@ -4,20 +4,18 @@ import java.util.List;
 
 public class DeviceChargeFaultDto {
 
-    /**
-     * sno码
-     */
-    private List<String> snos;
+    /** sno码 */
+    private String sno;
 
-    /** 1,正常；6，故障 */
+    /** 4,空闲；6，故障 */
     private Integer state;
 
-    public List<String> getSnos() {
-        return snos;
+    public String getSno() {
+        return sno;
     }
 
-    public void setSnos(List<String> snos) {
-        this.snos = snos;
+    public void setSno(String sno) {
+        this.sno = sno;
     }
 
     public Integer getState() {

@@ -13,21 +13,21 @@ import java.util.List;
  * 统计查询dto
  * Created by yinhui on 2017/7/20.
  */
-public class DataStatisticQueryDto implements Serializable {
+public class DataStatisticQueryDto implements Serializable{
 
-    private String name;
+    private  String name;
 
-    private Integer currentPage;
+    private  Integer currentPage;
     private Integer pagesize;
     @JsonIgnore
-    private Integer begin;
+    private  Integer begin;
     @JsonIgnore
-    private Integer end;
+    private  Integer end;
 
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss",timezone="GMT+8")
     private Date beginTime;
 
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss",timezone="GMT+8")
     private Date endTime;
 
     @JsonIgnore

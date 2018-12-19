@@ -202,11 +202,11 @@ public class OrderBase extends Model<OrderBase> {
 
 	@TableField("renew_order_no")
 	private String renewOrderNo;
-    /**
-     * 订单(商品)原价，优惠前的价格
-     */
-    @TableField("original_price")
-    private BigDecimal originalPrice;
+
+
+	public Integer getLaunchAreaId() {
+		return launchAreaId;
+	}
 
 	public void setLaunchAreaId(Integer launchAreaId) {
 		this.launchAreaId = launchAreaId;
@@ -226,11 +226,14 @@ public class OrderBase extends Model<OrderBase> {
 
 	public void setAbnormalReason(Integer abnormalReason) {
 		this.abnormalReason = abnormalReason;
-    }
-
-    public Integer getLaunchAreaId() {
-        return launchAreaId;
 	}
+
+
+	/**
+	 * 订单(商品)原价，优惠前的价格
+	 */
+	@TableField("original_price")
+	private BigDecimal originalPrice;
 
 	/**
 	 * 使用的卡券ID

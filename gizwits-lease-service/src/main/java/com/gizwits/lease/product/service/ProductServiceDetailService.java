@@ -49,4 +49,12 @@ public interface ProductServiceDetailService extends IService<ProductServiceDeta
 //    Double getMinPrice(Integer serviceModeId);
 
     AppProductServiceDetailVo getListForApp(AppServiceModeDetailDto data);
+
+    /**
+     * 更具id取对应收费模式
+     * @param id
+     * @return
+     */
+    ProductServiceDetail getProductServiceDetail(Integer id);
+
 }

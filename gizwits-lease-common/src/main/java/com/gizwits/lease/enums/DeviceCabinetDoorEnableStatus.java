@@ -12,19 +12,19 @@ import java.util.stream.Collectors;
  * @Description: ${Description}
  */
 public enum DeviceCabinetDoorEnableStatus {
-    // 0=启用，1=禁用，2=整柜禁用, 3=整柜启用,当ctrl_type为2和3时可不发doors内容
-    ENABLE(1, "启用仓门"),
-    DISABLE(0, "禁止使用仓门"),;
-    static Map<Integer, String> map;
-
-    static {
-        map = Arrays.stream(DeviceCabinetDoorEnableStatus.values()).collect(Collectors.toMap(item -> item.code, item -> item.desc));
-    }
-
+// 0=启用，1=禁用，2=整柜禁用, 3=整柜启用,当ctrl_type为2和3时可不发doors内容
+    ENABLE(1,"启用仓门"),
+    DISABLE(0,"禁止使用仓门"),
+    ;
     Integer code;
     String desc;
+    static Map<Integer,String> map;
 
-    public static String getName(Integer code) {
+    static {
+        map = Arrays.stream(DeviceCabinetDoorEnableStatus.values()).collect(Collectors.toMap(item->item.code, item->item.desc));
+    }
+
+    public static String getName(Integer code){
         return map.get(code);
     }
     DeviceCabinetDoorEnableStatus(Integer code, String desc) {

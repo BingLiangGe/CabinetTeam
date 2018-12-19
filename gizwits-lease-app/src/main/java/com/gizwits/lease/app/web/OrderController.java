@@ -160,12 +160,12 @@ public class OrderController extends BaseController {
         EntityWrapper wrapper = new EntityWrapper<OrderBase>();
         wrapper.eq("order_status", OrderStatus.USING.getCode())
                 .eq("user_id", user.getId());
-        OrderBase orderBase = orderBaseService.selectOne(wrapper);
+        OrderBase orderBase =orderBaseService.selectOne(wrapper);
         if (ObjectUtils.isNullOrEmpty(orderBase)) {
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_IN_USING_REPEAT_FOR_APP);
         }
-        boolean isok = boliweiCtrlService.getChargeDoorInfo(requestObject.getData(), orderBase);
-        if (!isok) {
+        boolean isok =boliweiCtrlService.getChargeDoorInfo(requestObject.getData(),orderBase);
+        if (!isok){
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
         }
         return success();
@@ -436,8 +436,7 @@ public class OrderController extends BaseController {
     @ApiOperation(value = "扫码时判断柜子是否维修中", notes = "扫码时判断柜子是否维修中", consumes = "application/json")
     @RequestMapping(value = "/check", method = RequestMethod.POST)
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
-    public @ResponseBody
-    ResponseObject<Boolean> chackDevice(@RequestBody @Valid RequestObject<String> requestObject) {
+    public @ResponseBody ResponseObject<Boolean> chackDevice(@RequestBody @Valid RequestObject<String> requestObject) {
         return success(orderBaseService.checkDevice(requestObject.getData()));
     }
 

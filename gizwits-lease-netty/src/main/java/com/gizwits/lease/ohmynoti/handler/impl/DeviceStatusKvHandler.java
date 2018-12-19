@@ -141,7 +141,7 @@ public class DeviceStatusKvHandler implements PushEventHandler {
             }
         }
         long costTime = System.currentTimeMillis() - startTime;
-        if (costTime > 99) log.info("电池数据处理时间大于100毫秒===>{}", costTime);
+        if(costTime > 99) log.info("电池数据处理时间大于100毫秒===>{}", costTime);
     }
     
     /**

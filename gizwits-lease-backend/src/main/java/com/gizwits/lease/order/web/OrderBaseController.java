@@ -107,7 +107,7 @@ public class OrderBaseController extends BaseController {
     @ApiOperation(value = "订单详情", notes = "订单详情", consumes = "application/json")
     @RequestMapping(value = "/orderDetail", method = RequestMethod.POST)
     @DefaultVersion(display = {"payTime", "orderNo", "mobile", "userName", "pay", "idx", "payType", "orderStatus", "payTime", "deviceMac", "deviceLaunchArea\", \"deviceUseTime", "serviceMode", "servicetype"})
-    public ResponseObject<OrderDetailDto> orderDetail(@RequestBody @Valid ResponseObject<String> responseObject) {
+        public ResponseObject<OrderDetailDto> orderDetail(@RequestBody @Valid ResponseObject<String> responseObject) {
         OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(responseObject.getData());
         return success(orderBaseService.orderDetail(orderBase));
     }

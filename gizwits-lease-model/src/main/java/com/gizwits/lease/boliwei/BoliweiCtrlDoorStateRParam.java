@@ -10,7 +10,7 @@ import java.util.List;
 @Data
 public class BoliweiCtrlDoorStateRParam {
 
-    //    0=启用，1=禁用，2=整柜禁用, 3=整柜启用,当ctrl_type为2和3时可不发doors内容
+//    0=启用，1=禁用，2=整柜禁用, 3=整柜启用,当ctrl_type为2和3时可不发doors内容
     public static final String CFG_TYPE = "set_door";
     public static final Integer CTRL_TYPE_ENABLE = 0;
     public static final Integer CTRL_TYPE_DISABLE = 1;
@@ -33,10 +33,11 @@ public class BoliweiCtrlDoorStateRParam {
     private List<Doors> doors;
 
     @Data
-    public static class Doors {
-        private int idx;
+    public static class Doors{
+        private int  idx;
         private int stat;
     }
+
 
 
 }

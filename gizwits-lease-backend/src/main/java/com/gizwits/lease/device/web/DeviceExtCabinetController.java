@@ -92,7 +92,7 @@ public class DeviceExtCabinetController extends BaseController {
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @ApiOperation(value = "设置柜子仓门的启用和禁止状态", notes = "设置柜子仓门的启用和禁止状态", consumes = "application/json")
     @PostMapping("/setCabinetDoorEnableStatus")
-    public ResponseObject setCabinetDoorEnableStatus(@RequestBody RequestObject<DeviceExtCabinetDoorDto> requestObject) {
+    public ResponseObject setCabinetDoorEnableStatus(@RequestBody RequestObject<DeviceExtCabinetDoorDto>   requestObject){
         boolean flag = deviceExtCabinetDoorService.setCabinetDoorEnableStatus(requestObject.getData());
         return success(flag);
     }
@@ -100,7 +100,7 @@ public class DeviceExtCabinetController extends BaseController {
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @ApiOperation(value = "故障仓门列表", notes = "故障仓门列表", consumes = "application/json")
     @PostMapping("/cabinetDoorFaultList")
-    public ResponseObject cabinetDoorFaultList(@RequestBody @Valid RequestObject<Pageable<DeviceExtCabinetDoorQueryDto>> requestObject) {
+    public ResponseObject cabinetDoorFaultList(@RequestBody @Valid RequestObject<Pageable<DeviceExtCabinetDoorQueryDto>> requestObject){
 
         return success(deviceExtCabinetDoorService.cabinetDoorFaultList(requestObject.getData()));
     }
