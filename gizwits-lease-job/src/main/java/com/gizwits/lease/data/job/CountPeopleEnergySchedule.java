@@ -39,7 +39,7 @@ public class CountPeopleEnergySchedule {
     @Autowired
     private CountPeopleEnergyService countPeopleEnergyService;
 
-    @Scheduled(cron = "#{cronConfig.getDaily()}")
+    @Scheduled(cron = "#{cronConfig.getEveryMin()}")
     public void makeData() {
         logger.info("定时任务CountPeopleEnergySchedule开始执行，时间为："+ DateKit.getTimestampString(new Date()));
         //取各站点数据
@@ -58,7 +58,8 @@ public class CountPeopleEnergySchedule {
                 //获取使用人数
                 int countPeople = orderBaseService.countPeople(5,list.get(i).getSno(),format.format(new Date()));
                 EntityWrapper<CountPeopleEnergy> ec = new EntityWrapper<>();
-                ec.like("ctime",format.format(new Date()));
+                ec.eq("name",list.get(i).getName())
+                .like("ctime",format.format(new Date()));
                 CountPeopleEnergy countPeopleE =countPeopleEnergyService.selectOne(ec);
                 //构建存储数据
                 CountPeopleEnergy countPeopleEnergy = new CountPeopleEnergy();
