@@ -823,6 +823,9 @@ public class DeviceServiceImpl extends ServiceImpl<DeviceDao, Device> implements
         List<DeviceChargeCabinetDoor> deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getAllDoorsInfo(id);
 
         ArrayList<DoorsDetailDto> list = new ArrayList<DoorsDetailDto>();
+
+        //满仓标识字段
+        int fullWarehouse = 0;
         for (DeviceChargeCabinetDoor door : deviceChargeCabinetDoor) {
             DoorsDetailDto doorsDetailDto = new DoorsDetailDto();
             doorsDetailDto.setIdx(door.getIdx());
@@ -830,14 +833,12 @@ public class DeviceServiceImpl extends ServiceImpl<DeviceDao, Device> implements
             doorsDetailDto.setCanUse(door.getCanUse());
             doorsDetailDto.setStatus(door.getStatus());
             list.add(doorsDetailDto);
+            fullWarehouse += door.getCanUse();
         }
-
         DoorsAllDetailDto doorsAllDetailDto = new DoorsAllDetailDto();
         doorsAllDetailDto.setDeviceName(deviceName);
         doorsAllDetailDto.setDoorsDetailDtos(list);
-
-
-
+        doorsAllDetailDto.setFullWarehouse(fullWarehouse);
         return doorsAllDetailDto;
     }
 

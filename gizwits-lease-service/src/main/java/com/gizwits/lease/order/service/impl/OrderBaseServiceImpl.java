@@ -20,6 +20,8 @@ import com.gizwits.lease.boliwei.BoliweiCtrlService;
 import com.gizwits.lease.card.dto.CardConsumeDto;
 import com.gizwits.lease.card.entity.CardReceiveRecord;
 import com.gizwits.lease.card.service.CardService;
+import com.gizwits.lease.conf.entity.SysLeisureTime;
+import com.gizwits.lease.conf.service.SysLeisureTimeService;
 import com.gizwits.lease.config.CommonSystemConfig;
 import com.gizwits.lease.constant.*;
 import com.gizwits.lease.device.dao.DeviceExtBatteryDao;
@@ -216,6 +218,8 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
     @Autowired
     private OrderBaseService orderBaseService;
 
+    @Autowired
+    private SysLeisureTimeService sysLeisureTimeService;
 
     public boolean checkDevice(String sno){
         User user = userService.getCurrentUser();
@@ -342,12 +346,12 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
         }
 
-        if (orderBaseNew == null) {
+       /* if (orderBaseNew == null) {
             orderBase.setAmount(amount);
             orderBase.setOriginalPrice(initOriginalPrice);
             orderBase.setUtime(new Date());
             updateById(orderBase);
-        }
+        }*/
         return appOrderChargeVo;
     }
 
@@ -398,14 +402,24 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         //syh bug （如果是储物，则不计算充电时长.理论上工控板会清零，但是实际上不会，会一直计时，所以这里需要做处理) --后面底层软件又处理好了。。。
         //先取改柜子的充电模式
         ProductServiceDetail productServiceDetail = productServiceDetailService.getProductServiceDetail(orderBase.getServiceModeDetailId());
+        double a = 0.0;
         if (productServiceDetail.getNum() == 0) {
             orderChargeByTime.setTmCharge(0.0);
             orderChargeByTime.setAmountCharge(0.0);
         } else {
-            //实际充电时长(分钟)
-            orderChargeByTime.setTmCharge((double) deviceChargeCabinetDoor.getTm());
-            //实际充电总金额
-            orderChargeByTime.setAmountCharge(new BigDecimal(priceCharge * deviceChargeCabinetDoor.getTm() / 60).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
+            if(productServiceDetail.getNum() == 800){
+                a = new BigDecimal(priceCharge * (deviceChargeCabinetDoor.getTm() + 1) / 60).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue();
+                //实际充电时长(分钟)
+                orderChargeByTime.setTmCharge((double) deviceChargeCabinetDoor.getTm() + 1);
+                //实际充电总金额
+                orderChargeByTime.setAmountCharge(new BigDecimal(priceCharge * (deviceChargeCabinetDoor.getTm() + 1) / 60).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
+            } else {
+                a = new BigDecimal(priceCharge * (deviceChargeCabinetDoor.getTm()) / 60).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue();
+                //实际充电时长(分钟)
+                orderChargeByTime.setTmCharge((double) deviceChargeCabinetDoor.getTm());
+                //实际充电总金额
+                orderChargeByTime.setAmountCharge(a);
+            }
         }
 
         /**
@@ -429,7 +443,40 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             idleTime = getOrderfreeTimeToMinute(orderCtime, endTime);
             //忙时累计时长(分钟) = 订单结束时间 - 开始时间  - 闲时时长
             busyTime = endTime.getTime() / 1000 / 60 - orderCtime.getTime() / 1000 / 60 - idleTime;
-        } else {
+        } else if (productServiceDetail.getNum() == 800) {  //充满模式 充电时间加1分钟
+            if (endTime.getTime() <= CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1).getTime()) {//充电结束时长
+                //充电结束时间
+                orderChargeByTime.setChargeEndTime(endTime);
+
+            } else if (endTime.getTime() <= CalendarUtils.addDateMinut(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1), 60).getTime()) { //储物 + 免费储物
+                //充电结束时间
+                orderChargeByTime.setChargeEndTime(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1));
+                //充电满一小时才给免费储物时间
+                if(deviceChargeCabinetDoor.getTm() + 1 > 60){
+                    //免费开始时间
+                    freeStorageStartTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1);
+                    //免费结束时间
+                    freeStorageEndTime = endTime;
+                }
+            } else if (endTime.getTime() > CalendarUtils.addDateMinut(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1), 60).getTime()) { //储物 + 免费储物 + 储物费
+                //充电结束时间
+                orderChargeByTime.setChargeEndTime(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1));
+                //充电满一小时才给免费储物时间
+                if(deviceChargeCabinetDoor.getTm() + 1 > 60){
+                    freeStorageStartTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1);
+                    freeStorageEndTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1 + 60);
+                    //闲时储物时长(分钟) ，免费储物一小时
+                    idleTime = getOrderfreeTimeToMinute(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1 + 60), endTime);
+                    //忙时累计时长(小时) = 订单结束时间 - 充电时间  - 闲时时长 - 1
+                    busyTime = (endTime.getTime() - CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() +1).getTime()) / 60 / 1000 - idleTime - 60;
+                } else { //没有免费储物时间
+                    //闲时储物时长(分钟)
+                    idleTime = getOrderfreeTimeToMinute(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1), endTime);
+                    //忙时累计时长(小时) = 订单结束时间 - 充电时间  - 闲时时长
+                    busyTime = (endTime.getTime() - CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 1).getTime()) / 60 / 1000 - idleTime ;
+                }
+            }
+        } else {  // 其他模式充时间 不加 1
             if (endTime.getTime() <= CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()).getTime()) {//充电结束时长
                 //充电结束时间
                 orderChargeByTime.setChargeEndTime(endTime);
@@ -437,22 +484,30 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             } else if (endTime.getTime() <= CalendarUtils.addDateMinut(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()), 60).getTime()) { //储物 + 免费储物
                 //充电结束时间
                 orderChargeByTime.setChargeEndTime(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()));
-                //免费开始时间
-                freeStorageStartTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm());
-                //免费结束时间
-                freeStorageEndTime = endTime;
+                //充电满一小时才给免费储物时间
+                if(deviceChargeCabinetDoor.getTm() > 60){
+                    //免费开始时间
+                    freeStorageStartTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm());
+                    //免费结束时间
+                    freeStorageEndTime = endTime;
+                }
             } else if (endTime.getTime() > CalendarUtils.addDateMinut(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()), 60).getTime()) { //储物 + 免费储物 + 储物费
                 //充电结束时间
                 orderChargeByTime.setChargeEndTime(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()));
-                //闲时储物时长(分钟) ，免费储物一小时
-                idleTime = getOrderfreeTimeToMinute(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 60), endTime);
-
-                //忙时累计时长(小时) = 订单结束时间 - 充电时间  - 闲时时长 - 1
-                busyTime = (endTime.getTime() - CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()).getTime()) / 60 / 1000 - idleTime - 60;
-
-                freeStorageStartTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm());
-
-                freeStorageEndTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 60);
+                //充电满一小时才给免费储物时间
+                if(deviceChargeCabinetDoor.getTm() > 60){
+                    freeStorageStartTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm());
+                    freeStorageEndTime = CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 60);
+                    //闲时储物时长(分钟) ，免费储物一小时
+                    idleTime = getOrderfreeTimeToMinute(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm() + 60), endTime);
+                    //忙时累计时长(小时) = 订单结束时间 - 充电时间  - 闲时时长 - 1
+                    busyTime = (endTime.getTime() - CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()).getTime()) / 60 / 1000 - idleTime - 60;
+                } else { //没有免费储物时间
+                    //闲时储物时长(分钟)
+                    idleTime = getOrderfreeTimeToMinute(CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()), endTime);
+                    //忙时累计时长(小时) = 订单结束时间 - 充电时间  - 闲时时长
+                    busyTime = (endTime.getTime() - CalendarUtils.addDateMinut(orderCtime, deviceChargeCabinetDoor.getTm()).getTime()) / 60 / 1000 - idleTime ;
+                }
             }
 
         }
@@ -486,12 +541,27 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
         //总额 = 充电 + 储物w
         if (productServiceDetail.getNum() == 0) {
-            orderChargeByTime.setAmountTotal(new BigDecimal(amountStorage).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
+            if(amountStorage == 0.0){ //0.01bug
+                orderChargeByTime.setAmountStorage(0.01);
+            } else {
+                orderChargeByTime.setAmountTotal(new BigDecimal(amountStorage).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
+            }
         } else {
-            orderChargeByTime.setAmountTotal(new BigDecimal(priceCharge * deviceChargeCabinetDoor.getTm() / 60 + amountStorage).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
+//            double a = priceCharge * deviceChargeCabinetDoor.getTm() / 60;
+            if(a == 0.0){//0，01bug
+                a = 0.01;
+                orderChargeByTime.setAmountCharge(a);
+            } else {
+                orderChargeByTime.setAmountTotal(new BigDecimal(a + amountStorage).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
+            }
         }
-
         orderChargeByTime.updateById();
+
+        //修改order_base值
+        orderBase.setAmount(orderChargeByTime.getAmountTotal());
+        orderBase.setOriginalPrice(new BigDecimal(orderChargeByTime.getAmountTotal()));
+        orderBase.setUtime(new Date());
+        updateById(orderBase);
 
         return orderChargeByTime;
 
@@ -2418,13 +2488,13 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                 break;
             case USING:
                 loggerOrder.debug("订单使用中操作，该状态无操作====");
-                OrderBase updateOrderServiceTime = new OrderBase();
-                updateOrderServiceTime.setOrderNo(orderBase.getOrderNo());
-                updateOrderServiceTime.setServiceStartTime(updateTime);
-                updateOrderServiceTime.setServiceEndTime(getOrderServiceEndTime(orderBase, updateTime));
-                loggerOrder.debug("订单使用时间 {} {}", updateOrderServiceTime.getServiceStartTime(), updateOrderServiceTime.getServiceEndTime());
-                updateById(updateOrderServiceTime);
-                sendMessage(orderBase);
+                //OrderBase updateOrderServiceTime = new OrderBase();
+                //updateOrderServiceTime.setOrderNo(orderBase.getOrderNo());
+                //updateOrderServiceTime.setServiceStartTime(updateTime);
+                //updateOrderServiceTime.setServiceEndTime(getOrderServiceEndTime(orderBase, updateTime));
+                //loggerOrder.debug("订单使用时间 {} {}", updateOrderServiceTime.getServiceStartTime(), updateOrderServiceTime.getServiceEndTime());
+                //updateById(updateOrderServiceTime);
+                //sendMessage(orderBase);
                 break;
             case FINISH: // 订单已完成
                 //refundIfNeed(orderBase, updateTime);
@@ -2468,12 +2538,12 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                 CommonEventPublisherUtils.publishEvent(new WxPayCallbackEvent("WxPayCallback", orderBase));
                 //createGizUserAndBindGizevice(orderBase);
 
-                OrderBase updateOrderServiceTime = new OrderBase();
+                /*OrderBase updateOrderServiceTime = new OrderBase();
                 updateOrderServiceTime.setOrderNo(orderBase.getOrderNo());
                 updateOrderServiceTime.setServiceStartTime(updateTime);
                 updateOrderServiceTime.setServiceEndTime(getOrderServiceEndTime(orderBase, updateTime));
                 loggerOrder.debug("订单使用时间 {} {}", updateOrderServiceTime.getServiceStartTime(), updateOrderServiceTime.getServiceEndTime());
-                updateById(updateOrderServiceTime);
+                updateById(updateOrderServiceTime);*/
 
             case FINISH: // 订单已完成
                 loggerOrder.info("====>ssss订单状态为" + orderBase.getOrderStatus() + "执行操作");
@@ -3118,6 +3188,33 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
         loggerOrder.info("订单创建：" + format.format(ctime));//订单创建时间
         loggerOrder.info("订单结束：" + format.format(endtime));//订单结束时间
+
+        /**
+         * 设置闲时开始、结束时间数据库、系统可配置
+         */
+        //取配置的闲时时间开始和结束时间段
+        SysLeisureTime sysLeisureTime = sysLeisureTimeService.getSysLeisureTime();
+        //闲时开始/结束时段
+        int start,end,intervalHour;
+        if (ParamUtil.isNullOrEmptyOrZero(sysLeisureTime.getStart()) || ParamUtil.isNullOrEmptyOrZero(sysLeisureTime.getEnd())) {
+            start = SysConfigUtils.get(CommonSystemConfig.class).getStart();
+            end = SysConfigUtils.get(CommonSystemConfig.class).getEnd();
+        } else {
+            start = sysLeisureTime.getStart();
+            end = sysLeisureTime.getEnd();
+        }
+        //计算闲时开始和结束时间间隔几小时
+        //计算闲时开始和结束时间间隔几小时 (end、start设置时不能相等，波哥说没有这种情况，因为改情况大于等于24小时)
+        if(start == end){
+            loggerOrder.error("闲时开始时间等于闲时结束时间！");
+            LeaseException.throwSystemException(LeaseExceEnums.ILLEGAL_PARAMETERS);
+        }
+        if(end < start){ // 没有跨24小时设置闲时
+            intervalHour = 24 - start + end;
+        } else {
+            intervalHour = end - start;
+        }
+
         try {
 
             stat.setTime(ctime);//订单当天23点
@@ -3128,11 +3225,12 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             stat.set(Calendar.MINUTE,0);
             stat.set(Calendar.SECOND, 0);
             stat.set(Calendar.MILLISECOND, 0);
-            stat.add(Calendar.HOUR_OF_DAY, 23);
+            stat.add(Calendar.HOUR_OF_DAY, start); //设置闲时开始时间
             ctime23 = stat.getTime();
             loggerOrder.info("当天23点：" + format.format(ctime23));
 
-            stat.add(Calendar.HOUR_OF_DAY, 6);
+            //设置闲时结束时间
+            stat.add(Calendar.HOUR_OF_DAY, intervalHour);
             mortime = stat.getTime();
             loggerOrder.info("次日结束5点：" + format.format(mortime));
 
@@ -3176,9 +3274,15 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                             break;
                         }
                     } else {
-                        //计算闲时时间
-                        leisure = leisure + endtime.getTime() - ctime23.getTime();
-                        loggerOrder.info("闲时时间2：" + leisure / 1000 / 60 + "分钟");
+                        //开始时间在 23之前
+                        if(ctime23.before(ctime)){
+                            leisure = leisure + endtime.getTime() - ctime.getTime();
+                            System.out.println("闲时时间2：" + leisure / 1000 / 60 + "分钟");
+                        }else{
+                            //计算闲时时间
+                            leisure = leisure + endtime.getTime() - ctime23.getTime();
+                            System.out.println("闲时时间3：" + leisure / 1000 / 60 + "分钟");
+                        }
                     }
                 }
             } else {

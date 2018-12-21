@@ -131,7 +131,8 @@ public enum LeaseExceEnums {
     ORDER_CHANGE_STATUS_FAIL("3000020", "订单状态修改失败"),
     ORDER_EXT_QUANTITY_NOT_EXIST("3000021", "订单数量获取失败"),
     ORDER_IN_USING_REPEAT("3000022", "一个公众号对应的用户不能有多个使用中的订单"),
-    ORDER_IN_USING_REPEAT_FOR_APP("3000022", "已有使用中的订单"),
+    ORDER_IN_USING_REPEAT_FOR_APP("3000060", "已有使用中的订单"),
+    ORDER_NOT_USING_REPEAT_FOR_APP("3000061", "没有正在租借的订单"),
 
     SHARE_PERCENTAGE_RANG_ERROR("3000023", "分润比例范围不正确"),
     SHARE_RULE_SET_ERROR("3000024", "分润规则设置失败"),

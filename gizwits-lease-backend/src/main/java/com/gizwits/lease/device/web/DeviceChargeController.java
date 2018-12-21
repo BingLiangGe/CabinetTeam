@@ -52,14 +52,14 @@ public class DeviceChargeController extends BaseController {
             device.setSno(requestObject.getData().getSno());
             if (DeviceStatus.FAULT.getCode().equals(requestObject.getData().getState())) {
                 deviceCharge.setWorkStatus(DeviceStatus.FAULT.getCode());
-                deviceCharge.setOnlineStatus(DeviceStatus.OFFLINE.getCode());
+//                deviceCharge.setOnlineStatus(DeviceStatus.OFFLINE.getCode());
                 device.setWorkStatus(DeviceStatus.FAULT.getCode());
-                device.setOnlineStatus(DeviceStatus.OFFLINE.getCode());
+                //device.setOnlineStatus(DeviceStatus.OFFLINE.getCode());
             } else {
                 deviceCharge.setWorkStatus(DeviceStatus.FREE.getCode());
-                deviceCharge.setOnlineStatus(DeviceStatus.ONLINE.getCode());
+//                deviceCharge.setOnlineStatus(DeviceStatus.ONLINE.getCode());
                 device.setWorkStatus(DeviceStatus.FREE.getCode());
-                device.setOnlineStatus(DeviceStatus.ONLINE.getCode());
+//                device.setOnlineStatus(DeviceStatus.ONLINE.getCode());
             }
             deviceChargeService.updateById(deviceCharge);
             //同时修改device表

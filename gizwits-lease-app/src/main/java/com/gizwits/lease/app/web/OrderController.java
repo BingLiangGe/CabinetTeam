@@ -15,6 +15,7 @@ import com.gizwits.lease.boliwei.BoliweiCtrlService;
 import com.gizwits.lease.common.version.DefaultVersion;
 import com.gizwits.lease.common.version.Version;
 import com.gizwits.lease.config.CommonSystemConfig;
+import com.gizwits.lease.constant.DeviceStatus;
 import com.gizwits.lease.constant.OrderStatus;
 import com.gizwits.lease.constant.TradeOrderType;
 import com.gizwits.lease.device.entity.Device;
@@ -158,13 +159,25 @@ public class OrderController extends BaseController {
     ResponseObject getCtrlStatChargeOrder(@RequestBody @Valid RequestObject<String> requestObject) {
         User user = userService.getCurrentUser();
         EntityWrapper wrapper = new EntityWrapper<OrderBase>();
-        wrapper.eq("order_status", OrderStatus.USING.getCode())
+        String orderNo = requestObject.getData();
+        wrapper.eq("order_no", orderNo).eq("order_status", OrderStatus.USING.getCode())
                 .eq("user_id", user.getId());
         OrderBase orderBase =orderBaseService.selectOne(wrapper);
         if (ObjectUtils.isNullOrEmpty(orderBase)) {
-            LeaseException.throwSystemException(LeaseExceEnums.ORDER_IN_USING_REPEAT_FOR_APP);
+            LeaseException.throwSystemException(LeaseExceEnums.ORDER_NOT_USING_REPEAT_FOR_APP);
         }
-        boolean isok =boliweiCtrlService.getChargeDoorInfo(requestObject.getData(),orderBase);
+        Device device = deviceService.selectById(orderBase.getSno());
+        if (device == null) {//设备不存在
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
+        }
+        if (device.getOnlineStatus().equals(DeviceStatus.OFFLINE)) {//设备离线
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_OFFLINE);
+        }
+        if (device.getOnlineStatus().equals(DeviceStatus.FAULT)) {//设备故障
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_INFAULT);
+        }
+
+        boolean isok = boliweiCtrlService.getChargeDoorInfo(orderBase.getSno(), orderBase);
         if (!isok){
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
         }
@@ -187,6 +200,16 @@ public class OrderController extends BaseController {
          *  4、下发指令
          */
         PayOrderDto payOrderDto = requestObject.getData();
+        Device device = deviceService.selectById(payOrderDto.getSno());
+        if (device == null) {//设备不存在
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
+        }
+        if (device.getOnlineStatus().equals(DeviceStatus.OFFLINE)) {//设备离线
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_OFFLINE);
+        }
+        if (device.getOnlineStatus().equals(DeviceStatus.FAULT)) {//设备故障
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_INFAULT);
+        }
         Boolean isLock = redisService.containChargeCabinetStatus(payOrderDto.getSno());
         if (isLock) {
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_NOT_FREE);

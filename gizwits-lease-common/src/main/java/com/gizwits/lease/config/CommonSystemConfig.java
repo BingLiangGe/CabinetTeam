@@ -86,6 +86,13 @@ public interface CommonSystemConfig {
     Double getPriceCharge();
     @SysConfig(value = "0.2",remark = "宝保储物收费价格(元/小时)")
     Double getPriceStorage();
+
+    //闲时时段设置
+    @SysConfig(value = "23",remark = "闲时开始时段")
+    Integer getStart();
+    @SysConfig(value = "5",remark = "闲时结束时段")
+    Integer getEnd();
+
     /**
      * 微信访问的路径 syh
      */

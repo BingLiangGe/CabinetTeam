@@ -143,16 +143,20 @@ public class OrderBaseController extends BaseController {
     public ResponseObject finish(@RequestBody @Valid RequestObject<String> requestObject) {
         OrderBase orderBase = orderBaseService.selectById(requestObject.getData());
         if (!orderBase.getOrderStatus().equals(OrderStatus.ABNORMAL.getCode())
-                &&!orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {
+                && !orderBase.getOrderStatus().equals(OrderStatus.USING.getCode()) && !orderBase.getOrderStatus().equals(OrderStatus.PAYED.getCode())) {
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
         }
         SysUser currentUser = sysUserService.getCurrentUser();
-        orderDataFlowService.saveFinishData(orderBase, "Finish by system user " + currentUser.getId());
-
+        orderDataFlowService.saveFinishData(orderBase, "管理员手动结束 " + currentUser.getUsername());
+        String command = orderBase.getCommand();
+        if (command == null) {
+            command = "管理员手动结束 " + currentUser.getUsername();
+        } else {
+            command = command + " | " + "管理员手动结束 " + currentUser.getUsername();
+        }
+        orderBase.setCommand(command);
         //syh 修改结束订单逻辑步骤： a.打开柜子门 b. 结束订单 c.设置柜子状态为可用
-
-
-
+        
         //开门(先判断设备是否繁忙)
         DeviceCharge deviceCharge = deviceChargeService.getDeviceChargeInfoBySno(orderBase.getSno());
         if (DeviceStatus.USING.getCode().equals(deviceCharge.getWorkStatus())) {

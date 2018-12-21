@@ -32,5 +32,14 @@ public class DoorsAllDetailDto {
         this.doorsDetailDtos = doorsDetailDtos;
     }
 
+    /** 满仓标识  0 满仓   1 故障  */
+    private Integer fullWarehouse;
 
+    public Integer getFullWarehouse() {
+        return fullWarehouse;
+    }
+
+    public void setFullWarehouse(Integer fullWarehouse) {
+        this.fullWarehouse = fullWarehouse;
+    }
 }

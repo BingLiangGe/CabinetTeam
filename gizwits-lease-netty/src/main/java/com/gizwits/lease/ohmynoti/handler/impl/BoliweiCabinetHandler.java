@@ -316,7 +316,9 @@ public class BoliweiCabinetHandler {
             case BoliweiCtrlACParam.CTRL_TYPE_FINISH:
                 log.info("充电柜订单完成指令 回复{}的{}流程，操作编号：{}", device.getMac(), param.getType(), protocol.getCtrl_number());
                 //更新整柜状态为空闲
-                deviceChargeService.upDeviceChargeWorkStatusBySnoTo(device.getSno(), DeviceWorkStatus.FREE.getCode());
+                if(!DeviceWorkStatus.FAULT.getCode().equals(device.getWorkStatus())){  //如果柜子为故障，设置柜子为空闲
+                    deviceChargeService.upDeviceChargeWorkStatusBySnoTo(device.getSno(), DeviceWorkStatus.FREE.getCode());
+                }
                 //设置柜子不忙
                 redisService.removeChargeCabinetLock(device.getSno());
                 //更新仓门信息 tm=0
