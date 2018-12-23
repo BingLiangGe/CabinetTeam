@@ -543,6 +543,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         if (productServiceDetail.getNum() == 0) {
             if(amountStorage == 0.0){ //0.01bug
                 orderChargeByTime.setAmountStorage(0.01);
+                orderChargeByTime.setAmountTotal(0.01);
             } else {
                 orderChargeByTime.setAmountTotal(new BigDecimal(amountStorage).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
             }
@@ -551,6 +552,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             if(a == 0.0){//0，01bug
                 a = 0.01;
                 orderChargeByTime.setAmountCharge(a);
+                orderChargeByTime.setAmountTotal(a);
             } else {
                 orderChargeByTime.setAmountTotal(new BigDecimal(a + amountStorage).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue());
             }
@@ -1720,6 +1722,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         }
         //创建订单  syh 看到这里了08031107
         OrderBase orderBase = createOrderChargeForWeiXin(productServiceDetail, payOrderDto, serviceMode, user, device, sysUserExt);
+        if (orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {
+            //直接进行下发开仓充电指令charge
+            boliweiCtrlService.openChargeDoor(orderBase.getSno(), orderBase);
+        }
         AppOrderVo appOrderVo = new AppOrderVo();
         appOrderVo.setPayMoney(new BigDecimal(orderBase.getAmount()).setScale(2, BigDecimal.ROUND_HALF_UP));
         appOrderVo.setOrderNo(orderBase.getOrderNo());
@@ -1731,6 +1737,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         if (!Objects.isNull(area)) {
             appOrderVo.setAddress(area.getName());
         }
+
         return appOrderVo;
     }
 
@@ -2480,7 +2487,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             case PAYED:
                 //syh
                 loggerOrder.info("====>ssss订单状态为" + orderBase.getOrderStatus() + "执行操作");
-                CommonEventPublisherUtils.publishEvent(new WxPayCallbackEvent("WxPayCallback", orderBase));
+                //CommonEventPublisherUtils.publishEvent(new WxPayCallbackEvent("WxPayCallback", orderBase));
                 //createGizUserAndBindGizevice(orderBase);
                 break;
             case FAIL:
@@ -2514,9 +2521,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             case USING:
                 //syh
                 loggerOrder.info("====>ssss订单状态为" + orderBase.getOrderStatus() + "执行操作");
-                //CommonEventPublisherUtils.publishEvent(new WxPayCallbackEvent("WxPayCallback", orderBase));
-                //直接进行下发开仓充电指令charge
-                boliweiCtrlService.openChargeDoor(orderBase.getSno(),orderBase);
+
                 break;
             case FAIL:
                 loggerOrder.debug("订单支付失败操作，该状态无操作===");
@@ -2535,7 +2540,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                 */
                 //syh
                 loggerOrder.info("====>ssss订单状态为" + orderBase.getOrderStatus() + "执行操作");
-                CommonEventPublisherUtils.publishEvent(new WxPayCallbackEvent("WxPayCallback", orderBase));
+                //CommonEventPublisherUtils.publishEvent(new WxPayCallbackEvent("WxPayCallback", orderBase));
                 //createGizUserAndBindGizevice(orderBase);
 
                 /*OrderBase updateOrderServiceTime = new OrderBase();
@@ -3309,6 +3314,11 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
         return orderBaseDao.countPeople(orderStatu,sno,time);
 
+    }
+
+    @Override
+    public void FinshOpenChargeDoor(OrderBase orderBase) {
+        boliweiCtrlService.FinshOpenChargeDoor(orderBase);
     }
 
 }

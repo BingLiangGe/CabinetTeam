@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.baomidou.mybatisplus.mapper.Wrapper;
+import com.gizwits.boot.exceptions.SystemException;
 import com.gizwits.boot.utils.ParamUtil;
 import com.gizwits.boot.utils.SysConfigUtils;
 import com.gizwits.lease.boliwei.dto.BoliweiCtrlStateDto;
@@ -66,7 +67,7 @@ import java.util.List;
 @Slf4j
 public class BoliweiCtrlService implements ApplicationEventPublisherAware {
 
-    private static Logger logger = LoggerFactory.getLogger("LEASE_LOG");
+    //private static Logger logger = LoggerFactory.getLogger("LEASE_LOG");
 
     private ApplicationEventPublisher applicationEventPublisher;
 
@@ -165,7 +166,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
     public void openChargeDoor(String CabinetSno, OrderBase orderBase) {
         if (orderBase.getOrderType().equals(1)) {
             BoliweiCtrlACParam param = new BoliweiCtrlACParam(BoliweiCtrlACParam.CTRL_TYPE_CHARGE);
-            logger.info("openChargeDoor BaoBao下发充电订单指令:------------------------------------" + orderBase.getOrderStatus());
+            log.info("openChargeDoor BaoBao下发充电订单指令:------------------------------------" + orderBase.getOrderStatus());
             Device device = deviceService.selectById(orderBase.getSno());
             if (device == null) {
                 LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
@@ -174,10 +175,56 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             param.setIdx(orderBase.getIdx());
             param.setBtype(orderBase.getBtype());
             param.setTm(orderBase.getTm());
-            sendByEAPICharge(device, orderBase, param);
+            try {
+                sendByEAPICharge(device, orderBase, param);
+            } catch (SystemException e) {
+                log.error("【宝保】充电订单" + orderBase.getOrderNo() + "控制失败！！！", e.getMessage());
+                if (e.getCode().equals(LeaseExceEnums.SEND_CMD_FAIL.getCode())) {
+                    orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.SERVER_TO_DEVICE, JSONObject.toJSONString(param), OrderAbnormalReason.SEND_COMMAND_FAIL.getDescription());
+                    log.error("【宝保】充电订单" + orderBase.getOrderNo() + "发送指令失败！！！", e);
+                } else if (e.getCode().equals(LeaseExceEnums.SEND_CMD_TIMEOUT.getCode())) {
+                    orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.DEVICE_TO_SERVER, null, OrderAbnormalReason.DEVICE_STATUS_TIMEOUT.getDescription());
+                    log.error("【宝保】充电订单" + orderBase.getOrderNo() + "发送指令超时！！！", e);
+                }
+            }
+
         }
     }
 
+    /**
+     * @return
+     * @Author fuzball
+     * @Description 充电柜 下发 结束订单
+     * @Date 2018/11/15 11:56
+     * @Param
+     **/
+    public void FinshOpenChargeDoor(OrderBase orderBase) {
+        if (orderBase.getOrderType().equals(1)) {
+            BoliweiCtrlACParam param = new BoliweiCtrlACParam(BoliweiCtrlACParam.CTRL_TYPE_FINISH);
+            log.info("FinshChargeDoor BaoBao下发结束订单指令:------------------------------------" + orderBase.getOrderStatus());
+            Device device = deviceService.selectById(orderBase.getSno());
+            if (device == null) {
+                LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
+            }
+
+            param.setIdx(orderBase.getIdx());
+            param.setBtype(orderBase.getBtype());
+            param.setTm(orderBase.getTm());
+            try {
+                sendByEAPICharge(device, orderBase, param);
+            } catch (SystemException e) {
+                log.error("【宝保】结束订单" + orderBase.getOrderNo() + "控制失败！！！", e.getMessage());
+                if (e.getCode().equals(LeaseExceEnums.SEND_CMD_FAIL.getCode())) {
+                    orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.SERVER_TO_DEVICE, JSONObject.toJSONString(param), OrderAbnormalReason.SEND_COMMAND_FAIL.getDescription());
+                    log.error("【宝保】结束订单" + orderBase.getOrderNo() + "发送指令失败！！！", e);
+                } else if (e.getCode().equals(LeaseExceEnums.SEND_CMD_TIMEOUT.getCode())) {
+                    orderDataFlowService.saveAbnormalData(orderBase, OrderDataFlowRoute.DEVICE_TO_SERVER, null, OrderAbnormalReason.DEVICE_STATUS_TIMEOUT.getDescription());
+                    log.error("【宝保】结束订单" + orderBase.getOrderNo() + "发送指令超时！！！", e);
+                }
+            }
+
+        }
+    }
     /**
      * @return
      * @Author fuzball
@@ -191,7 +238,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             redisService.deleteBoliweiCabinetCtrlState(orderBase.getOrderNo());
 
             BoliweiCabinetProtocol protocol = new BoliweiCabinetProtocol(BoliweiCabinetProtocol.OP_CTRL_STATE_AC);
-            logger.info("BaoBao下发订单查询指令:------------------------------------" + orderBase.getOrderStatus());
+            log.info("BaoBao下发订单查询指令:------------------------------------" + orderBase.getOrderStatus());
             Device device = deviceService.selectById(orderBase.getSno());
             if (device == null) {
                 LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
@@ -241,19 +288,19 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             Date status_time = ctrlReply.getDate("status_time");
             String replyJsonStr = ctrlReply.toJSONString();
             if (status_time == null) { //  || status_time.getTime() < firstSendTime){
-                logger.info("【博力威】设备{}暂未上报，最后一次上报内容：{}", device.getMac(), replyJsonStr);
+                log.info("【博力威】设备{}暂未上报，最后一次上报内容：{}", device.getMac(), replyJsonStr);
                 continue;
             }
             BoliweiCabinetProtocol replyProtocol = ctrlReply.toJavaObject(BoliweiCabinetProtocol.class);
 
             if (protocol == null) {
-                logger.info("protocol 为空");
+                log.info("protocol 为空");
             } else {
-                logger.info("protocol:" + protocol.getClass().toString());
+                log.info("protocol:" + protocol.getClass().toString());
             }
 
             if (!replyProtocol.getCtrl_number().equals(protocol.getCtrl_number())) {
-                logger.info("【博力威】设备{}回复的ctrl_number不对，发送的ctrl_number：{}，收到的内容：{}",
+                log.info("【博力威】设备{}回复的ctrl_number不对，发送的ctrl_number：{}，收到的内容：{}",
                         device.getMac(), protocol.getCtrl_number(), replyJsonStr);
                 continue;
             }

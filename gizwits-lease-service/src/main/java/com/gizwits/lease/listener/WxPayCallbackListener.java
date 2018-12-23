@@ -102,7 +102,8 @@ public class WxPayCallbackListener {
             // 博力威特殊处理
             //syh 这里这里发指令。。。。。
             //ctrlBoliwei(device, orderBase);
-            ctrlBaobao(device, orderBase);
+            //ctrlBaobao(device, orderBase);
+            logger.info("回调下发指令");
         } else {
             Date controlTime = new Date();
             if (sendCommand(orderBase)) {

@@ -158,7 +158,7 @@ public class ExportController extends BaseController {
 
 
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
-    @ApiOperation(value = "设备列表导出", consumes = "application/json")
+    @ApiOperation(value = "站点数据导出", consumes = "application/json")
     @PostMapping("/data/data/export")
     @DefaultVersion
     public void DateStatisticsDate(@RequestBody @Valid RequestObject<ExportHelper<DataStatisticQueryDto, String>> requestObject, HttpServletResponse response) {

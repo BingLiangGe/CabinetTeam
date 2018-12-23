@@ -306,4 +306,6 @@ public interface OrderBaseService extends IService<OrderBase> {
 	 * @return
 	 */
 	Integer countPeople(Integer orderStatu, String sno, String time);
+
+	void FinshOpenChargeDoor(OrderBase orderBase);
 }

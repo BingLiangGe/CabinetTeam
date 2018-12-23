@@ -150,9 +150,9 @@ public class OrderBaseController extends BaseController {
         orderDataFlowService.saveFinishData(orderBase, "管理员手动结束 " + currentUser.getUsername());
         String command = orderBase.getCommand();
         if (command == null) {
-            command = "管理员手动结束 " + currentUser.getUsername();
+            command = "管理员" + currentUser.getUsername() + "手动结束";
         } else {
-            command = command + " | " + "管理员手动结束 " + currentUser.getUsername();
+            command = command + " | " + "管理员" + currentUser.getUsername() + "手动结束";
         }
         orderBase.setCommand(command);
         //syh 修改结束订单逻辑步骤： a.打开柜子门 b. 结束订单 c.设置柜子状态为可用
@@ -174,9 +174,9 @@ public class OrderBaseController extends BaseController {
         if (DeviceStatus.USING.getCode().equals(device.getWorkStatus())) {
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_INUSING_FAIL);
         }
-
+        orderBase.updateById();
         try {
-            boliweiCtrlService.sendByEAPICharge(device, orderBase, param);
+            boliweiCtrlService.FinshOpenChargeDoor(orderBase);
 
         } catch (SystemException e) {
             logger.error("【宝保】订单" + orderBase.getOrderNo() + "手动结束订单,失败！！！", e);

@@ -123,8 +123,8 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
     private InstallFeeOrderService installFeeOrderService;
 
     //syh bug
-    @Autowired
-    private OrderChargeByTimeService orderChargeByTimeService;
+    //@Autowired
+    //private OrderChargeByTimeService orderChargeByTimeService;
     @Autowired
     private UserWalletService userWalletService;
 
@@ -424,9 +424,13 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
                 //syh bug
                 //这里的out_trade_no就是order_no
                 OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(wxMpPayCallback.getOut_trade_no());
-                orderBaseService.updateOrderChargeStatusAndHandle(orderBase,OrderStatus.FINISH.getCode());
+                logger.info("支付回调，当前订单状态--》{}", orderBase.getOrderStatus());
+                orderBaseService.FinshOpenChargeDoor(orderBase);
+                //orderBaseService.updateOrderChargeStatusAndHandle(orderBase,OrderStatus.FINISH.getCode());
+
                 //下面这行代码必须写在上一句之后。。。。
-                deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(),orderBase.getIdx(),1);
+                //deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(),orderBase.getIdx(),1);
+
 
                 WxUtil.responseToWx(response, "SUCCESS", "OK");
             }
