@@ -19,4 +19,6 @@ public interface CountPeopleEnergyDao extends BaseMapper<CountPeopleEnergy> {
 
     List<CountPeopleEnergy> listPage(DataStatisticQueryDto query);
 
+    Integer findTotalSize(DataStatisticQueryDto query);
+
 }

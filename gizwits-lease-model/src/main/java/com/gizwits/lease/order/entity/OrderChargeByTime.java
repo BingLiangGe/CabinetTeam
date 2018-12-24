@@ -138,6 +138,21 @@ public class OrderChargeByTime extends Model<OrderChargeByTime> {
 	@TableField("amount_total")
 	private Double AmountTotal;
 
+	/**
+	 * 标识订单是否进入过支付页面，默认0，1，表示进入过支付
+	 * @return
+	 */
+	@TableField("is_pay")
+	private Integer isPay;
+
+	public Integer getIsPay() {
+		return isPay;
+	}
+
+	public void setIsPay(Integer isPay) {
+		this.isPay = isPay;
+	}
+
 	public Double getAmountTotal() {
 		return AmountTotal;
 	}

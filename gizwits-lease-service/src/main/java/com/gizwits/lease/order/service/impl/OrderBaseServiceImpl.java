@@ -306,8 +306,11 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
         OrderBase orderBaseNew = null;
         ProductServiceDetail productServiceDetail = productServiceDetailService.getProductServiceDetail(orderBase.getServiceModeDetailId());
-        if ((currentOrderAmount > initOrderAmount || currentOrderAmount < initOrderAmount) &&
-                orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {
+        /*if ((currentOrderAmount > initOrderAmount || currentOrderAmount < initOrderAmount) &&
+                orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {*/
+        //如果订单已进入支付，标识过期，创建新订单
+        if(orderChargeByTime.getIsPay() == 1
+                && orderBase.getOrderStatus().equals(OrderStatus.USING.getCode()) ){
 
             //如果金额不相等，则设置旧订单为过期
             orderBase.setOrderStatus(OrderStatus.EXPIRE.getCode());
@@ -346,12 +349,12 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
         }
 
-        if (orderBaseNew == null) {
+        /*if (orderBaseNew == null) {
             orderBase.setAmount(amount);
             orderBase.setOriginalPrice(initOriginalPrice);
             orderBase.setUtime(new Date());
             updateById(orderBase);
-        }
+        }*/
         return appOrderChargeVo;
     }
 
@@ -560,10 +563,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         orderChargeByTime.updateById();
 
         //修改order_base值
-       /* orderBase.setAmount(orderChargeByTime.getAmountTotal());
+        orderBase.setAmount(orderChargeByTime.getAmountTotal());
         orderBase.setOriginalPrice(new BigDecimal(orderChargeByTime.getAmountTotal()));
         orderBase.setUtime(new Date());
-        updateById(orderBase);*/
+        updateById(orderBase);
 
         return orderChargeByTime;
 

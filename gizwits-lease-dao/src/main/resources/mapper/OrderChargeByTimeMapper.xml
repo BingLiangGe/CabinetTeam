@@ -25,10 +25,11 @@
 		<result column="amount_charge" property="amountCharge" />
 		<result column="amount_storage" property="amountStorage" />
 		<result column="unit" property="unit" />
+		<result column="is_pay" property="isPay" />
 	</resultMap>
 
 	<sql id="columns">
-        `order_no`,`ctime`,`sno`,`btype`,`tm`,`idx`,`flag`,`tm_charge`,`tm_storage`,`price_storage`,`price_charge`,`amount_charge`,`amount_storage`
+        `order_no`,`ctime`,`sno`,`btype`,`tm`,`idx`,`flag`,`tm_charge`,`tm_storage`,`price_storage`,`price_charge`,`amount_charge`,`amount_storage`,`is_pay`
     </sql>
 
 	<select id="findOrderChargeInfo" resultMap="BaseResultMap" parameterType="java.lang.String">

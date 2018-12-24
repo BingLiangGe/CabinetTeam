@@ -22,6 +22,13 @@
 		<include refid="limit_data"></include>
 	</select>
 
+	<select id="findTotalSize" resultType="int" parameterType="com.gizwits.lease.statistical.dto.DataStatisticQueryDto">
+		select
+		COUNT(*) AS cnt
+		from count_people_energy
+		<include refid="query"></include>
+	</select>
+
 	<sql id="query">
 		<where>
 			<if test="name != null and name != ''">
@@ -40,7 +47,5 @@
 		limit #{begin},#{pagesize}
 
 	</sql>
-
-
 
 </mapper>

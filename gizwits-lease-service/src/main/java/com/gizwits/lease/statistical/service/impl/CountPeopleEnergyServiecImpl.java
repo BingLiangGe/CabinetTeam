@@ -1,5 +1,6 @@
 package com.gizwits.lease.statistical.service.impl;
 
+import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.baomidou.mybatisplus.plugins.Page;
 import com.baomidou.mybatisplus.service.impl.ServiceImpl;
 import com.gizwits.boot.dto.Pageable;
@@ -38,7 +39,7 @@ public class CountPeopleEnergyServiecImpl extends ServiceImpl<CountPeopleEnergyD
         page.setSize(pageable.getSize());
         page.setCurrent(pageable.getCurrent());
         page.setRecords(orderBaseListDtos);
-
+        page.setTotal(countPeopleEnergyDao.findTotalSize(pageable.getQuery()));
         return page;
     }
 
@@ -57,6 +58,8 @@ public class CountPeopleEnergyServiecImpl extends ServiceImpl<CountPeopleEnergyD
         page.setSize(pageable.getSize());
         page.setCurrent(pageable.getCurrent());
         page.setRecords(orderBaseListDtos);
+        page.setTotal(countPeopleEnergyDao.findTotalSize(pageable.getQuery()));
         return page;
     }
+
 }
