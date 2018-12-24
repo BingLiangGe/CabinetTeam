@@ -346,12 +346,12 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
         }
 
-       /* if (orderBaseNew == null) {
+        if (orderBaseNew == null) {
             orderBase.setAmount(amount);
             orderBase.setOriginalPrice(initOriginalPrice);
             orderBase.setUtime(new Date());
             updateById(orderBase);
-        }*/
+        }
         return appOrderChargeVo;
     }
 
@@ -560,10 +560,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         orderChargeByTime.updateById();
 
         //修改order_base值
-        orderBase.setAmount(orderChargeByTime.getAmountTotal());
+       /* orderBase.setAmount(orderChargeByTime.getAmountTotal());
         orderBase.setOriginalPrice(new BigDecimal(orderChargeByTime.getAmountTotal()));
         orderBase.setUtime(new Date());
-        updateById(orderBase);
+        updateById(orderBase);*/
 
         return orderChargeByTime;
 
@@ -2743,10 +2743,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         OrderChargeByTime orderChargeByTime = updateOrderChargeByTime(orderBase);
 
         /** 更新order_base的总额与order_charge_by_time相等（数据同步） */
-        orderBase.setAmount(orderChargeByTime.getAmountTotal());
+       /* orderBase.setAmount(orderChargeByTime.getAmountTotal());
         orderBase.setOriginalPrice(new BigDecimal(orderChargeByTime.getAmountTotal()));
         //修改order_base
-        orderBaseService.updateById(orderBase);
+        orderBaseService.updateById(orderBase);*/
 
         AppOrderChargeVo appOrderChargeVo = new AppOrderChargeVo();
         appOrderChargeVo.setOrderNo(orderBase.getOrderNo());
