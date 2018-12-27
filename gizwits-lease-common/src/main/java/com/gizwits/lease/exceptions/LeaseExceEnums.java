@@ -110,6 +110,7 @@ public enum LeaseExceEnums {
     //3XXXXXX order message
     REPEAT_ORDER("3000000", "重复下单"),
     ORDER_DONT_EXISTS("3000001", "订单不存在"),
+    ORDER_TIMEOUT_EXISTS("3000071", "订单超时未支付，请返回首页重新进入"),
     ORDER_HAS_REFUND("3000002", "订单已退款"),
     ORDER_NOT_CURRENT_USER("3000003", "非法操作订单"),
     ORDER_IS_FREE("3000004", "免费订单"),

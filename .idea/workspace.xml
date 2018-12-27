@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="3b417774-a741-4b20-bf12-8efeb58c6018" name="Default" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="3b417774-a741-4b20-bf12-8efeb58c6018" name="Default" comment="" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-service/target/" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-dao/target/" />
     <ignored path="$PROJECT_DIR$/gizwits-lease-app/target/" />
@@ -61,7 +59,7 @@
       <file leaf-file-name="BoliweiCtrlService.java" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="397">
+            <state relative-caret-position="123">
               <caret line="669" column="5" lean-forward="true" selection-start-line="669" selection-start-column="5" selection-end-line="669" selection-end-column="5" />
             </state>
           </provider>
@@ -726,7 +724,7 @@
       <workItem from="1545411716085" duration="121000" />
       <workItem from="1545441273121" duration="597000" />
       <workItem from="1545449694299" duration="198000" />
-      <workItem from="1545635060957" duration="1064000" />
+      <workItem from="1545635060957" duration="1988000" />
     </task>
     <task id="LOCAL-00027" summary="fix bug 环境配置文件">
       <created>1542794489567</created>
@@ -1107,7 +1105,7 @@
     </history-entry>
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="394073000" />
+    <option name="totallyTimeSpent" value="394997000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -1141,11 +1139,11 @@
       <window_info anchor="bottom" id="Java Enterprise" order="12" weight="0.32900432" />
       <window_info anchor="right" id="Capture Analysis" order="5" />
       <window_info anchor="bottom" id="Run Dashboard" order="18" sideWeight="0.49573562" weight="0.36471862" />
-      <window_info anchor="bottom" id="Version Control" order="14" sideWeight="0.49946696" visible="true" weight="0.35211268" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="14" sideWeight="0.49946696" visible="true" weight="0.667389" />
       <window_info anchor="bottom" id="Run" order="2" weight="0.32827735" />
       <window_info anchor="bottom" id="Spring" order="8" />
       <window_info anchor="bottom" id="Terminal" order="9" weight="0.59371614" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.17377399" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.17377399" />
       <window_info anchor="bottom" id="Problems" order="16" weight="0.32827735" />
       <window_info anchor="right" id="Bean Validation" order="9" />
       <window_info id="Web" order="7" side_tool="true" />
@@ -1605,7 +1603,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/gizwits-lease-service/src/main/java/com/gizwits/lease/boliwei/BoliweiCtrlService.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="397">
+        <state relative-caret-position="123">
           <caret line="669" column="5" lean-forward="true" selection-start-line="669" selection-start-column="5" selection-end-line="669" selection-end-column="5" />
         </state>
       </provider>

@@ -736,6 +736,13 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
 //        if (unfinishOrderList != null && unfinishOrderList.size() > 0) {
 //            LeaseException.throwSystemException(LeaseExceEnums.HAS_UNFINISH_ORDER);
 //        }
+        Calendar timedate = Calendar.getInstance();
+        Long cc = (timedate.getTime().getTime() - orderBase.getUtime().getTime()) / 1000; //取秒数
+        Integer orerTimepay = SysConfigUtils.get(CommonSystemConfig.class).getOrderTimeOutPay();
+        if (cc >= orerTimepay) {//超过5分钟，就要用户去刷新数据
+            logger.error("用户超时未支付，当前配置：{} 秒，用户超时时间：{} 秒", orerTimepay, cc);
+            LeaseException.throwSystemException(LeaseExceEnums.ORDER_TIMEOUT_EXISTS);
+        }
 
         orderBase.setPayType(payType);
         orderBase.setUtime(new Date());

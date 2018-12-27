@@ -28,8 +28,10 @@ import com.gizwits.lease.order.dto.OrderDetailDto;
 import com.gizwits.lease.order.dto.OrderListDto;
 import com.gizwits.lease.order.dto.OrderQueryDto;
 import com.gizwits.lease.order.entity.OrderBase;
+import com.gizwits.lease.order.entity.OrderChargeByTime;
 import com.gizwits.lease.order.entity.dto.EarlyEndDto;
 import com.gizwits.lease.order.service.OrderBaseService;
+import com.gizwits.lease.order.service.OrderChargeByTimeService;
 import com.gizwits.lease.order.service.OrderDataFlowService;
 import com.gizwits.lease.order.vo.AppOrderVo;
 import io.swagger.annotations.Api;
@@ -64,6 +66,9 @@ public class OrderBaseController extends BaseController {
 
     @Autowired
     private DeviceChargeCabinetDoorService deviceChargeCabinetDoorService;
+
+    @Autowired
+    OrderChargeByTimeService orderChargeByTimeService;
 
     @Autowired
     private BoliweiCtrlService boliweiCtrlService;
@@ -146,6 +151,9 @@ public class OrderBaseController extends BaseController {
                 && !orderBase.getOrderStatus().equals(OrderStatus.USING.getCode()) && !orderBase.getOrderStatus().equals(OrderStatus.PAYED.getCode())) {
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
         }
+
+        //orderBaseService.updateOrderChargeByTime(orderBase);
+
         SysUser currentUser = sysUserService.getCurrentUser();
         orderDataFlowService.saveFinishData(orderBase, "管理员手动结束 " + currentUser.getUsername());
         String command = orderBase.getCommand();

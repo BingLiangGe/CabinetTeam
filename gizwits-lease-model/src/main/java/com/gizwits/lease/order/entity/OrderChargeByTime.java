@@ -13,7 +13,7 @@ import java.io.Serializable;
  * </p>
  *
  * @author fuzball
- * @since 2018-11-06
+ * @since 2018-12-25
  */
 @TableName("order_charge_by_time")
 public class OrderChargeByTime extends Model<OrderChargeByTime> {
@@ -57,27 +57,27 @@ public class OrderChargeByTime extends Model<OrderChargeByTime> {
 	@TableField("end_time")
 	private Date endTime;
     /**
-     * 实际充电时长(小时)
+     * 实际充电时长(分钟)
      */
 	@TableField("tm_charge")
-	private Double tmCharge;
+	private Integer tmCharge;
     /**
-     * 实际储物时长(小时)
+     * 实际储物时长(分钟)
      */
 	@TableField("tm_storage")
-	private Double tmStorage;
+	private Integer tmStorage;
     /**
      * 闲时时长(小时)
      */
 	@TableField("tm_storage_free")
 	private Double tmStorageFree;
     /**
-     * 储物单价(元/分钟)
+     * 储物单价(元/小时)
      */
 	@TableField("price_storage")
 	private Double priceStorage;
     /**
-     * 充电单价(元/分钟)
+     * 充电单价(元/小时)
      */
 	@TableField("price_charge")
 	private Double priceCharge;
@@ -85,133 +85,66 @@ public class OrderChargeByTime extends Model<OrderChargeByTime> {
      * 单位,分钟
      */
 	private String unit;
-	@TableField("amount_charge")
-	private Double amountCharge;
     /**
-     * 储物单价,元
+     * 充电累计金额,元
+     */
+    @TableField("amount_charge")
+    private Double amountCharge;
+    /**
+     * 储物累计金额,元
      */
 	@TableField("amount_storage")
 	private Double amountStorage;
     /**
      * 闲时储物费(元)
      */
-	@TableField("amount_freetime")
-	private Double amountFreetime;
+    @TableField("amount_free_time")
+    private Double amountFreeTime;
+    /**
+     * 忙时累计金额(元)
+     */
+    @TableField("amount_busy_time")
+    private Double amountBusyTime;
     /**
      * 是否继续租赁标志(0:否(默认) 1-继续租赁)(此功能暂未实现)
      */
 	private Integer flag;
-	/**
-	 * 充电结束时间
-	 */
+    /**
+     * 充电结束时间
+     */
 	@TableField("charge_end_time")
 	private Date chargeEndTime;
-	/**
-	 * 免费储物开始时间
-	 */
+    /**
+     * 免费储物开始时间
+     */
 	@TableField("free_storage_start_time")
 	private Date freeStorageStartTime;
-	/**
-	 * 免费储物结束时间
-	 */
+    /**
+     * 免费储物结束时间
+     */
 	@TableField("free_storage_end_time")
 	private Date freeStorageEndTime;
-	/**
-	 * 闲时储物累计时长(小时)
-	 */
+    /**
+     * 闲时累计储物时长(分钟)
+     */
 	@TableField("free_storage_time")
-	private Double freeStorageTime;
-	/**
-	 * 忙时累计时长(小时)
-	 */
+	private Integer freeStorageTime;
+    /**
+     * 忙时累计储物时长(分钟)
+     */
 	@TableField("busy_storage_time")
-	private Double busyStorageTime;
-	/**
-	 * 忙时累计金额(元)
-	 */
-	@TableField("amount_busy_time")
-	private Double amountBusyTime;
-
-	/**
-	 * 总额(元)
-	 */
+	private Integer busyStorageTime;
+    /**
+     * 总额
+     */
 	@TableField("amount_total")
-	private Double AmountTotal;
-
-	/**
-	 * 标识订单是否进入过支付页面，默认0，1，表示进入过支付
-	 * @return
-	 */
+    private Double amountTotal;
+    /**
+     * 标识订单是否进入过支付页面，默认0，1，表示进入过支付
+     */
 	@TableField("is_pay")
 	private Integer isPay;
 
-	public Integer getIsPay() {
-		return isPay;
-	}
-
-	public void setIsPay(Integer isPay) {
-		this.isPay = isPay;
-	}
-
-	public Double getAmountTotal() {
-		return AmountTotal;
-	}
-
-	public void setAmountTotal(Double amountTotal) {
-		AmountTotal = amountTotal;
-	}
-
-	public Date getChargeEndTime() {
-		return chargeEndTime;
-	}
-
-	public void setChargeEndTime(Date chargeEndTime) {
-		this.chargeEndTime = chargeEndTime;
-	}
-
-	public Date getFreeStorageStartTime() {
-		return freeStorageStartTime;
-	}
-
-	public void setFreeStorageStartTime(Date freeStorageStartTime) {
-		this.freeStorageStartTime = freeStorageStartTime;
-	}
-
-	public Date getFreeStorageEndTime() {
-		return freeStorageEndTime;
-	}
-
-	public void setFreeStorageEndTime(Date freeStorageEndTime) {
-		this.freeStorageEndTime = freeStorageEndTime;
-	}
-
-	public static long getSerialVersionUID() {
-		return serialVersionUID;
-	}
-
-	public Double getFreeStorageTime() {
-		return freeStorageTime;
-	}
-
-	public void setFreeStorageTime(Double freeStorageTime) {
-		this.freeStorageTime = freeStorageTime;
-	}
-
-	public Double getBusyStorageTime() {
-		return busyStorageTime;
-	}
-
-	public void setBusyStorageTime(Double busyStorageTime) {
-		this.busyStorageTime = busyStorageTime;
-	}
-
-	public Double getAmountBusyTime() {
-		return amountBusyTime;
-	}
-
-	public void setAmountBusyTime(Double amountBusyTime) {
-		this.amountBusyTime = amountBusyTime;
-	}
 
 	public String getOrderNo() {
 		return orderNo;
@@ -285,19 +218,19 @@ public class OrderChargeByTime extends Model<OrderChargeByTime> {
 		this.endTime = endTime;
 	}
 
-	public Double getTmCharge() {
+	public Integer getTmCharge() {
 		return tmCharge;
 	}
 
-	public void setTmCharge(Double tmCharge) {
+	public void setTmCharge(Integer tmCharge) {
 		this.tmCharge = tmCharge;
 	}
 
-	public Double getTmStorage() {
+	public Integer getTmStorage() {
 		return tmStorage;
 	}
 
-	public void setTmStorage(Double tmStorage) {
+	public void setTmStorage(Integer tmStorage) {
 		this.tmStorage = tmStorage;
 	}
 
@@ -349,21 +282,85 @@ public class OrderChargeByTime extends Model<OrderChargeByTime> {
 		this.amountStorage = amountStorage;
 	}
 
-	public Double getAmountFreetime() {
-		return amountFreetime;
-	}
+    public Double getAmountFreeTime() {
+        return amountFreeTime;
+    }
 
-	public void setAmountFreetime(Double amountFreetime) {
-		this.amountFreetime = amountFreetime;
+    public void setAmountFreeTime(Double amountFreeTime) {
+        this.amountFreeTime = amountFreeTime;
+    }
+
+    public Double getAmountBusyTime() {
+        return amountBusyTime;
+    }
+
+    public void setAmountBusyTime(Double amountBusyTime) {
+        this.amountBusyTime = amountBusyTime;
 	}
 
 	public Integer getFlag() {
 		return flag;
 	}
 
-	public void setFlag(Integer flag) {
-		this.flag = flag;
-	}
+    public void setFlag(Integer flag) {
+        this.flag = flag;
+    }
+
+    public Date getChargeEndTime() {
+        return chargeEndTime;
+    }
+
+    public void setChargeEndTime(Date chargeEndTime) {
+        this.chargeEndTime = chargeEndTime;
+    }
+
+    public Date getFreeStorageStartTime() {
+        return freeStorageStartTime;
+    }
+
+    public void setFreeStorageStartTime(Date freeStorageStartTime) {
+        this.freeStorageStartTime = freeStorageStartTime;
+    }
+
+    public Date getFreeStorageEndTime() {
+        return freeStorageEndTime;
+    }
+
+    public void setFreeStorageEndTime(Date freeStorageEndTime) {
+        this.freeStorageEndTime = freeStorageEndTime;
+    }
+
+    public Integer getFreeStorageTime() {
+        return freeStorageTime;
+    }
+
+    public void setFreeStorageTime(Integer freeStorageTime) {
+        this.freeStorageTime = freeStorageTime;
+    }
+
+    public Integer getBusyStorageTime() {
+        return busyStorageTime;
+    }
+
+    public void setBusyStorageTime(Integer busyStorageTime) {
+        this.busyStorageTime = busyStorageTime;
+    }
+
+    public Double getAmountTotal() {
+        return amountTotal;
+    }
+
+    public void setAmountTotal(Double amountTotal) {
+        this.amountTotal = amountTotal;
+    }
+
+    public Integer getIsPay() {
+        return isPay;
+    }
+
+    public void setIsPay(Integer isPay) {
+        this.isPay = isPay;
+    }
 
 	@Override
 	protected Serializable pkVal() {

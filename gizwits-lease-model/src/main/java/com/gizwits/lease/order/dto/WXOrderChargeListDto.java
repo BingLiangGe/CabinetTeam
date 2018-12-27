@@ -78,8 +78,8 @@ public class WXOrderChargeListDto implements Serializable {
 
     //syh 0914
     private Integer idx;
-    private Double tmCharge;
-    private Double tmStorage;
+    private Integer tmCharge;
+    private Integer tmStorage;
     private Double amountCharge;
     private Double amountStorage;
 
@@ -296,19 +296,19 @@ public class WXOrderChargeListDto implements Serializable {
         this.idx = idx;
     }
 
-    public Double getTmCharge() {
+    public Integer getTmCharge() {
         return tmCharge;
     }
 
-    public void setTmCharge(Double tmCharge) {
+    public void setTmCharge(Integer tmCharge) {
         this.tmCharge = tmCharge;
     }
 
-    public Double getTmStorage() {
+    public Integer getTmStorage() {
         return tmStorage;
     }
 
-    public void setTmStorage(Double tmStorage) {
+    public void setTmStorage(Integer tmStorage) {
         this.tmStorage = tmStorage;
     }
 

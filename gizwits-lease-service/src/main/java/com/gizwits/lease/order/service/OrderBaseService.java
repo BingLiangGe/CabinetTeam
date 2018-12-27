@@ -25,6 +25,7 @@ import com.gizwits.lease.order.dto.*;
 
 
 import com.gizwits.lease.order.entity.OrderBase;
+import com.gizwits.lease.order.entity.OrderChargeByTime;
 import com.gizwits.lease.order.entity.dto.EarlyEndDto;
 import com.gizwits.lease.order.vo.AppOrderChargeVo;
 import com.gizwits.lease.order.vo.AppOrderDetailVo;
@@ -64,6 +65,8 @@ public interface OrderBaseService extends IService<OrderBase> {
 	AppOrderChargeVo getAppOrderChargeVo(String sno);
 
 	OrderBase getOrderBaseByTradeNo(String tradeNo);
+
+    OrderChargeByTime updateOrderChargeByTime(OrderBase orderBase);
 
 	OrderBase getDeviceLastUsingOrder(String deviceId);
 
@@ -238,8 +241,9 @@ public interface OrderBaseService extends IService<OrderBase> {
 
 	OrderBase getUsingOrderByOpenid(String sno, String openid);
 
+    OrderBase getUsingOrderByUserID(Integer userId);
 
-
+    OrderBase getUsingOrderByUserID(Integer userId, Device device);
 	/**
 	 * 移动用户端订单详情
 	 * @param orderNo
@@ -296,7 +300,7 @@ public interface OrderBaseService extends IService<OrderBase> {
      * @Param
      * @return
      **/
-	double getOrderfreeTimeToMinute(Date orderCtime,Date orderEndtime);
+    Integer getOrderfreeTimeToMinute(Date orderCtime, Date orderEndtime);
 
 	/**
 	 * 查询使用人数

@@ -695,12 +695,11 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
                 orderBase.updateById();
                 //先清掉订单上一次的控制状态
                 redisService.deleteBoliweiCabinetCtrlState(orderBase.getOrderNo());
-                //仓门改成未占用 仓门数据清零
-                //deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(), orderBase.getIdx(), 1);
-                deviceChargeCabinetDoorService.updateDoorFinshInfo(orderBase.getSno(), orderBase.getIdx(), 1, 0);
-            }
 
-            //cacheCtrlState(protocol, 1);
+            }
+            //仓门改成未占用 仓门数据清零
+            deviceChargeCabinetDoorService.updateDoorFinshInfo(orderBase.getSno(), orderBase.getIdx(), 1, 0);
+
             return null;
         });
     }

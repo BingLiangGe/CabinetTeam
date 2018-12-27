@@ -11,6 +11,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.support.SpringBootServletInitializer;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
@@ -23,6 +24,7 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 @ComponentScan("com.gizwits")
 @MapperScan(basePackages = {"com.gizwits.lease.*.dao"})
 @EnableScheduling
+@EnableAsync
 public class NettyApplication extends SpringBootServletInitializer {
 
     protected final static Logger logger = LoggerFactory.getLogger(NettyApplication.class);

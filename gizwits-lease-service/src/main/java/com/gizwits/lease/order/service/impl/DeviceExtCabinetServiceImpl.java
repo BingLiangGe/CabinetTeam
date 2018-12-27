@@ -97,6 +97,7 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
     }
 
     private DeviceExtCabinetDto resolveCabinetInfo(DeviceExtCabinetDto dto) {
+
         String region = dto.getProvince();
         if (!ParamUtil.isNullOrEmptyOrZero(dto.getCity())) {
             region += "/" + dto.getCity();

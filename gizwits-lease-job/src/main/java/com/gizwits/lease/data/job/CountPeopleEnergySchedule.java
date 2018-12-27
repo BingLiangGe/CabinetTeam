@@ -2,6 +2,7 @@ package com.gizwits.lease.data.job;
 
 
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
+import com.gizwits.boot.enums.DeleteStatus;
 import com.gizwits.boot.utils.DateKit;
 import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.service.DeviceService;
@@ -44,6 +45,7 @@ public class CountPeopleEnergySchedule {
         logger.info("定时任务CountPeopleEnergySchedule开始执行，时间为："+ DateKit.getTimestampString(new Date()));
         //取各站点数据
         EntityWrapper<Device> deviceEntityWrapper = new EntityWrapper<>();
+        deviceEntityWrapper.eq("is_deleted", DeleteStatus.NOT_DELETED.getCode());
         List<Device> list = deviceService.selectList(deviceEntityWrapper);
 
         if(!ObjectUtils.isNullOrEmpty(list)){

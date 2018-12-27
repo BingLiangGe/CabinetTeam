@@ -93,6 +93,8 @@ public interface CommonSystemConfig {
     @SysConfig(value = "5",remark = "闲时结束时段")
     Integer getEnd();
 
+    @SysConfig(value = "300", remark = "未支付超时时间，单位秒")
+    Integer getOrderTimeOutPay();
     /**
      * 微信访问的路径 syh
      */

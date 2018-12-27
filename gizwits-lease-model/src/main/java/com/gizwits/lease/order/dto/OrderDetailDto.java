@@ -66,7 +66,7 @@ public class OrderDetailDto implements Serializable{
     /** 充电状态 */
     private  Integer chargeState;
     /** 充电时间 */
-    private  Double chargeTm;
+    private Integer chargeTm;
     /** 充电价格 */
     private Double amountCharge;
     /** 免费储物开始时间 */
@@ -106,11 +106,11 @@ public class OrderDetailDto implements Serializable{
         this.chargeState = chargeState;
     }
 
-    public Double getChargeTm() {
+    public Integer getChargeTm() {
         return chargeTm;
     }
 
-    public void setChargeTm(Double chargeTm) {
+    public void setChargeTm(Integer chargeTm) {
         this.chargeTm = chargeTm;
     }
 

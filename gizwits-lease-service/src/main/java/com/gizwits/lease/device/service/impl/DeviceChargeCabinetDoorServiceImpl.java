@@ -68,7 +68,7 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
      */
     @Override
     public void updateDoorFinshInfo(String deviceSno, Integer idx, Integer canUse, Integer tm) {
-        deviceChargeCabinetDoorDao.updateCanuseStatus(deviceSno, idx, canUse);
+        deviceChargeCabinetDoorDao.updateDoorFinshInfo(deviceSno, idx, canUse, tm);
 
     }
     //syh-ver1023
