@@ -223,7 +223,11 @@ public class OrderController extends BaseController {
         }
 
         AppOrderVo order = orderBaseService.createOrderCharge(payOrderDto, BrowserUtil.getUserBrowserType(request));
-
+        OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(order.getOrderNo());
+        if (orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {
+            //直接进行下发开仓充电指令charge
+            boliweiCtrlService.openChargeDoor(orderBase.getSno(), orderBase);
+        }
         return success(order);
     }
 

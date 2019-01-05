@@ -1755,10 +1755,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         }
         //创建订单  syh 看到这里了08031107
         OrderBase orderBase = createOrderChargeForWeiXin(productServiceDetail, payOrderDto, serviceMode, user, device, sysUserExt);
-        if (orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {
-            //直接进行下发开仓充电指令charge
-            boliweiCtrlService.openChargeDoor(orderBase.getSno(), orderBase);
-        }
+
         AppOrderVo appOrderVo = new AppOrderVo();
         appOrderVo.setPayMoney(new BigDecimal(orderBase.getAmount()).setScale(2, BigDecimal.ROUND_HALF_UP));
         appOrderVo.setOrderNo(orderBase.getOrderNo());
