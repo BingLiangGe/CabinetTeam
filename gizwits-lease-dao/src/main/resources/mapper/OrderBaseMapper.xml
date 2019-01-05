@@ -369,7 +369,7 @@
                 AND sno = #{sno}
             </if>
             <if test="time != null">
-                AND DATE_FORMAT(ctime,'%Y-%m-%d') LIKE CONCAT(#{time},'%')
+                AND ctime LIKE CONCAT('%',#{time},'%')
             </if>
         </where>
         )

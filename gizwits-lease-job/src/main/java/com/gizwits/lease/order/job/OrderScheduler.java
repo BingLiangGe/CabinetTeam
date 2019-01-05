@@ -33,7 +33,7 @@ public class OrderScheduler {
 
     protected static Logger logger = LoggerFactory.getLogger(OrderScheduler.class);
 
-    @Scheduled(cron = "#{cronConfig.getEveryFiveMin()}")
+    //@Scheduled(cron = "#{cronConfig.getEveryFiveMin()}")
     public void startOrderChangeExpired() {
         //查询订单状态为init和paying的订单
         List<Integer> status = new ArrayList<>();
@@ -44,7 +44,7 @@ public class OrderScheduler {
         Date now = new Date();
         for (int i = 0; i < list.size(); ++i) {
             OrderBase orderBase = list.get(i);
-            Date orderTime = orderBase.getCtime();
+            Date orderTime = orderBase.getUtime();
             Date expiredTime = DateKit.addMinute(orderTime, 60);
             if (now.after(expiredTime)) {
                 orderBaseService.updateOrderStatusAndHandle(orderBase, OrderStatus.EXPIRE.getCode());

@@ -123,16 +123,13 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
     private InstallFeeOrderService installFeeOrderService;
 
     //syh bug
-    //@Autowired
-    //private OrderChargeByTimeService orderChargeByTimeService;
+    @Autowired
+    private OrderChargeByTimeService orderChargeByTimeService;
     @Autowired
     private UserWalletService userWalletService;
 
     @Autowired
     private TimePackageOrderService timePackageOrderService;
-
-    @Autowired
-    private OrderChargeByTimeService orderChargeByTimeService;
 
     /**
      * 生成JSAPI支付所需参数

@@ -41,28 +41,21 @@ public class DeviceControlAPI {
     private static Logger logger = LoggerFactory.getLogger("LEASE_LOG");
 
     /**
-     * 高德地图经纬度URL
-     */
-    private static String GD_GET_COORDINATE_URL = "http://apilocate.amap.com/position?accesstype=0&imei={imei}&cdma=0&bts={mcc},{mnc},{lac1},{cellid1},{signal1}&nearbts={mcc},{mnc},{lac2},{cellid2},{signal2}{|}{mcc},{mnc},{lac3},{cellid3},{signal3}&output=json&key=";
-
-    private static String GD_DISTANCE_CALCULATE = "http://restapi.amap.com/v3/distance";
-
-    /**
      * 获取平台access_token的url
      */
-    public static String platformAccessToken = "http://enterpriseapi.gizwits.com/v1/products/PRODUCTKEY/access_token";
-
+    public static String platformAccessToken = "https://enterpriseapi.gizwits.com/v1/products/PRODUCTKEY/access_token";
     /**
      * 机智云用户request_token
      */
-    public static String GizwitsUserToken = "http://api.gizwits.com/app/request_token";
-
-
-    public static String REMOTECONTROL = "http://enterpriseapi.gizwits.com/v1/products/PRODUCTKEY/devices/{did}/control";
-
-    public static String GETADDRESSURL = "http://enterpriseapi.gizwits.com/dataapi/location/bs/dids/v1?product_key={productKey}&dids={dids}";
-
-    public static String GETGPSPROTOCALURL = "http://enterpriseapi.gizwits.com/dataapi/location/gps/dids/v1?product_key={productKey}&dids={dids}";
+    public static String GizwitsUserToken = "https://api.gizwits.com/app/request_token";
+    public static String REMOTECONTROL = "https://enterpriseapi.gizwits.com/v1/products/PRODUCTKEY/devices/{did}/control";
+    public static String GETADDRESSURL = "https://enterpriseapi.gizwits.com/dataapi/location/bs/dids/v1?product_key={productKey}&dids={dids}";
+    public static String GETGPSPROTOCALURL = "https://enterpriseapi.gizwits.com/dataapi/location/gps/dids/v1?product_key={productKey}&dids={dids}";
+    /**
+     * 高德地图经纬度URL
+     */
+    private static String GD_GET_COORDINATE_URL = "https://apilocate.amap.com/position?accesstype=0&imei={imei}&cdma=0&bts={mcc},{mnc},{lac1},{cellid1},{signal1}&nearbts={mcc},{mnc},{lac2},{cellid2},{signal2}{|}{mcc},{mnc},{lac3},{cellid3},{signal3}&output=json&key=";
+    private static String GD_DISTANCE_CALCULATE = "https://restapi.amap.com/v3/distance";
 
     /**
      * 获取机智云UserToken

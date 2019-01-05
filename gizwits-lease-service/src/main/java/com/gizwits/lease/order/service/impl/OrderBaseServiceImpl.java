@@ -588,7 +588,8 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         orderChargeByTime.setAmountStorage(amountStorage);//设置实际储物费用
         orderChargeByTime.setAmountTotal(amountTotal);//设置实际价格
         orderChargeByTime.setUtime(endTime);
-        orderChargeByTime.updateById();
+        //orderChargeByTime.updateById();
+        orderChargeByTimeService.updateById(orderChargeByTime);
 
         //修改order_base值
         orderBase.setAmount(orderChargeByTime.getAmountTotal());

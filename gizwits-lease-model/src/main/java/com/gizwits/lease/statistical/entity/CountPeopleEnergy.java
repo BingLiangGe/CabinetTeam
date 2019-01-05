@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.annotations.TableName;
 import com.baomidou.mybatisplus.enums.IdType;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 @TableName("count_people_energy")
@@ -26,7 +27,16 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
     @TableField("name")
     private String name;
 
-
+    /**
+     * 站点名称
+     */
+    @TableField("cabinet_sno")
+    private String cabinetSno;
+    /**
+     * 站点名称
+     */
+    @TableField("cabinet_mac")
+    private String cabinetMac;
     /**
      * 站点每天使用人数
      */
@@ -43,7 +53,7 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
      * 用电量(kwh)
      */
     @TableField("energy")
-    private Double energy;
+    private BigDecimal energy;
 
     /**
      * 当前时间串
@@ -52,6 +62,7 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
     private String timeStr;
 
     private Date ctime;
+    private Date utime;
 
     public Date getCtime() {
         return ctime;
@@ -97,11 +108,11 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
         this.countUse = countUse;
     }
 
-    public Double getEnergy() {
+    public BigDecimal getEnergy() {
         return energy;
     }
 
-    public void setEnergy(Double energy) {
+    public void setEnergy(BigDecimal energy) {
         this.energy = energy;
     }
 
@@ -116,5 +127,29 @@ public class CountPeopleEnergy extends Model<CountPeopleEnergy> {
     @Override
     protected Serializable pkVal() {
         return this.id;
+    }
+
+    public String getCabinetSno() {
+        return cabinetSno;
+    }
+
+    public void setCabinetSno(String cabinetSno) {
+        this.cabinetSno = cabinetSno;
+    }
+
+    public String getCabinetMac() {
+        return cabinetMac;
+    }
+
+    public void setCabinetMac(String cabinetMac) {
+        this.cabinetMac = cabinetMac;
+    }
+
+    public Date getUtime() {
+        return utime;
+    }
+
+    public void setUtime(Date utime) {
+        this.utime = utime;
     }
 }

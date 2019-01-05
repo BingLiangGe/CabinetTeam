@@ -372,4 +372,8 @@
         on d.launch_area_id = a.id
         where d.sno = #{sno} and d.is_deleted = 0
     </select>
+
+    <select id="selectCabinetListIsOnline" resultMap="DeviceExtCabinetDtoResultMap">
+        SELECT sno,name,mac,doors,energy,rssi FROM device WHERE is_deleted=0 and online_status=1
+    </select>
 </mapper>

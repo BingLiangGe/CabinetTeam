@@ -16,7 +16,7 @@ import java.util.List;
 public class DataStatisticQueryDto implements Serializable{
 
     private  String name;
-
+    private String mac;
     private  Integer currentPage;
     private Integer pagesize;
     @JsonIgnore
@@ -96,5 +96,13 @@ public class DataStatisticQueryDto implements Serializable{
 
     public void setEndTime(Date endTime) {
         this.endTime = endTime;
+    }
+
+    public String getMac() {
+        return mac;
+    }
+
+    public void setMac(String mac) {
+        this.mac = mac;
     }
 }

@@ -110,4 +110,6 @@ public interface DeviceDao extends BaseMapper<Device> {
     int countCabinetList(@Param("query") DeviceExtCabinetQueryDto queryDto);
 
     DeviceExtCabinetDto getCabinet(String sno);
+
+    List<DeviceExtCabinetDto> selectCabinetListIsOnline();
 }

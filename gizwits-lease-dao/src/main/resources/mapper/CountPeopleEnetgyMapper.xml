@@ -6,7 +6,10 @@
 	<resultMap id="BaseResultMap" type="com.gizwits.lease.statistical.entity.CountPeopleEnergy">
 		<id column="id" property="id" />
 		<result column="ctime" property="ctime" />
+        <result column="utime" property="utime"/>
 		<result column="name" property="name" />
+        <result column="cabinet_sno" property="cabinetSno"/>
+        <result column="cabinet_mac" property="cabinetMac"/>
 		<result column="count_people" property="countPeople" />
 		<result column="count_use" property="countUse" />
 		<result column="energy" property="energy" />
@@ -15,7 +18,7 @@
 
 	<select id="listPage" resultMap="BaseResultMap" parameterType="com.gizwits.lease.statistical.dto.DataStatisticQueryDto">
 		select
-		id,name,count_people,count_use,energy,time_str,ctime
+        *
 		from count_people_energy
 		<include refid="query"></include>
 		order by ctime DESC
@@ -33,7 +36,10 @@
 		<where>
 			<if test="name != null and name != ''">
 				and name like concat('%',#{name},'%')
-			</if>
+            </if>
+            <if test="mac != null and mac != ''">
+                and cabinet_mac like concat('%',#{mac},'%')
+            </if>
 			<if test="beginTime != null ">
 				and ctime <![CDATA[ >= ]]> #{beginTime}
 			</if>

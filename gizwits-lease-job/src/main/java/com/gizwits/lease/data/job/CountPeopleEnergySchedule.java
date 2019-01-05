@@ -1,10 +1,16 @@
 package com.gizwits.lease.data.job;
 
 
+import cn.jpush.api.device.OnlineStatus;
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.gizwits.boot.enums.DeleteStatus;
 import com.gizwits.boot.utils.DateKit;
+import com.gizwits.lease.constant.DeviceOnlineStatus;
+import com.gizwits.lease.constant.OrderStatus;
+import com.gizwits.lease.device.dao.DeviceDao;
 import com.gizwits.lease.device.entity.Device;
+import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDto;
 import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.order.entity.OrderBase;
 import com.gizwits.lease.order.service.OrderBaseService;
@@ -35,68 +41,67 @@ public class CountPeopleEnergySchedule {
     private DeviceService deviceService;
 
     @Autowired
-    private CountPeopleEnergyDao countPeopleEnergyDao;
+    private DeviceDao deviceDao;
 
     @Autowired
     private CountPeopleEnergyService countPeopleEnergyService;
 
-    @Scheduled(cron = "#{cronConfig.getEveryMin()}")
+    @Scheduled(cron = "1 */4 * * * ?")
     public void makeData() {
         logger.info("定时任务CountPeopleEnergySchedule开始执行，时间为："+ DateKit.getTimestampString(new Date()));
         //取各站点数据
-        EntityWrapper<Device> deviceEntityWrapper = new EntityWrapper<>();
-        deviceEntityWrapper.eq("is_deleted", DeleteStatus.NOT_DELETED.getCode());
-        List<Device> list = deviceService.selectList(deviceEntityWrapper);
-
-        if(!ObjectUtils.isNullOrEmpty(list)){
-            for (int i = 0; i < list.size(); i++) {
-                SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
-                SimpleDateFormat form = new SimpleDateFormat("yyyy/MM/dd");
-
+        List<DeviceExtCabinetDto> list = deviceDao.selectCabinetListIsOnline();
+        logger.info("==={}===", JSONObject.toJSONString(list));
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat form = new SimpleDateFormat("yyyy/MM/dd");
+        String time = format.format(new Date());
+        String timestr = form.format(new Date());
+        if (!ObjectUtils.isNullOrEmpty(list)) {
+            for (DeviceExtCabinetDto device : list) {
                 //获取当天已完成订单数(使用次数)
                 EntityWrapper<OrderBase> entityWrapper = new EntityWrapper<>();
-                entityWrapper.eq("sno",list.get(i).getSno()).eq("order_status",5).like("ctime",format.format(new Date()));
+                entityWrapper.eq("mac", device.getMac()).eq("order_status", OrderStatus.FINISH.getCode()).like("ctime", time);
                 int countUse = orderBaseService.selectCount(entityWrapper);
                 //获取使用人数
-                int countPeople = orderBaseService.countPeople(5,list.get(i).getSno(),format.format(new Date()));
+                int countPeople = orderBaseService.countPeople(OrderStatus.FINISH.getCode(), device.getSno(), time);
                 EntityWrapper<CountPeopleEnergy> ec = new EntityWrapper<>();
-                ec.eq("name",list.get(i).getName())
-                .like("ctime",format.format(new Date()));
+                ec.eq("cabinet_mac", device.getMac())
+                        .like("ctime", time);
                 CountPeopleEnergy countPeopleE =countPeopleEnergyService.selectOne(ec);
+                logger.info("countPeopleE:{}", JSONObject.toJSONString(countPeopleE));
                 //构建存储数据
-                CountPeopleEnergy countPeopleEnergy = new CountPeopleEnergy();
                 if(Objects.nonNull(countPeopleE)){
-                    countPeopleEnergy.setId(countPeopleE.getId());
-                    countPeopleEnergy.setCountUse(countUse);
-                    if(Objects.nonNull(list.get(i).getEnergy())){
-                        countPeopleEnergy.setEnergy(list.get(i).getEnergy().doubleValue());
+                    logger.info("更新站点统计：{}", device.getName());
+                    countPeopleE.setCabinetMac(device.getMac());
+                    countPeopleE.setCabinetSno(device.getSno());
+                    countPeopleE.setCountUse(countUse);//每日站点订单数
+                    if (Objects.nonNull(device.getEnergy())) {
+                        countPeopleE.setEnergy(device.getEnergy());
                     }
-                    countPeopleEnergy.setCountPeople(countPeople);
-                    countPeopleEnergy.setName(list.get(i).getName());
-                    countPeopleEnergy.setTimeStr(form.format(new Date()));
-                    countPeopleEnergy.setCtime(new Date());
-                    countPeopleEnergyService.updateById(countPeopleEnergy);
+                    countPeopleE.setCountPeople(countPeople);//每日站点使用人数
+                    countPeopleE.setName(device.getName());
+                    countPeopleE.setTimeStr(timestr);
+                    countPeopleE.setUtime(new Date());
+                    countPeopleEnergyService.updateById(countPeopleE);
                 }else {
-                    countPeopleEnergy.setCountUse(countUse);
-                    if(Objects.nonNull(list.get(i).getEnergy())){
-                        countPeopleEnergy.setEnergy(list.get(i).getEnergy().doubleValue());
+                    logger.info("新增站点统计：{}", device.getName());
+                    countPeopleE = new CountPeopleEnergy();
+                    countPeopleE.setCabinetMac(device.getMac());
+                    countPeopleE.setCabinetSno(device.getSno());
+                    countPeopleE.setCountUse(countUse);//每日站点订单数
+                    if (Objects.nonNull(device.getEnergy())) {
+                        countPeopleE.setEnergy(device.getEnergy());
                     }
-                    countPeopleEnergy.setCountPeople(countPeople);
-                    countPeopleEnergy.setName(list.get(i).getName());
-                    countPeopleEnergy.setTimeStr(form.format(new Date()));
-                    countPeopleEnergy.setCtime(new Date());
-                    countPeopleEnergyDao.insert(countPeopleEnergy);
+                    countPeopleE.setCountPeople(countPeople);//每日站点使用人数
+                    countPeopleE.setName(device.getName());
+                    countPeopleE.setTimeStr(timestr);
+                    countPeopleE.setCtime(new Date());
+                    countPeopleEnergyService.insert(countPeopleE);
                 }
-
             }
         }
 
         logger.info("定时任务CountPeopleEnergySchedule执行结束，时间为："+ DateKit.getTimestampString(new Date()));
-
-
-
-
-
     }
 
 

@@ -49,30 +49,23 @@ public class FaultWarehouseScheduler {
         if (!ParamUtil.isNullOrEmptyOrZero(list)){
             for (EntityMap entityMap :list) {
                 //异常订单大于3(在数sql中做判断),先查询device_charge_cabinet_door，若can_use!=0、status!=1,则修改为故障仓
-//                if (entityMap.getCounts()>3){
+                if (entityMap.getCounts() > 3) {
                     //查询表，判断仓门是否为故障仓
-                    EntityWrapper<DeviceChargeCabinetDoor> entityWrapper = new EntityWrapper<>();
-                    entityWrapper.eq("sno",entityMap.getSno()).eq("idx",entityMap.getIdx());
-                    DeviceChargeCabinetDoor door = deviceChargeCabinetDoorService.selectOne(entityWrapper);
+                    DeviceChargeCabinetDoor door = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(entityMap.getSno(), entityMap.getIdx());
                     if(door.getCanUse() == 0 && door.getStatus() == 1){
                         //是故障仓，跳过
                         continue;
                     }
                     //修改仓门状态
-                    DeviceChargeCabinetDoor deviceChargeCabinetDoor = new DeviceChargeCabinetDoor();
-                    deviceChargeCabinetDoor.setSno(entityMap.getSno());
-                    deviceChargeCabinetDoor.setIdx(entityMap.getIdx());
-                    deviceChargeCabinetDoor.setCanUse(DeviceCabinetDoorEnableStatus.DISABLE.getCode());
-                    deviceChargeCabinetDoor.setStatus(CabinetStatus.ERR.getCode());
-                    if(!deviceChargeCabinetDoorService.updateById(deviceChargeCabinetDoor)){
+                    door.setCanUse(DeviceCabinetDoorEnableStatus.DISABLE.getCode());
+                    door.setStatus(CabinetStatus.ERR.getCode());
+                    logger.info("充电柜故障仓自动设置，充电柜序列号为" + entityMap.getSno() + "仓门编号为" + entityMap.getIdx());
+                    if (!deviceChargeCabinetDoorService.updateById(door)) {
                         logger.info("充电柜故障仓自动设置失败，充电柜序列号为" + entityMap.getSno() + "仓门编号为" + entityMap.getIdx());
                     }
-//                }
+                }
             }
         }
         logger.info("定时任务FaultWarehouseScheduler执行结束，时间为："+ DateKit.getTimestampString(new Date()));
-
-
     }
-
 }
