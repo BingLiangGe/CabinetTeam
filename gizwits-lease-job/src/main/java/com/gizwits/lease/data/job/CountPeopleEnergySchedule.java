@@ -15,6 +15,7 @@ import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.order.entity.OrderBase;
 import com.gizwits.lease.order.service.OrderBaseService;
 import com.gizwits.lease.statistical.dao.CountPeopleEnergyDao;
+import com.gizwits.lease.statistical.dto.CountPeopleEnergyDto;
 import com.gizwits.lease.statistical.entity.CountPeopleEnergy;
 import com.gizwits.lease.statistical.service.CountPeopleEnergyService;
 import com.gizwits.lease.utils.ObjectUtils;
@@ -25,6 +26,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -35,28 +37,46 @@ public class CountPeopleEnergySchedule {
     private static Logger logger = LoggerFactory.getLogger(CountPeopleEnergySchedule.class);
 
     @Autowired
-    private OrderBaseService orderBaseService;
+    private CountPeopleEnergyDao countPeopleEnergyDao;
 
-    @Autowired
-    private DeviceService deviceService;
-
-    @Autowired
-    private DeviceDao deviceDao;
 
     @Autowired
     private CountPeopleEnergyService countPeopleEnergyService;
 
-    @Scheduled(cron = "3 1 * * * ?")
+    @Scheduled(cron = "0 * 2 * * *")
     public void makeData() {
         logger.info("定时任务CountPeopleEnergySchedule开始执行，时间为："+ DateKit.getTimestampString(new Date()));
         //取各站点数据
-        List<DeviceExtCabinetDto> list = deviceDao.selectCabinetListIsOnline();
-        logger.info("==={}===", JSONObject.toJSONString(list));
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+        /*List<DeviceExtCabinetDto> list = deviceDao.selectCabinetListIsOnline();
+        logger.info("==={}===", JSONObject.toJSONString(list));*/
         SimpleDateFormat form = new SimpleDateFormat("yyyy/MM/dd");
-        String time = format.format(new Date());
+        Date time = new Date();
         String timestr = form.format(new Date());
-        if (!ObjectUtils.isNullOrEmpty(list)) {
+        List<CountPeopleEnergyDto> energyDtoList = countPeopleEnergyDao.selectCountPeopleEnergy();//查询统计数据结果
+        List<CountPeopleEnergy> CountPeopleEnergyList = new ArrayList<>();
+
+        for (CountPeopleEnergyDto energyDto : energyDtoList) {
+            CountPeopleEnergy countPeopleE = new CountPeopleEnergy();
+            logger.info("更新站点统计：{}", energyDto.getName());
+            if (Objects.nonNull(energyDto.getId())) {
+                countPeopleE.setId(energyDto.getId());
+                countPeopleE.setCtime(time);
+            }
+            countPeopleE.setUtime(time);
+            countPeopleE.setCabinetSno(energyDto.getSno());
+            countPeopleE.setCabinetMac(energyDto.getCabinetMac());
+            countPeopleE.setName(energyDto.getName());
+            countPeopleE.setCountPeople(energyDto.getCountPeople());
+            countPeopleE.setCountUse(energyDto.getCountUse());
+            countPeopleE.setEnergy(energyDto.getEnergy());
+            countPeopleE.setTimeStr(timestr);
+            CountPeopleEnergyList.add(countPeopleE);
+        }
+        if (CountPeopleEnergyList.size() > 0) {
+            countPeopleEnergyService.insertOrUpdateBatch(CountPeopleEnergyList);
+        }
+
+        /*if (!ObjectUtils.isNullOrEmpty(list)) {
             for (DeviceExtCabinetDto device : list) {
                 //获取当天已完成订单数(使用次数)
                 EntityWrapper<OrderBase> entityWrapper = new EntityWrapper<>();
@@ -99,7 +119,7 @@ public class CountPeopleEnergySchedule {
                     countPeopleEnergyService.insert(countPeopleE);
                 }
             }
-        }
+        }*/
 
         logger.info("定时任务CountPeopleEnergySchedule执行结束，时间为："+ DateKit.getTimestampString(new Date()));
     }

@@ -3,8 +3,10 @@ package com.gizwits.lease.ohmynoti.handler.impl;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.gizwits.lease.constant.DeviceStatus;
+import com.gizwits.lease.constant.DeviceWorkStatus;
 import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.entity.DeviceRunningRecord;
+import com.gizwits.lease.device.service.DeviceChargeService;
 import com.gizwits.lease.device.service.DeviceRunningRecordService;
 import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.ohmynoti.handler.PushEventHandler;
@@ -32,6 +34,8 @@ public class DeviceOnlineHandler implements PushEventHandler {
     @Autowired
     private DeviceService deviceService;
     @Autowired
+    private DeviceChargeService deviceChargeService;
+    @Autowired
     private RedisService redisService;
     @Autowired
     private OrderBaseService orderBaseService;
@@ -56,7 +60,11 @@ public class DeviceOnlineHandler implements PushEventHandler {
             log.error("====>DeviceOnlineHandler 设备在系统中不存在,mac[" + mac + "],productKey[" + productKey + "]");
             return;
         }
-
+        //2019年2月14日16:43:01 新增，上线之后检查设备是否处于使用中，如果使用中，变更为空闲，以便用户使用
+        if (onlineDevice.getWorkStatus().equals(DeviceWorkStatus.USING.getCode())) {
+            //设备重新上线后-更新设备状态
+            deviceChargeService.upDeviceChargeWorkStatusBySnoTo(onlineDevice.getSno(), DeviceWorkStatus.FREE.getCode());
+        }
         //检查设备是否有要下发的指令
         if (redisService.containsDeviceControlCommand(productKey, mac)) {
             if (DeviceControlAPI.remoteControl(productKey, onlineDevice.getGizDid(), redisService.getDeviceControlCommand(productKey, mac))) {
@@ -67,7 +75,7 @@ public class DeviceOnlineHandler implements PushEventHandler {
         redisService.cacheDeviceCurrentStatus(productKey, mac, JSON.parseObject("{}"));//缓存上报数据点
         //设备时钟校准
         orderBaseService.checkNeedClockCorrect(onlineDevice, productKey);
-        deviceService.updateDeviceOnOffLineStatus(mac, productKey, did, true);
+        deviceService.updateDeviceOnOffLineStatus(mac, productKey, did, true);//更新设备的在线状态
         redisService.cacheDeviceOnlineStatus(productKey, mac, true);
         //获取设备地理位置
         // deviceService.locationDeviceAddress(productKey,mac);

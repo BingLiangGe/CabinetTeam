@@ -31,6 +31,8 @@ public interface OrderBaseDao extends BaseMapper<OrderBase> {
 
     OrderBase findByDeviceIdAndStatus(@Param("deviceId") String deviceId, @Param("orderStatus") Integer orderStatus);
 
+    OrderBase findByDeviceIdAndIdx(@Param("deviceMac") String deviceMac, @Param("Idx") Integer Idx);
+
     Integer getOrderCount(@Param("sysUserId") Integer sysUserId, @Param("productId") Integer productId, @Param("fromDate") Date fromDate, @Param("toDate") Date toDate, @Param("status") List<Integer> orderStatus);
 
     List<OrderBaseListDto> listPage(OrderQueryDto orderQueryDto);
@@ -91,5 +93,6 @@ public interface OrderBaseDao extends BaseMapper<OrderBase> {
      * @return
      */
     Integer countPeople(@Param("orderStatu")Integer orderStatu,@Param("sno")String sno,@Param("time")String time);
+
 
 }

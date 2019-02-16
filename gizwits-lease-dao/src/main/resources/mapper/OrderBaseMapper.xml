@@ -84,6 +84,10 @@
 		SELECT * FROM `order_base` WHERE sno=#{deviceId} AND order_status=#{orderStatus} order by utime desc limit 1
 	</select>
 
+    <select id="findByDeviceIdAndIdx" resultMap="BaseResultMap">
+		SELECT * FROM `order_base` WHERE mac=#{deviceMac} AND idx=#{Idx} and order_status in(2,4) order by utime desc limit 1
+	</select>
+
     <select id="getOrderCount" resultType="int">
         SELECT COUNT(DISTINCT o.`order_no`) FROM device d,order_base o
         WHERE d.`sno` = o.`sno`

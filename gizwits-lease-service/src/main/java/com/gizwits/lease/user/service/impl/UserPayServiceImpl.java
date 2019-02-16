@@ -43,10 +43,12 @@ public class UserPayServiceImpl implements UserPayService {
 
 	@Override
 	public Map<String, Object> prePayForOrder(String orderNo, Integer orderType, User user, String sno) {
+        //2019年2月13日16:58:51  这里都没有用到
 		Map<String, Object> map = null;
+        OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(orderNo);
 		//先判断订单类型
 		if (orderType.equals(TradeOrderType.CONSUME.getCode())) {//消费订单
-			map = prePayForConsumeOrder(sno, user.getId(), orderType, orderNo);
+            map = prePayForConsumeOrder(sno, user.getId(), orderType, orderNo, orderBase.getIdx());
 		} else if (orderType.equals(TradeOrderType.CHARGE.getCode())) {//充值订单
 			if (Objects.isNull(sno)) {
 				map = prePayForChargeOrder(user, orderNo);
@@ -62,7 +64,7 @@ public class UserPayServiceImpl implements UserPayService {
 		return map;
 	}
 
-	private Map<String, Object> prePayForConsumeOrder(String sno, Integer userId, Integer payType, String orderNo) {
+    private Map<String, Object> prePayForConsumeOrder(String sno, Integer userId, Integer payType, String orderNo, Integer idx) {
 		//支付前再次检查订单情况
 		//syh 0812
 		Map<String, Object> result = orderBaseService.checkBeforeOrderCharge(sno, ThirdPartyUserType.WEIXIN.getCode());

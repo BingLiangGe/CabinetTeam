@@ -29,6 +29,7 @@ import com.gizwits.lease.user.entity.User;
 import com.gizwits.lease.user.service.UserChargeCardService;
 import com.gizwits.lease.user.service.UserService;
 import com.gizwits.lease.wallet.service.UserWalletService;
+import org.apache.commons.lang.ObjectUtils;
 import org.apache.commons.lang.RandomStringUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.RandomUtils;
@@ -188,10 +189,11 @@ public class RefundApplyServiceImpl extends ServiceImpl<RefundApplyDao, RefundAp
 					StringUtils.isBlank(refunder.getNickName()) ? refunder.getUsername() : refunder.getNickName());
 		}
         log.info(info.getOrderNo());
-//        Date paytime = orderBaseService.selectById(info.getOrderNo()).getPayTime();
-//        if (paytime != null) {
-//            info.setPayTime(paytime);
-//        }
+
+        OrderBase orderBase = orderBaseService.selectById(info.getOrderNo());
+        if (orderBase.getPayTime() != null) {
+            info.setPayTime(orderBase.getPayTime());
+        }
 
 		User user = userService.selectById(refundApply.getUserId());
 		if (!ParamUtil.isNullOrEmptyOrZero(user)) {

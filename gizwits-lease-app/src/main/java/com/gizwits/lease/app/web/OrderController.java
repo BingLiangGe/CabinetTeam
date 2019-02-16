@@ -216,12 +216,18 @@ public class OrderController extends BaseController {
         }
 
         redisService.cacheChargeCabinetLock(payOrderDto.getSno(), 30L);//设置忙状态30秒锁定
-
+        //查询自己没有使用中的订单
         if (orderBaseService.selectCount(new EntityWrapper<OrderBase>().eq("order_status", OrderStatus.USING.getCode())
                 .eq("user_id", user.getId())) > 0) {
             LeaseException.throwSystemException(LeaseExceEnums.ORDER_IN_USING_REPEAT_FOR_APP);
         }
-
+        //查询设备柜子没有相应的订单
+        OrderBase orderBaseInIdx = orderBaseService.getUsingOrderByDeviceIdx(device.getMac(), payOrderDto.getIdx());
+        if (Objects.nonNull(orderBaseInIdx)) {
+            //更新柜门为占用中
+            deviceChargeCabinetDoorService.updateDoorCanuseStatus(device.getSno(), orderBaseInIdx.getIdx(), 0);
+            LeaseException.throwSystemException(LeaseExceEnums.DOORS_USINGHIS_ERROR);
+        }
         AppOrderVo order = orderBaseService.createOrderCharge(payOrderDto, BrowserUtil.getUserBrowserType(request));
         OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(order.getOrderNo());
         if (orderBase.getOrderStatus().equals(OrderStatus.USING.getCode())) {

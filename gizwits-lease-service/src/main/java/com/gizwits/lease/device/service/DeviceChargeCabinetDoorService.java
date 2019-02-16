@@ -1,8 +1,13 @@
 package com.gizwits.lease.device.service;
 
+import com.baomidou.mybatisplus.plugins.Page;
 import com.baomidou.mybatisplus.service.IService;
+import com.gizwits.boot.dto.Pageable;
 import com.gizwits.lease.device.entity.DeviceCharge;
 import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
+import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto;
+import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorQueryDto;
+import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDoorDto;
 import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDto;
 
 import java.util.List;
@@ -35,4 +40,15 @@ public interface DeviceChargeCabinetDoorService extends IService<DeviceChargeCab
      */
     Integer getUsingDoorsBySno(String deviceSno);
     Integer getCountDoorsBySno(String deviceSno);
+
+    /**
+     * 修改仓门状态
+     *
+     * @param sno
+     * @param canUse
+     * @return
+     */
+    boolean updateDoor(String sno, Integer canUse, Integer idx);
+
+    Page<DeviceCabinetDoorDto> doorPage(Pageable<DeviceCabinetDoorQueryDto> pageable);
 }

@@ -2,14 +2,19 @@ package com.gizwits.lease.device.service.impl;
 
 
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
+import com.baomidou.mybatisplus.plugins.Page;
 import com.baomidou.mybatisplus.service.impl.ServiceImpl;
+import com.gizwits.boot.dto.Pageable;
 import com.gizwits.lease.device.dao.DeviceChargeCabinetDoorDao;
 import com.gizwits.lease.device.dao.DeviceChargeDao;
 import com.gizwits.lease.device.entity.DeviceCharge;
 import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
+import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto;
+import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorQueryDto;
 import com.gizwits.lease.device.entity.dto.DeviceExtCabinetDto;
 import com.gizwits.lease.device.service.DeviceChargeCabinetDoorService;
 import com.gizwits.lease.device.service.DeviceChargeService;
+import com.gizwits.lease.util.PageUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -93,5 +98,21 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
     @Override
     public Integer getCountDoorsBySno(String deviceSno) {
         return deviceChargeCabinetDoorDao.getCabinetDoorCount(deviceSno);
+    }
+
+    @Override
+    public boolean updateDoor(String sno, Integer canUse, Integer idx) {
+        DeviceChargeCabinetDoor door = new DeviceChargeCabinetDoor();
+        door.setSno(sno);
+        door.setCanUse(canUse);
+        door.setIdx(idx);
+        int i = deviceChargeCabinetDoorDao.updateCanuseStatus(sno, idx, canUse);
+        return i > 0 ? true : false;
+    }
+
+    @Override
+    public Page<DeviceCabinetDoorDto> doorPage(Pageable<DeviceCabinetDoorQueryDto> pageable) {
+        List<DeviceCabinetDoorDto> deviceCabinetDoorDtos = deviceChargeCabinetDoorDao.doorPage(pageable, pageable.getQuery());
+        return PageUtil.buildPageData(pageable, deviceCabinetDoorDtos, pageable.getTotal());
     }
 }

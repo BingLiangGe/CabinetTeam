@@ -307,7 +307,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             //如果金额不相等，则设置旧订单为过期
             orderBase.setOrderStatus(OrderStatus.EXPIRE.getCode());
             updateById(orderBase);
-
+            loggerOrder.info("旧订单设置过期{}", orderBase.getOrderNo());
             //创建新订单
             orderBaseNew = orderBase;
             orderBaseNew.setOrderNo(LeaseUtil.generateOrderNo(TradeOrderType.CONSUME.getCode()));
@@ -340,6 +340,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
 
             appOrderChargeVo.setOrderNo(orderBaseNew.getOrderNo());
 
+        } else {
+            //进入微信支付，标识订单为,修改order_charge_by_time
+            orderChargeByTime.setIsPay(1);
+            orderChargeByTime.updateById();
         }
 
         /*if (orderBaseNew == null) {
@@ -407,7 +411,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                 tmCharge = deviceChargeCabinetDoor.getTm();//实际充电时长(分钟)
             }
             amountCharge = priceCharge * tmCharge / 60;//实际充电总金额
-            loggerOrder.info("实际充电金额：{}", amountCharge);
+            loggerOrder.info("充电单价：{},实际充电金额：{}", priceCharge, amountCharge);
             amountCharge = new BigDecimal(amountCharge).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue();
             loggerOrder.info("转换后，实际充电金额：{}", amountCharge);
         }
@@ -444,7 +448,11 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             freeStorageTime = getOrderfreeTimeToMinute(startTime, endTime);
 
             //忙时累计时长(分钟) = 订单结束时间 - 开始时间  - 闲时时长
+            loggerOrder.info("订单结束时间：{}, 开始时间：{}，订单时长：{} ,/1000/60 = {} ,- 闲时时长：{}", format.format(endTime), format.format(startTime), (endTime.getTime() - startTime.getTime()), ((endTime.getTime() - startTime.getTime()) / 1000 / 60), freeStorageTime);
             busyStorageTime = (int) ((endTime.getTime() - startTime.getTime()) / 1000 / 60 - freeStorageTime);
+            if (busyStorageTime < 0) {
+                busyStorageTime = 0;
+            }
             loggerOrder.info("储物模式=>忙时累计时长：{}", busyStorageTime);
             freeStorageStartTime = null;
             freeStorageEndTime = null;
@@ -488,6 +496,10 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                     freeStorageTime = getOrderfreeTimeToMinute(chargeEndTime, endTime);
                     //忙时累计时长(小时) = 订单结束时间 - 充电时间  - 闲时时长
                     busyStorageTime = (int) ((endTime.getTime() - chargeEndTime.getTime()) / 60 / 1000 - freeStorageTime);
+
+                }
+                if (busyStorageTime < 0) {
+                    busyStorageTime = 0;
                 }
             }
         } else {  // 其他模式充时间 不加 1
@@ -531,6 +543,9 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                     //忙时累计时长(小时) = 订单结束时间 - 充电时间  - 闲时时长
                     busyStorageTime = (int) ((endTime.getTime() - chargeEndTime.getTime()) / 60 / 1000 - freeStorageTime);
                 }
+                if (busyStorageTime < 0) {
+                    busyStorageTime = 0;
+                }
             }
         }
         if (freeStorageStartTime != null) {
@@ -547,9 +562,9 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         orderChargeByTime.setFreeStorageTime(freeStorageTime);
 
         //闲时储物费用 单价为忙时的一半
-        amountFreeTime = freeStorageTime * priceStorage / 2 / 60;
+        amountFreeTime = freeStorageTime * (priceStorage / 2) / 60;
         amountFreeTime = new BigDecimal(amountFreeTime).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue();
-        loggerOrder.info("闲时价格：{}", amountFreeTime);
+        loggerOrder.info("闲时单价：{},闲时价格：{}", (priceStorage / 2), amountFreeTime);
 
         orderChargeByTime.setAmountFreeTime(amountFreeTime); //设置忙时累计金额(元)
 
@@ -557,7 +572,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         //忙时累计金额(元)
         amountBusyTime = busyStorageTime * priceStorage / 60;
         amountBusyTime = new BigDecimal(amountBusyTime).setScale(2, BigDecimal.ROUND_HALF_UP).doubleValue();
-        loggerOrder.info("忙时价格：{}", amountBusyTime);
+        loggerOrder.info("忙时单价：{},忙时价格：{}", priceStorage, amountBusyTime);
         orderChargeByTime.setAmountBusyTime(amountBusyTime);
 
         //计算储物时长（秒）(去掉免费一小时) = 订单结束时间 - 开始时间 - 充电时长 - 免费一小时
@@ -609,6 +624,16 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         return orderBaseDao.findByTradeNo(tradeNo);
     }
 
+    /**
+     * 获取订单中该设备仓门是否有未结束的订单
+     */
+    @Override
+    public OrderBase getUsingOrderByDeviceIdx(String mac, Integer idx) {
+        if (StringUtils.isBlank(mac)) {
+            return null;
+        }
+        return orderBaseDao.findByDeviceIdAndIdx(mac, idx);
+    }
 
     /**
      * 获取设备最近的一个使用中订单
@@ -1671,8 +1696,8 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         boolean canRenew = false;
 
         if (!DeviceStatus.FREE.getCode().equals(deviceCharge.getWorkStatus())) {
-            // 获取设备当前订单
-            OrderBase orderBase = getDeviceLastUsingOrder(deviceCharge.getSno());
+            // 获取用户当前订单
+            OrderBase orderBase = getUsingOrderByUserID(user.getId());
             // 如果是本人正在用，允许续费，否则报错设备非空闲
             if (orderBase != null && orderBase.getUserId().equals(user.getId())) {
                 canRenew = true;
@@ -3227,6 +3252,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             if (startFree > endFree) {
                 //次日时间
                 addHours = 24 - startFree + endFree;
+                isNextDay = true;
             } else {
                 //当日时间
                 addHours = endFree - startFree;
@@ -3242,7 +3268,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
             stat.add(Calendar.HOUR_OF_DAY, startFree); //设置闲时开始时间
             ctime23 = stat.getTime();
             loggerOrder.info("当天" + startFree + "点：" + format.format(ctime23));
-            isNextDay = true;
+
             //设置闲时结束时间
             stat.add(Calendar.HOUR_OF_DAY, addHours);
             mortime = stat.getTime();
@@ -3298,16 +3324,17 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
                             break;
                         }
                     } else {
-                        //开始时间在 23之前
-                        if (ctime23.getTime() <= ctime.getTime()) {
+                        if (ctime23.getTime() <= ctime.getTime()) {//开始时间在 23之后
                             leisure = leisure + endtime.getTime() - ctime.getTime();
                             loggerOrder.info("闲时时间2：" + leisure / 1000 / 60 + "分钟");
-                        } else {
+
+                        } else {//开始时间在 23之前
                             //计算闲时时间
                             loggerOrder.info("{}", (endtime.getTime() - ctime23.getTime()) / 1000 / 60);
                             leisure = leisure + endtime.getTime() - ctime23.getTime();
-                            loggerOrder.info("闲时时间2：" + leisure / 1000 / 60 + "分钟");
+                            loggerOrder.info("闲时时间4：" + leisure / 1000 / 60 + "分钟");
                         }
+                        break;
                     }
                 }
             } else {

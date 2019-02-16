@@ -1,11 +1,14 @@
 package com.gizwits.lease.device.dao;
 
 import com.baomidou.mybatisplus.mapper.BaseMapper;
-import com.gizwits.lease.device.entity.DeviceCharge;
+import com.gizwits.boot.dto.Pageable;
 import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
+import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto;
+import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorQueryDto;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.Date;
+import java.util.List;
 
 
 /**
@@ -78,4 +81,14 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
     int getCabinetDoorCount(
             @Param("sno") String sno
     );
+
+    /**
+     * 单元仓分页
+     *
+     * @param pageable
+     * @param
+     * @return
+     */
+    List<DeviceCabinetDoorDto> doorPage(Pageable<DeviceCabinetDoorQueryDto> pageable, DeviceCabinetDoorQueryDto queryDto);
+
 }

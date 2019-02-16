@@ -589,12 +589,6 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
         //     user.setOpenid(userWxExt.getOpenid());
         // }
 
-        //进入微信支付，标识订单为,修改order_charge_by_time
-        OrderChargeByTime orderChargeByTime = new OrderChargeByTime();
-        orderChargeByTime.setOrderNo(prePayDto.getOrderNo());
-        orderChargeByTime.setIsPay(1);
-        orderChargeByTimeService.updateById(orderChargeByTime);
-
         String orderNo;
         Double fee;
         SysUserExt sysUserExt;

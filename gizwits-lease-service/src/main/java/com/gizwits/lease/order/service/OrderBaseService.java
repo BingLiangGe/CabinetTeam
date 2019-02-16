@@ -74,6 +74,14 @@ public interface OrderBaseService extends IService<OrderBase> {
 
 	OrderBase getOrderBaseByOrderNo(String orderNo);
 
+    /**
+     * 获取订单中该设备仓门是否有未结束的订单
+     *
+     * @param mac
+     * @param idx
+     * @return
+     */
+    OrderBase getUsingOrderByDeviceIdx(String mac, Integer idx);
 	/**
 	 * 分页信息
 	 * @param orderQueryDto
