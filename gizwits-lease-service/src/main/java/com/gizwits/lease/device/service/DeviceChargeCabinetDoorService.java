@@ -42,8 +42,8 @@ public interface DeviceChargeCabinetDoorService extends IService<DeviceChargeCab
     Integer getCountDoorsBySno(String deviceSno);
 
     /**
-     * 修改仓门状态
      *
+     *  修改仓门状态
      * @param sno
      * @param canUse
      * @return

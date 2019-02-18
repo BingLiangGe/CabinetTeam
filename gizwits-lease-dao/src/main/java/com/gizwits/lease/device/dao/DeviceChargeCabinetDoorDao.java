@@ -84,7 +84,6 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
 
     /**
      * 单元仓分页
-     *
      * @param pageable
      * @param
      * @return

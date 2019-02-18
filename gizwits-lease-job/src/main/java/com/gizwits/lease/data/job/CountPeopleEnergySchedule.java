@@ -43,7 +43,7 @@ public class CountPeopleEnergySchedule {
     @Autowired
     private CountPeopleEnergyService countPeopleEnergyService;
 
-    @Scheduled(cron = "0 * 2 * * *")
+    @Scheduled(cron = " 30 0 0/1 * * ? ")
     public void makeData() {
         logger.info("定时任务CountPeopleEnergySchedule开始执行，时间为："+ DateKit.getTimestampString(new Date()));
         //取各站点数据

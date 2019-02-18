@@ -20,7 +20,6 @@
         <id column="id" property="id"/>
         <result column="sno" property="sno"/>
         <result column="mac" property="mac"/>
-        <result column="utime" property="utime"/>
         <result column="name" property="name"/>
         <result column="doors" property="doors"/>
         <result column="energy" property="energy"/>
@@ -40,7 +39,7 @@
 		d.doors,
 		d.energy,
 		d.rssi,
-		e.id
+		e.id,
 		e.ctime,
 		e.utime,
 		e.cabinet_mac,
