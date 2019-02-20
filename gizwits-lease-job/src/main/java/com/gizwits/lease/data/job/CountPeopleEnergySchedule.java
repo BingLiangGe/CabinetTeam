@@ -57,14 +57,15 @@ public class CountPeopleEnergySchedule {
 
         for (CountPeopleEnergyDto energyDto : energyDtoList) {
             CountPeopleEnergy countPeopleE = new CountPeopleEnergy();
-            logger.info("更新站点统计：{}", energyDto.getName());
+            logger.info("更新站点统计：{},{}", energyDto.getName(), energyDto.getId());
             if (Objects.nonNull(energyDto.getId())) {
                 countPeopleE.setId(energyDto.getId());
+            } else {
                 countPeopleE.setCtime(time);
             }
             countPeopleE.setUtime(time);
             countPeopleE.setCabinetSno(energyDto.getSno());
-            countPeopleE.setCabinetMac(energyDto.getCabinetMac());
+            countPeopleE.setCabinetMac(energyDto.getMac());
             countPeopleE.setName(energyDto.getName());
             countPeopleE.setCountPeople(energyDto.getCountPeople());
             countPeopleE.setCountUse(energyDto.getCountUse());

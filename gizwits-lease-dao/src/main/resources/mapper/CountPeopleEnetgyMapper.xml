@@ -6,10 +6,10 @@
 	<resultMap id="BaseResultMap" type="com.gizwits.lease.statistical.entity.CountPeopleEnergy">
 		<id column="id" property="id" />
 		<result column="ctime" property="ctime" />
-        <result column="utime" property="utime"/>
+		<result column="utime" property="utime"/>
 		<result column="name" property="name" />
-        <result column="cabinet_sno" property="cabinetSno"/>
-        <result column="cabinet_mac" property="cabinetMac"/>
+		<result column="cabinet_sno" property="cabinetSno"/>
+		<result column="cabinet_mac" property="cabinetMac"/>
 		<result column="count_people" property="countPeople" />
 		<result column="count_use" property="countUse" />
 		<result column="energy" property="energy" />
@@ -43,8 +43,8 @@
 		e.ctime,
 		e.utime,
 		e.cabinet_mac,
-		(SELECT count(o.order_no) FROM order_base as o WHERE o.mac=d.mac and o.order_status=4 and DATE_FORMAT(o.ctime,'%Y-%m-%d') = DATE_FORMAT(NOW(),'%Y-%m-%d')) as count_use,
-		(SELECT count(DISTINCT ob.user_id) FROM order_base as ob WHERE ob.mac=d.mac and ob.order_status=5 and DATE_FORMAT(ob.ctime,'%Y-%m-%d') = DATE_FORMAT(NOW(),'%Y-%m-%d')) as count_people
+		(SELECT count(o.order_no) FROM order_base as o WHERE o.mac=d.mac and o.order_status>1 and DATE_FORMAT(o.ctime,'%Y-%m-%d') = DATE_FORMAT(NOW(),'%Y-%m-%d')) as count_use,
+		(SELECT count(DISTINCT ob.user_id) FROM order_base as ob WHERE ob.mac=d.mac and ob.order_status>1 and DATE_FORMAT(ob.ctime,'%Y-%m-%d') = DATE_FORMAT(NOW(),'%Y-%m-%d')) as count_people
 	FROM
 		device AS d
 	LEFT JOIN count_people_energy as e ON e.cabinet_mac=d.mac and DATE_FORMAT(e.ctime,'%Y-%m-%d') = DATE_FORMAT(NOW(),'%Y-%m-%d')
@@ -53,10 +53,9 @@
 		AND d.online_status =1
 	</select>
 
-    <select id="listPage" resultMap="BaseResultMap"
-            parameterType="com.gizwits.lease.statistical.dto.DataStatisticQueryDto">
+    <select id="listPage" resultMap="BaseResultMap" parameterType="com.gizwits.lease.statistical.dto.DataStatisticQueryDto">
 		select
-        *
+		*
 		from count_people_energy
 		<include refid="query"></include>
 		order by ctime DESC
@@ -74,10 +73,10 @@
 		<where>
 			<if test="name != null and name != ''">
 				and name like concat('%',#{name},'%')
-            </if>
-            <if test="mac != null and mac != ''">
-                and cabinet_mac like concat('%',#{mac},'%')
-            </if>
+			</if>
+			<if test="mac != null and mac != ''">
+				and cabinet_mac like concat('%',#{mac},'%')
+			</if>
 			<if test="beginTime != null ">
 				and ctime <![CDATA[ >= ]]> #{beginTime}
 			</if>
