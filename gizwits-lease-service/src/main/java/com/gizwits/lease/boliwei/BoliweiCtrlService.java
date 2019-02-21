@@ -693,11 +693,11 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             orderBase.setRemark(reason);
             if (!orderBase.getOrderStatus().equals(OrderStatus.FINISH.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.FINISH.getCode());
-                orderBase.updateById();
                 //先清掉订单上一次的控制状态
                 redisService.deleteBoliweiCabinetCtrlState(orderBase.getOrderNo());
 
             }
+            orderBase.updateById();
             //仓门改成未占用 仓门数据清零
             deviceChargeCabinetDoorService.updateDoorFinshInfo(orderBase.getSno(), orderBase.getIdx(), 1, 0);
 
@@ -727,11 +727,10 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             orderBase.setRemark(reason);
             if (!orderBase.getOrderStatus().equals(OrderStatus.PAYED.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.PAYED.getCode());
-                orderBase.updateById();
                 //先清掉订单上一次的控制状态
                 redisService.deleteBoliweiCabinetCtrlState(orderBase.getOrderNo());
             }
-
+            orderBase.updateById();
             return null;
         });
     }
