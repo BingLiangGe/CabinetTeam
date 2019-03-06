@@ -1068,9 +1068,6 @@ public class UserServiceImpl extends ServiceImpl<UserDao, User> implements UserS
         forUpdate.setId(user.getId());
         forUpdate.setUtime(new Date());
         if (StringUtils.isNotBlank(userForInfoDto.getNickname())) {
-            forUpdate.setNickname("用户" + user.getId());
-            forUpdate.setInfoState(UserInfoState.SELF.getValue());
-        } else {
             forUpdate.setNickname(userForInfoDto.getNickname());
             forUpdate.setInfoState(UserInfoState.SELF.getValue());
         }
