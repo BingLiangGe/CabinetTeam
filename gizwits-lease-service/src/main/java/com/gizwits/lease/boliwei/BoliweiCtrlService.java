@@ -504,7 +504,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             device.setWorkStatus(DeviceWorkStatus.FREE.getCode());
             deviceCharge.setOnlineStatus(device.getOnlineStatus());
             deviceCharge.insert();
-            device.updateById();
+
             log.warn("插入device_charge:" + deviceCharge.getSno());
         }
 
@@ -570,7 +570,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
                     log.info("柜子:{}，站点名称:{},单元仓{} 当前状态：{}", device.getMac(), device.getName(), idx, status);
                     //redisService.cacheDeviceOnlineStatus();
                     DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(device.getSno(), idx);
-                    if (info == null) {
+                    if (info == null && deviceChargeCabinetDoor != null) {
                         info = deviceChargeCabinetDoor.getInfo();
                     }
                     if (deviceChargeCabinetDoor == null) {

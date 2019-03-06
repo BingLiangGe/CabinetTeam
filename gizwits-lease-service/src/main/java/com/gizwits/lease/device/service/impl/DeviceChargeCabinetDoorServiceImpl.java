@@ -101,7 +101,7 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
     }
 
     @Override
-    public boolean updateDoor(String sno, Integer canUse, Integer idx) {
+    public boolean updateDoor(String sno, Integer canUse,Integer idx) {
         DeviceChargeCabinetDoor door = new DeviceChargeCabinetDoor();
         door.setSno(sno);
         door.setCanUse(canUse);
@@ -113,6 +113,6 @@ public class DeviceChargeCabinetDoorServiceImpl extends ServiceImpl<DeviceCharge
     @Override
     public Page<DeviceCabinetDoorDto> doorPage(Pageable<DeviceCabinetDoorQueryDto> pageable) {
         List<DeviceCabinetDoorDto> deviceCabinetDoorDtos = deviceChargeCabinetDoorDao.doorPage(pageable, pageable.getQuery());
-        return PageUtil.buildPageData(pageable, deviceCabinetDoorDtos, pageable.getTotal());
+        return PageUtil.buildPageData(pageable,deviceCabinetDoorDtos,pageable.getTotal());
     }
 }

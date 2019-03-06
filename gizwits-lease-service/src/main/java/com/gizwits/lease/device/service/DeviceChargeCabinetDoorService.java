@@ -48,7 +48,7 @@ public interface DeviceChargeCabinetDoorService extends IService<DeviceChargeCab
      * @param canUse
      * @return
      */
-    boolean updateDoor(String sno, Integer canUse, Integer idx);
+    boolean updateDoor(String sno, Integer canUse,Integer idx);
 
     Page<DeviceCabinetDoorDto> doorPage(Pageable<DeviceCabinetDoorQueryDto> pageable);
 }

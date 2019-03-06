@@ -1360,7 +1360,7 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         if (pageable.getQuery().getEndTime() != null) {
             entityWrapper.le("ctime", pageable.getQuery().getEndTime());
         }
-        Integer[] orderStatuss = {OrderStatus.PAYED.getCode(), OrderStatus.USING.getCode(), OrderStatus.FINISH.getCode(), OrderStatus.REFUNDED.getCode()};
+        Integer[] orderStatuss = {OrderStatus.PAYED.getCode(), OrderStatus.USING.getCode(), OrderStatus.FINISH.getCode(), OrderStatus.FINISHBYSYSUSER.getCode(), OrderStatus.SYS_FINISH.getCode(), OrderStatus.REFUNDED.getCode()};
         entityWrapper.in("order_status", orderStatuss);
         Page<OrderBase> basePage = selectPage(page,
                 QueryResolverUtils.parse(pageable.getQuery(), entityWrapper));

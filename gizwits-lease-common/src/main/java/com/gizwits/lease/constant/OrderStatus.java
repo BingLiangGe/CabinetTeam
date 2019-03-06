@@ -18,7 +18,9 @@ public enum OrderStatus {
         FINISH(5, "订单完成"),
         REFUNDING(6,"退款中"),
         REFUNDED(7,"已退款"),
-        REFUND_FAIL(8,"退款失败");
+    REFUND_FAIL(8, "退款失败"),
+    FINISHBYSYSUSER(10, "手动结束"),
+    SYS_FINISH(11, "系统自动结束"),;
 
         Integer code;
         String msg;

@@ -74,7 +74,7 @@ public class DeviceChargeController extends BaseController {
     }
 
     /**
-     * 设置仓门是否可用
+     *  设置仓门是否可用
      *
      * @return
      */
@@ -83,12 +83,11 @@ public class DeviceChargeController extends BaseController {
     @PostMapping("/updateDoor")
     public ResponseObject updateDoor(@RequestBody @Valid RequestObject<DeviceCabientUpdateDto> requestObject) {
         DeviceCabientUpdateDto data = requestObject.getData();
-        return success(deviceChargeCabinetDoorService.updateDoor(data.getSno(), data.getCanUse(), data.getIdx()));
+        return success(deviceChargeCabinetDoorService.updateDoor(data.getSno(),data.getCanUse(),data.getIdx()));
     }
 
     /**
-     * 查询仓门分页
-     *
+     *  查询仓门分页
      * @return
      */
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)

@@ -362,6 +362,11 @@ public class UserServiceImpl extends ServiceImpl<UserDao, User> implements UserS
         dbUser.setLastLoginTime(new Date());
 
         if (insertOrUpdate(dbUser)) {
+            //TODO 2019-3-6 11:07:54 如果用户昵称为null 或 "" 字符串，则设置为用户+ID  例：用户23511
+            if (ParamUtil.isNullOrEmptyOrZero(dbUser.getNickname())) {
+                dbUser.setNickname("用户" + dbUser.getId());
+                updateById(dbUser);
+            }
             userWxExtService.insertOrUpdate(dbUserWxExt);
             return dbUser;
         }
@@ -1063,6 +1068,9 @@ public class UserServiceImpl extends ServiceImpl<UserDao, User> implements UserS
         forUpdate.setId(user.getId());
         forUpdate.setUtime(new Date());
         if (StringUtils.isNotBlank(userForInfoDto.getNickname())) {
+            forUpdate.setNickname("用户" + user.getId());
+            forUpdate.setInfoState(UserInfoState.SELF.getValue());
+        } else {
             forUpdate.setNickname(userForInfoDto.getNickname());
             forUpdate.setInfoState(UserInfoState.SELF.getValue());
         }

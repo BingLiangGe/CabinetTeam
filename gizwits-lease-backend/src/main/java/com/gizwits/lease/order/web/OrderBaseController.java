@@ -142,7 +142,7 @@ public class OrderBaseController extends BaseController {
         return success();
     }
 
-    @ApiOperation(value = "将订单变为已完成", notes = "将订单变为已完成", consumes = "application/json")
+    @ApiOperation(value = "将订单变为已完成并下发结束指令", notes = "将订单变为已完成并下发结束指令", consumes = "application/json")
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @RequestMapping(value = "finish", method = RequestMethod.POST)
     public ResponseObject finish(@RequestBody @Valid RequestObject<String> requestObject) {
@@ -164,7 +164,7 @@ public class OrderBaseController extends BaseController {
         }
         orderBase.setCommand(command);
         //syh 修改结束订单逻辑步骤： a.打开柜子门 b. 结束订单 c.设置柜子状态为可用
-        
+
         //开门(先判断设备是否繁忙)
         DeviceCharge deviceCharge = deviceChargeService.getDeviceChargeInfoBySno(orderBase.getSno());
         if (DeviceStatus.USING.getCode().equals(deviceCharge.getWorkStatus())) {
@@ -193,6 +193,46 @@ public class OrderBaseController extends BaseController {
 
         //结束订单 这里先不用updateOrderChargeStatusAndHandle,因为没有定义从using到finish的操作
         //orderBaseService.updateOrderStatusAndHandle(orderBase, OrderStatus.FINISH.getCode());
+
+        //改变柜子状态为可使用
+        deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(), orderBase.getIdx(), 1);
+
+
+        return success();
+    }
+
+    @ApiOperation(value = "将订单变为已完成不下发指令", notes = "将订单变为已完成", consumes = "application/json")
+    @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
+    @RequestMapping(value = "finishOrder", method = RequestMethod.POST)
+    public ResponseObject finishOrder(@RequestBody @Valid RequestObject<String> requestObject) {
+        OrderBase orderBase = orderBaseService.selectById(requestObject.getData());
+        if (!orderBase.getOrderStatus().equals(OrderStatus.ABNORMAL.getCode())
+                && !orderBase.getOrderStatus().equals(OrderStatus.USING.getCode()) && !orderBase.getOrderStatus().equals(OrderStatus.PAYED.getCode())) {
+            LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
+        }
+
+        SysUser currentUser = sysUserService.getCurrentUser();
+        orderDataFlowService.saveFinishData(orderBase, "管理员手动结束 " + currentUser.getUsername());
+        String command = orderBase.getCommand();
+        String remark = orderBase.getRemark();
+        if (remark == null) {
+            remark = "管理员" + currentUser.getUsername() + "手动结束";
+        } else {
+            remark = remark + " | " + "管理员" + currentUser.getUsername() + "手动结束";
+        }
+        if (command == null) {
+            command = "管理员" + currentUser.getUsername() + "手动结束";
+
+        } else {
+            command = command + " | " + "管理员" + currentUser.getUsername() + "手动结束";
+
+        }
+
+        orderBase.setCommand(command);
+        orderBase.setRemark(remark);
+        //syh 修改结束订单逻辑步骤： a.打开柜子门 b. 结束订单 c.设置柜子状态为可用
+        orderBase.setOrderStatus(OrderStatus.FINISHBYSYSUSER.getCode());
+        orderBase.updateById();
 
         //改变柜子状态为可使用
         deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(), orderBase.getIdx(), 1);
