@@ -301,7 +301,6 @@ public class UserServiceImpl extends ServiceImpl<UserDao, User> implements UserS
         EntityWrapper<UserWxExt> extEntityWrapper = new EntityWrapper<>();
         extEntityWrapper.eq("openid", openid).eq("is_deleted", DeleteStatus.NOT_DELETED.getCode());
         UserWxExt dbUserWxExt = userWxExtService.selectOne(extEntityWrapper);
-
         //用户第一次使用平台
         if (dbUser == null) {
             String username = openid.substring(openid.length() - 5, openid.length()).replaceAll("-", "").replaceAll("_", "") + IdGenerator.getRandomString(5);
@@ -362,11 +361,7 @@ public class UserServiceImpl extends ServiceImpl<UserDao, User> implements UserS
         dbUser.setLastLoginTime(new Date());
 
         if (insertOrUpdate(dbUser)) {
-            //TODO 2019-3-6 11:07:54 如果用户昵称为null 或 "" 字符串，则设置为用户+ID  例：用户23511
-            if (ParamUtil.isNullOrEmptyOrZero(dbUser.getNickname())) {
-                dbUser.setNickname("用户" + dbUser.getId());
-                updateById(dbUser);
-            }
+
             userWxExtService.insertOrUpdate(dbUserWxExt);
             return dbUser;
         }
@@ -1064,11 +1059,18 @@ public class UserServiceImpl extends ServiceImpl<UserDao, User> implements UserS
     @Override
     public boolean update(UserForInfoDto userForInfoDto) {
         User user = getCurrentUser();
+        logger.error("nickname:{},json:{}", user.getNickname(), userForInfoDto.getNickname());
         User forUpdate = new User();
         forUpdate.setId(user.getId());
         forUpdate.setUtime(new Date());
         if (StringUtils.isNotBlank(userForInfoDto.getNickname())) {
-            forUpdate.setNickname(userForInfoDto.getNickname());
+            //TODO 2019-3-6 11:07:54 如果用户昵称为null 或 "" 字符串，则设置为用户+ID  例：用户23511
+            if (ParamUtil.isNullOrEmptyOrZero(userForInfoDto.getNickname())) {
+                forUpdate.setNickname("用户" + user.getId());
+                //updateById(dbUser);
+            } else {
+                forUpdate.setNickname(userForInfoDto.getNickname());
+            }
             forUpdate.setInfoState(UserInfoState.SELF.getValue());
         }
         if (userForInfoDto.getGender() != null) {
