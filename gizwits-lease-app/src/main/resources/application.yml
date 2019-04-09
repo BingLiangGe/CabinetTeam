@@ -14,13 +14,13 @@ spring:
       datasource:
                 type: com.alibaba.druid.pool.DruidDataSource
                 driverClassName: com.mysql.jdbc.Driver
-                url:  jdbc:mysql://127.0.0.1:3306/qscd?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+                url:  jdbc:mysql://47.106.233.47:3306/qscd?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
                 username: root
                 password: JCLJc3$8dI6#tB
 
       redis:
         database: 0
-        host: 127.0.0.1
+        host: 47.106.233.47
         port: 6379
         password: yXpswO7SjEVp
         pool:

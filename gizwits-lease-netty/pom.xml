@@ -21,7 +21,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <noti.version>1.8.2-QSHD</noti.version>
+        <noti.version>1.8.4-RELEASE</noti.version>
     </properties>
 
     <profiles>
