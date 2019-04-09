@@ -30,6 +30,7 @@ import com.gizwits.lease.order.dto.OrderQueryDto;
 import com.gizwits.lease.order.entity.OrderBase;
 import com.gizwits.lease.order.entity.OrderChargeByTime;
 import com.gizwits.lease.order.entity.dto.EarlyEndDto;
+import com.gizwits.lease.order.service.OrderBaseCommandLogService;
 import com.gizwits.lease.order.service.OrderBaseService;
 import com.gizwits.lease.order.service.OrderChargeByTimeService;
 import com.gizwits.lease.order.service.OrderDataFlowService;
@@ -81,6 +82,8 @@ public class OrderBaseController extends BaseController {
 
     @Autowired
     private SysUserService sysUserService;
+    @Autowired
+    private OrderBaseCommandLogService orderBaseCommandLogService;
 
     @ApiImplicitParam(paramType = "header", name = Constants.TOKEN_HEADER_NAME)
     @ApiOperation(value = "分页列表", notes = "分页列表", consumes = "application/json")
@@ -156,13 +159,10 @@ public class OrderBaseController extends BaseController {
 
         SysUser currentUser = sysUserService.getCurrentUser();
         orderDataFlowService.saveFinishData(orderBase, "管理员手动结束 " + currentUser.getUsername());
-        String command = orderBase.getCommand();
-        if (command == null) {
-            command = "管理员" + currentUser.getUsername() + "手动结束";
-        } else {
-            command = command + " | " + "管理员" + currentUser.getUsername() + "手动结束";
-        }
-        orderBase.setCommand(command);
+        orderBaseCommandLogService.savaCommandLog(orderBase.getOrderNo(), 1, orderBase.getMac(), orderBase.getIdx(),
+                OrderAbnormalReason.BAOBAO_ORDER_SYSTEM_USER_CLOSS_SUCCESS.getCode().toString(),
+                OrderAbnormalReason.BAOBAO_ORDER_SYSTEM_USER_CLOSS_SUCCESS.getDescription() + currentUser.getUsername(), null);
+
         //syh 修改结束订单逻辑步骤： a.打开柜子门 b. 结束订单 c.设置柜子状态为可用
 
         //开门(先判断设备是否繁忙)
@@ -220,15 +220,10 @@ public class OrderBaseController extends BaseController {
         } else {
             remark = remark + " | " + "管理员" + currentUser.getUsername() + "手动结束";
         }
-        if (command == null) {
-            command = "管理员" + currentUser.getUsername() + "手动结束";
+        orderBaseCommandLogService.savaCommandLog(orderBase.getOrderNo(), 1, orderBase.getMac(), orderBase.getIdx(),
+                OrderAbnormalReason.BAOBAO_ORDER_SYSTEM_USER_CLOSS_SUCCESS.getCode().toString(),
+                OrderAbnormalReason.BAOBAO_ORDER_SYSTEM_USER_CLOSS_SUCCESS.getDescription() + currentUser.getUsername(), null);
 
-        } else {
-            command = command + " | " + "管理员" + currentUser.getUsername() + "手动结束";
-
-        }
-
-        orderBase.setCommand(command);
         orderBase.setRemark(remark);
         //syh 修改结束订单逻辑步骤： a.打开柜子门 b. 结束订单 c.设置柜子状态为可用
         orderBase.setOrderStatus(OrderStatus.FINISHBYSYSUSER.getCode());

@@ -147,6 +147,43 @@ public class OrderController extends BaseController {
     }
 
     /**
+     * @return
+     * @Author fuzball
+     * @Description 充电柜下发查询指令
+     * @Date 2018/11/17 13:33
+     * @Param
+     **/
+    @ApiOperation(value = "小程序再次打开仓门", notes = "小程序再次打开仓门", consumes = "application/json")
+    @RequestMapping(value = "/orderAgainOpenDoor", method = RequestMethod.POST)
+    public @ResponseBody
+    ResponseObject orderAgainOpenDoor(@RequestBody @Valid RequestObject<String> requestObject) {
+        User user = userService.getCurrentUser();
+        EntityWrapper wrapper = new EntityWrapper<OrderBase>();
+        String orderNo = requestObject.getData();
+        wrapper.eq("order_no", orderNo).eq("user_id", user.getId());
+        OrderBase orderBase = orderBaseService.selectOne(wrapper);
+        if (ObjectUtils.isNullOrEmpty(orderBase)) {
+            LeaseException.throwSystemException(LeaseExceEnums.ORDER_NOT_USING_REPEAT_FOR_APP);
+        }
+        if (!orderBase.getOrderStatus().equals(OrderStatus.PAYED.getCode())) {
+            LeaseException.throwSystemException(LeaseExceEnums.ORDER_STATUS_ERROR);
+        }
+        Device device = deviceService.selectById(orderBase.getSno());
+        if (device == null) {//设备不存在
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
+        }
+        if (device.getOnlineStatus().equals(DeviceStatus.OFFLINE.getCode())) {//设备离线
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_OFFLINE);
+        }
+        if (device.getOnlineStatus().equals(DeviceStatus.FAULT.getCode())) {//设备故障
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_INFAULT);
+        }
+
+        boliweiCtrlService.FinshOpenChargeDoor(orderBase);
+
+        return success();
+    }
+    /**
      * @Author fuzball
      * @Description 充电柜下发查询指令
      * @Date 2018/11/17 13:33
@@ -170,12 +207,12 @@ public class OrderController extends BaseController {
         if (device == null) {//设备不存在
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
         }
-        if (device.getOnlineStatus().equals(DeviceStatus.OFFLINE)) {//设备离线
+        if (device.getOnlineStatus().equals(DeviceStatus.OFFLINE.getCode())) {//设备离线
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_OFFLINE);
         }
-        if (device.getOnlineStatus().equals(DeviceStatus.FAULT)) {//设备故障
+        /*if (device.getOnlineStatus().equals(DeviceStatus.FAULT.getCode())) {//设备故障
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_INFAULT);
-        }
+        }*/
 
         boolean isok = boliweiCtrlService.getChargeDoorInfo(orderBase.getSno(), orderBase);
         if (!isok){
@@ -204,10 +241,10 @@ public class OrderController extends BaseController {
         if (device == null) {//设备不存在
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DONT_EXISTS);
         }
-        if (device.getOnlineStatus().equals(DeviceStatus.OFFLINE)) {//设备离线
+        if (device.getOnlineStatus().equals(DeviceStatus.OFFLINE.getCode())) {//设备离线
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_OFFLINE);
         }
-        if (device.getOnlineStatus().equals(DeviceStatus.FAULT)) {//设备故障
+        if (device.getOnlineStatus().equals(DeviceStatus.FAULT.getCode())) {//设备故障
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_INFAULT);
         }
         Boolean isLock = redisService.containChargeCabinetStatus(payOrderDto.getSno());

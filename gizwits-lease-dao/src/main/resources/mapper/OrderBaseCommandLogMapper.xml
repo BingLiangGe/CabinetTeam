@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.order.dao.OrderBaseCommandLogDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.gizwits.lease.order.entity.OrderBaseCommandLog">
+        <id column="order_no" property="orderNo"/>
+        <result column="ctime" property="ctime"/>
+        <result column="cabinet_mac" property="cabinetMac"/>
+        <result column="cabinet_door" property="cabinetDoor"/>
+        <result column="bar_code" property="barCode"/>
+        <result column="type" property="type"/>
+        <result column="err_code" property="errCode"/>
+        <result column="message" property="message"/>
+        <result column="data_info" property="dataInfo"/>
+    </resultMap>
+
+</mapper>

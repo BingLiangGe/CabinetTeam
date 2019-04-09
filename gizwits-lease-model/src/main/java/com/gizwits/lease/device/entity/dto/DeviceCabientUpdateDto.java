@@ -10,7 +10,7 @@ import java.io.Serializable;
  * 修改仓门状态
  * Created by yinhui on 2017/7/19.
  */
-public class DeviceCabientUpdateDto implements Serializable {
+public class DeviceCabientUpdateDto implements Serializable{
 
     @NotBlank
     private String sno;

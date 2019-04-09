@@ -11,6 +11,7 @@ import com.gizwits.boot.utils.SysConfigUtils;
 import com.gizwits.lease.boliwei.dto.BoliweiCtrlStateDto;
 import com.gizwits.lease.config.CommonSystemConfig;
 import com.gizwits.lease.device.dao.DeviceChargeCabinetDoorDao;
+import com.gizwits.lease.order.entity.OrderBaseCommandLog;
 import com.gizwits.lease.utils.ObjectUtils;
 import com.gizwits.lease.constant.*;
 import com.gizwits.lease.device.dao.DeviceExtBatteryDao;
@@ -102,6 +103,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
     private RefundApplyService refundApplyService;
     @Autowired
     private TimePackageOrderService timePackageOrderService;
+
 
     public void sendBySnoti(Device device, BoliweiCabinetProtocol protocol) {
         String data = JSONObject.toJSONString(protocol);
@@ -492,6 +494,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
     @Async
     public void updataCabinetHeaderAC(Device device, BoliweiHeartACParam param) {
         long startTime = System.currentTimeMillis();
+
         //查询仓门信息
         DeviceCharge deviceCharge = deviceChargeService.getDeviceChargeInfoBySno(device.getSno());
 
@@ -508,23 +511,6 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             log.warn("插入device_charge:" + deviceCharge.getSno());
         }
 
-
-        if (!param.getDoors().equals(deviceCharge.getDoors()) || !param.getUsing().equals(deviceCharge.getUsing()) || !param.getEmpty().equals(deviceCharge.getEmpty())) {
-            log.info("充电站{}的信息产生了变化，已使用从{}到{}，可用仓从{}到{}", device.getMac(), deviceCharge.getUsing(), param.getUsing(), deviceCharge.getEmpty(), param.getEmpty());
-            deviceCharge.setUsing(param.getUsing());
-            deviceCharge.setEmpty(param.getEmpty());
-
-            if (device.getWorkStatus().equals(DeviceWorkStatus.FAULT.getCode())) {
-                log.warn("充电站{}的 发生了故障", device.getMac());
-                deviceCharge.setFaultStatus(DeviceWorkStatus.FAULT.getCode());
-                device.setFaultStatus(DeviceWorkStatus.FAULT.getCode());
-                device.updateById();
-            }
-            deviceCharge.setDoors(param.getDoors());
-            deviceCharge.setUtime(new Date());
-            deviceCharge.updateById();
-
-        }
 
         String Detail = param.getDetail();
         if (Detail.length() > 10) {
@@ -567,7 +553,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
                         status = cabinetInfo.getInteger("status");
                     }
 
-                    log.info("柜子:{}，站点名称:{},单元仓{} 当前状态：{}", device.getMac(), device.getName(), idx, status);
+                    //log.info("柜子:{}，站点名称:{},单元仓{} 当前状态：{}", device.getMac(), device.getName(), idx, status);
                     //redisService.cacheDeviceOnlineStatus();
                     DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(device.getSno(), idx);
                     if (info == null && deviceChargeCabinetDoor != null) {
@@ -575,16 +561,42 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
                     }
                     if (deviceChargeCabinetDoor == null) {
                         deviceChargeCabinetDoorDao.insertHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
+                    } else {
+                        deviceChargeCabinetDoorDao.updateHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
                     }
-                    deviceChargeCabinetDoorDao.updateHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
 
                 }
             }
         } else {
             log.warn("{} updataCabinetHeaderAC站点柜门上报为空异常，请排查柜子:{}", device.getName(), device.getMac());
+            if (!deviceCharge.getWorkStatus().equals(DeviceWorkStatus.FAULT.getCode())) {
+                deviceCharge.setWorkStatus(DeviceWorkStatus.FAULT.getCode());
+                device.setWorkStatus(DeviceWorkStatus.FAULT.getCode());
+                device.updateById();
+                deviceCharge.updateById();
+                log.warn("{} updataCabinetHeaderAC站点自动设置了故障，请排查柜子:{}", device.getName(), device.getMac());
+            }
         }
+
+        if (!param.getDoors().equals(deviceCharge.getDoors()) || !param.getUsing().equals(deviceCharge.getUsing()) || !param.getEmpty().equals(deviceCharge.getEmpty())) {
+            log.info("充电站{}的信息产生了变化，已使用从{}到{}，可用仓从{}到{}", device.getMac(), deviceCharge.getUsing(), param.getUsing(), deviceCharge.getEmpty(), param.getEmpty());
+            deviceCharge.setUsing(param.getUsing());
+            deviceCharge.setEmpty(param.getEmpty());
+
+            if (device.getWorkStatus().equals(DeviceWorkStatus.FAULT.getCode())) {
+                log.warn("充电站{}的 发生了故障", device.getMac());
+                deviceCharge.setWorkStatus(DeviceWorkStatus.FAULT.getCode());
+                device.setWorkStatus(DeviceWorkStatus.FAULT.getCode());
+                device.updateById();
+            }
+            deviceCharge.setDoors(param.getDoors());
+            deviceCharge.setUtime(new Date());
+            deviceCharge.updateById();
+
+        }
+
         long costTime = System.currentTimeMillis() - startTime;
-        if (costTime > 99) log.info("异步 柜子数据处理时间 毫秒===>{}", costTime);
+        if (costTime > 99) log.info("异步 {}-柜子数据处理时间 毫秒===>{}", device.getName(), costTime);
     }
 
     public void updataCabinetStatRC(Device device, BoliweiCtrlStateRCParam param) {
@@ -660,7 +672,6 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
     public void chargeUsingOrderC(Device device, BoliweiCabinetProtocol protocol, String reason) {
         redisService.lock(BoliweiCabinetProtocol.class, protocol.getCtrl_number(), () -> {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
-            orderBase.setCommand(reason);
             orderBase.setRemark(reason);
             orderBase.updateById();
             orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
@@ -683,13 +694,6 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
             log.info("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
             orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
-            String command = orderBase.getCommand();
-            if (command == null) {
-                command = reason;
-            } else {
-                command = command + " | " + reason;
-            }
-            orderBase.setCommand(command);
             orderBase.setRemark(reason);
             if (!orderBase.getOrderStatus().equals(OrderStatus.FINISH.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.FINISH.getCode());
@@ -717,13 +721,6 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
             log.info("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
             orderDataFlowService.saveChargeReportData(orderBase, JSONObject.toJSONString(protocol));
-            String command = orderBase.getCommand();
-            if (command == null) {
-                command = reason;
-            } else {
-                command = command + " | " + reason;
-            }
-            orderBase.setCommand(command);
             orderBase.setRemark(reason);
             if (!orderBase.getOrderStatus().equals(OrderStatus.PAYED.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.PAYED.getCode());
@@ -746,13 +743,6 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
         redisService.lock(BoliweiCabinetProtocol.class, protocol.getCtrl_number(), () -> {
             OrderBase orderBase = getOrderFromCtrlNumber(protocol.getCtrl_number());
             log.warn("订单当前状态：{},{}", orderBase.getOrderStatus(), OrderStatus.getMsg(orderBase.getOrderStatus()));
-            String command = orderBase.getCommand();
-            if (command == null) {
-                command = reason;
-            } else {
-                command = command + " | " + reason;
-            }
-            orderBase.setCommand(command);
             orderBase.setRemark(reason);
             if (!orderBase.getOrderStatus().equals(OrderStatus.ABNORMAL.getCode())) {
                 orderBase.setOrderStatus(OrderStatus.ABNORMAL.getCode());

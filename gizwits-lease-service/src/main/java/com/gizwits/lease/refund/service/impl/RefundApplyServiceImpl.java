@@ -1,5 +1,6 @@
 package com.gizwits.lease.refund.service.impl;
 
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.baomidou.mybatisplus.mapper.Wrapper;
 import com.baomidou.mybatisplus.plugins.Page;
@@ -191,7 +192,8 @@ public class RefundApplyServiceImpl extends ServiceImpl<RefundApplyDao, RefundAp
         log.info(info.getOrderNo());
 
         OrderBase orderBase = orderBaseService.selectById(info.getOrderNo());
-        if (orderBase.getPayTime() != null) {
+        log.error(JSONObject.toJSONString(orderBase));
+        if (Objects.nonNull(orderBase.getPayTime())) {
             info.setPayTime(orderBase.getPayTime());
         }
 

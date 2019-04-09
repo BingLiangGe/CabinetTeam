@@ -15,6 +15,7 @@ import com.gizwits.lease.app.utils.ContextUtil;
 import com.gizwits.lease.app.utils.LeaseUtil;
 import com.gizwits.lease.config.CommonSystemConfig;
 import com.gizwits.lease.constant.*;
+import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.service.DeviceChargeCabinetDoorService;
 import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.exceptions.LeaseExceEnums;
@@ -425,12 +426,16 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
                 //这里的out_trade_no就是order_no
                 OrderBase orderBase = orderBaseService.getOrderBaseByOrderNo(wxMpPayCallback.getOut_trade_no());
                 logger.info("支付回调，当前订单状态--》{}", orderBase.getOrderStatus());
-                orderBaseService.FinshOpenChargeDoor(orderBase);
+                //查询设备状态
+                Device device = deviceService.getDeviceByMac(orderBase.getMac());
+                if (device.getOnlineStatus().equals(DeviceOnlineStatus.ONLINE.getCode())) {//在线就下发指令
+                    orderBaseService.FinshOpenChargeDoor(orderBase);
+                }
+
                 //orderBaseService.updateOrderChargeStatusAndHandle(orderBase,OrderStatus.FINISH.getCode());
 
                 //下面这行代码必须写在上一句之后。。。。
                 //deviceChargeCabinetDoorService.updateDoorCanuseStatus(orderBase.getSno(),orderBase.getIdx(),1);
-
 
                 WxUtil.responseToWx(response, "SUCCESS", "OK");
             }
@@ -747,7 +752,7 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
         //判断设备是否可用被租赁
         //syh bug 0817 这里要修改成device_charge表里的状态判断
         logger.info("执行到这里:check device charge:");
-        deviceService.checkDeviceChargeIsRenting(sno, canRent);
+        //deviceService.checkDeviceChargeIsRenting(sno, canRent);2019-4-3 去除此处离线判断，使得设备离线可以支付
         //获取设备对应的sysUserExt
         SysUserExt sysUserExt = deviceService.getWxConfigByDeviceId(sno);
         if (Objects.isNull(sysUserExt)) {

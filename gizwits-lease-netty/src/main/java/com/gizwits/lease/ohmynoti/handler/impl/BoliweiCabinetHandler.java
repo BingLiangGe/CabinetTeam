@@ -21,17 +21,15 @@ import com.gizwits.lease.enums.DeviceCabinetDoorEnableStatus;
 import com.gizwits.lease.enums.OrderAbnormalReason;
 import com.gizwits.lease.exceptions.LeaseExceEnums;
 import com.gizwits.lease.order.entity.OrderBase;
+import com.gizwits.lease.order.entity.OrderBaseCommandLog;
 import com.gizwits.lease.order.entity.OrderChargeByTime;
-import com.gizwits.lease.order.service.OrderBaseService;
-import com.gizwits.lease.order.service.OrderChargeByTimeService;
-import com.gizwits.lease.order.service.OrderDataFlowService;
+import com.gizwits.lease.order.service.*;
 import com.gizwits.lease.util.SpecialProduct;
 import com.gizwits.lease.device.entity.Device;
 import com.gizwits.lease.device.service.DeviceService;
 import com.gizwits.lease.enums.BoliweiCtrlStateType;
 import com.gizwits.lease.enums.CabinetStatus;
 import com.gizwits.lease.order.dto.OrderExtCabinetDto;
-import com.gizwits.lease.order.service.OrderExtCabinetService;
 import com.gizwits.lease.redis.RedisService;
 import com.gizwits.lease.util.BoliweiUtil;
 import com.gizwits.lease.utils.aes.AesCBCEncryptUtils;
@@ -73,7 +71,7 @@ public class BoliweiCabinetHandler {
     @Autowired
     private OrderExtCabinetService orderExtCabinetService;
     @Autowired
-    private OrderBaseService orderBaseService;
+    private OrderBaseCommandLogService orderBaseCommandLogService;
 
     @Autowired
     private RedisService redisService;
@@ -81,8 +79,6 @@ public class BoliweiCabinetHandler {
     private Timer followStateTimer = new Timer();
     private Map<String, TimerTask> followStateMap = new ConcurrentHashMap<>();
 
-    @Autowired
-    private DeviceExtCabinetDoorService deviceExtCabinetDoorService;
 
     /*syh 备注设备到服务器*/
     void handle(String did, String mac, String raw, String time) {
@@ -91,7 +87,7 @@ public class BoliweiCabinetHandler {
         long startTime = System.currentTimeMillis();
         Device device = deviceService.getDeviceByMac(mac);
         if (device == null) {
-            log.warn("Device not exist: " + mac);
+            //log.warn("Device not exist: " + mac);
             return;
         }
         log.info("设备透传2===>sno:{} mac:{} time:{} raw:{}", device.getSno(), mac, time, raw);
@@ -118,6 +114,9 @@ public class BoliweiCabinetHandler {
         } else if (BoliweiCabinetProtocol.OP_HEART_AC.equals(protocol.getOp())) {
             //syh 宝保充电  心跳包上报
             JSONObject paramJson = (JSONObject) protocol.getParam();
+            //读取历史缓存状态
+            //JSONObject jsonOld = redisService.getDeviceCurrentStatus(SpecialProduct.BOLIWEI_CABINET_PK, device.getMac());
+            //更新新缓存
             redisService.cacheDeviceCurrentStatus(SpecialProduct.BOLIWEI_CABINET_PK, mac, paramJson);
             handleHeartAC(device, paramJson.toJavaObject(BoliweiHeartACParam.class));
         } else if (BoliweiCabinetProtocol.OP_CTRL_R.equals(protocol.getOp())) {
@@ -285,12 +284,14 @@ public class BoliweiCabinetHandler {
                 log.info("充电订单的开门状态操作 流程{}的 {} 状态，操作编号：{}", device.getMac(), type.getMsg(), protocol.getCtrl_number());
                 endFollowCharge(device, protocol);
                 handleCtrlChargeRCResultCharge(device, protocol, type);
+                orderBaseCommandLogService.savaCommandLog(protocol.getCtrl_number(), 1, device.getMac(), param.getIdx(), type.getType(), "充电：" + type.getMsg(), JSONObject.toJSONString(protocol));
                 break;
             case BoliweiCtrlChargeRCParam.CTRL_TYPE_FINISH:
                 //订单完成开柜状态上报  开门失败，订单处理异常。充电订单变更异常，取电订单变成异常
                 log.info("订单完成的开门状态操作 控制流程{}的 {} 状态，操作编号：{}", device.getMac(), type.getMsg(), protocol.getCtrl_number());
                 endFollowCharge(device, protocol);
                 handleCtrlChargeRCResultFinish(device, protocol, type);
+                orderBaseCommandLogService.savaCommandLog(protocol.getCtrl_number(), 2, device.getMac(), param.getIdx(), type.getType(), "取电：" + type.getMsg(), JSONObject.toJSONString(protocol));
                 break;
             default:
                 break;
@@ -438,8 +439,14 @@ public class BoliweiCabinetHandler {
     private void handleCtrlChargeRCResultCharge(Device device, BoliweiCabinetProtocol protocol, BoliweiCtrlStateType type) {
         boolean finish = true;
         switch (type) {
+            case BAOBAO_CHARGE_OPEN_DOOR_CAN_ERROR:  //1200
+                logger.info("充电柜，单元仓通讯断开，订单变更已完成");
+                //订单不做处理
+                boliweiCtrlService.chargeFinishOrderC(device, protocol, "充电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_CAN_ERROR.getDescription());
+                break;
             case BAOBAO_CHARGE_OPEN_DOOR_SUCCESS:  //1105
                 logger.info("充电柜，柜门已打开，订单使用中");
+
                 //订单不做处理
                 boliweiCtrlService.chargeUsingOrderC(device, protocol, "充电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());
                 break;
@@ -477,6 +484,11 @@ public class BoliweiCabinetHandler {
     private void handleCtrlChargeRCResultFinish(Device device, BoliweiCabinetProtocol protocol, BoliweiCtrlStateType type) {
         boolean finish = true;
         switch (type) {
+            case BAOBAO_CHARGE_OPEN_DOOR_CAN_ERROR:  //1200
+                logger.info("充电柜，单元仓通讯断开，订单变更已完成");
+                //订单不做处理
+                boliweiCtrlService.chargePayedOrderC(device, protocol, "取电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_CAN_ERROR.getDescription());
+                break;
             case BAOBAO_CHARGE_OPEN_DOOR_SUCCESS:
                 logger.info("充电柜，柜门已打开，订单变为已完成");
                 boliweiCtrlService.chargeFinishOrderC(device, protocol, "取电：" + OrderAbnormalReason.BAOBAO_CHARGE_OPEN_DOOR_SUCCESS.getDescription());

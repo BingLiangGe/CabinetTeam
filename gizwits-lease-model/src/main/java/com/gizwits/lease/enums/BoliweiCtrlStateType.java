@@ -20,7 +20,7 @@ public enum BoliweiCtrlStateType {
     BAOBAO_CHARGE_OPEN_DOOR_ERROR("1107", "柜门打开失败，请联系客服"),
 	BAOBAO_CHARGE_CLOSE_DOOR_ERROR("1108","柜门没有关闭"),
     BAOBAO_CHARGE_CLOSE_DOOR_SUCCESS("1109", "柜门已关闭"),
-
+	BAOBAO_CHARGE_OPEN_DOOR_CAN_ERROR("1200", "通讯断开,柜门打开失败"),
 
 	STAT_EXCHANGE_REMAND_OPENING_D_LOCK("100", "门锁打开中"),//换电池过程中的还电池过程：开门锁中
 	STAT_EXCHANGE_REMAND_OPENING_B_LOCK("101", "电池锁打开中"),//换电池过程中的还电池过程：开电池锁中

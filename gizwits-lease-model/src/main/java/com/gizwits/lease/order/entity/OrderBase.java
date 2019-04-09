@@ -253,6 +253,34 @@ public class OrderBase extends Model<OrderBase> {
 	@TableField("card_discount")
 	private BigDecimal cardDiscount;
 
+
+	/**
+	 * 支付订单号
+	 */
+	@TableField("trade_no")
+	private String tradeNo;
+	/**
+	 * 支付系统生成的交易号,用于退款处理
+	 */
+	@TableField("transaction_id")
+	private String transactionId;
+
+	public String getTradeNo() {
+		return tradeNo;
+	}
+
+	public void setTradeNo(String tradeNo) {
+		this.tradeNo = tradeNo;
+	}
+
+	public String getTransactionId() {
+		return transactionId;
+	}
+
+	public void setTransactionId(String transactionId) {
+		this.transactionId = transactionId;
+	}
+
 	public Integer getServiceModeDetailId() {
 		return serviceModeDetailId;
 	}

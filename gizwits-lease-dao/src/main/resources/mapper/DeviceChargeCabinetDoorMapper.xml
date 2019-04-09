@@ -51,7 +51,7 @@
         select count(*) from device_charge_cabinet_door where sno = #{sno} and status=0
     </select>
 
-    <select id="doorPage" resultType="com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto">
+    <select id="doorPage"  resultType="com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto">
         SELECT
         idx,charge_stat as chargeStat,gate_stat as gateStat,can_use canUse
         FROM device_charge_cabinet_door WHERE sno = #{sno}
