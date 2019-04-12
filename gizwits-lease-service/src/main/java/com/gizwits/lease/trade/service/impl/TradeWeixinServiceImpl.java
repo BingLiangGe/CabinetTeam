@@ -108,9 +108,6 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
     private UserWalletChargeOrderService userWalletChargeOrderService;
 
     @Autowired
-    private DeviceChargeCabinetDoorService deviceChargeCabinetDoorService;
-
-    @Autowired
     private SysUserExtService sysUserExtService;
 
     @Autowired
@@ -123,9 +120,6 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
     @Autowired
     private InstallFeeOrderService installFeeOrderService;
 
-    //syh bug
-    @Autowired
-    private OrderChargeByTimeService orderChargeByTimeService;
     @Autowired
     private UserWalletService userWalletService;
 
@@ -430,6 +424,9 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
                 Device device = deviceService.getDeviceByMac(orderBase.getMac());
                 if (device.getOnlineStatus().equals(DeviceOnlineStatus.ONLINE.getCode())) {//在线就下发指令
                     orderBaseService.FinshOpenChargeDoor(orderBase);
+                } else {
+                    //支付完成，缓存一个离线支付成功
+                    orderBaseService.OfflinePayOrderCacheCtrlState(orderBase, "10", false);
                 }
 
                 //orderBaseService.updateOrderChargeStatusAndHandle(orderBase,OrderStatus.FINISH.getCode());

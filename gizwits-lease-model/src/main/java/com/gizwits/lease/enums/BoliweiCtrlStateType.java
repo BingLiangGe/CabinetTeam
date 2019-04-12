@@ -2,6 +2,7 @@ package com.gizwits.lease.enums;
 
 public enum BoliweiCtrlStateType {
 	STAT_IDLE("0", "设备空闲"),//空闲
+    STAT_OFFLINE_PAYOK("10", "设备离线，支付成功"),
 
 	STAT_REMAND_OPENING_D_LOCK("2100", "门锁打开中"),//还电池过程：开门锁中
 	STAT_REMAND_OPENING_B_LOCK("2101", "电池锁打开中"),//还电池过程：开电池锁中

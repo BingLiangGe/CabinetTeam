@@ -3374,4 +3374,16 @@ public class OrderBaseServiceImpl extends ServiceImpl<OrderBaseDao, OrderBase> i
         boliweiCtrlService.FinshOpenChargeDoor(orderBase);
     }
 
+    /**
+     * 缓存订单离线支付完成之后的状态
+     *
+     * @param orderBase
+     * @param CtrlStateType
+     * @param isNext
+     */
+    @Override
+    public void OfflinePayOrderCacheCtrlState(OrderBase orderBase, String CtrlStateType, boolean isNext) {
+        boliweiCtrlService.cacheChargeOrderPayCtrlState(orderBase.getOrderNo(), CtrlStateType, isNext);
+    }
+
 }

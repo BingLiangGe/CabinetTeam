@@ -60,6 +60,7 @@ public class RedisService {
     private final static String CURRENT_ONLINE_STATUS_PREFIX = "_CURRENT_ONLINE_STATUS_";
 
     private final static String CURRENT_CABINET_STATUS_PREFIX = "_CURRENT_CABINET_STATUS_";//柜子当前是否忙状态
+    private final static String CURRENT_OREDRNO_STATUS_PREFIX = "_CURRENT_OREDRNO_STATUS_";//订单当前是否下发指令状态
 
     private final static String CURRENT_DATA_STATUS_PREFIX = "_CURRENT_DATA_STATUS_";
     private final static String ORDER_STATUS_PREFIX = "_ORDER_STATUS_";
@@ -480,7 +481,41 @@ public class RedisService {
         }
         return false;
     }
+    /*****************************************************************/
+    /************* 用户请求会将订单指令下发状态变更一段时间 by:fuzball  **********/
+    /*****************************************************************/
+    public void cacheChargeOrderLock(String orderNo, Long lockSeconds) {
+        if (StringUtils.isEmpty(orderNo) || lockSeconds == null) {
+            return;
+        }
+        redisTemplate.opsForValue().set(CURRENT_OREDRNO_STATUS_PREFIX + orderNo, orderNo, lockSeconds, TimeUnit.SECONDS);
 
+    }
+
+    public Boolean containChargeOrderStatus(String orderNo) {
+        if (StringUtils.isEmpty(orderNo))
+            return false;
+        return redisTemplate.opsForValue().get(CURRENT_OREDRNO_STATUS_PREFIX + orderNo) != null;
+    }
+
+    public String getChargeOrderLock(String orderNo) {
+        if (StringUtils.isEmpty(orderNo))
+            return null;
+        if (redisTemplate.opsForValue().get(orderNo) != null) {
+            return redisTemplate.opsForValue().get(CURRENT_OREDRNO_STATUS_PREFIX + orderNo).toString();
+        }
+        return null;
+    }
+
+    public boolean removeChargeOrderLock(String orderNo) {
+        if (StringUtils.isEmpty(orderNo))
+            return false;
+        if (redisTemplate.opsForValue().get(CURRENT_OREDRNO_STATUS_PREFIX + orderNo) != null) {
+            redisTemplate.delete(CURRENT_OREDRNO_STATUS_PREFIX + orderNo);
+            return true;
+        }
+        return false;
+    }
 
 
 

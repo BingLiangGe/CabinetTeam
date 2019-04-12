@@ -178,6 +178,12 @@ public class OrderController extends BaseController {
         if (device.getOnlineStatus().equals(DeviceStatus.FAULT.getCode())) {//设备故障
             LeaseException.throwSystemException(LeaseExceEnums.DEVICE_INFAULT);
         }
+        Boolean isLock = redisService.containChargeOrderStatus(orderBase.getOrderNo());
+        if (isLock) {
+            LeaseException.throwSystemException(LeaseExceEnums.SEND_CMD_REPEAT);
+        }
+
+        redisService.cacheChargeOrderLock(orderBase.getOrderNo(), 15L);//设置忙状态10秒锁定
 
         boliweiCtrlService.FinshOpenChargeDoor(orderBase);
 

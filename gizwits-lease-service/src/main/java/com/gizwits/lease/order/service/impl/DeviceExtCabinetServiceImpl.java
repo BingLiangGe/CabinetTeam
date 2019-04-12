@@ -93,7 +93,12 @@ public class DeviceExtCabinetServiceImpl implements DeviceExtCabinetService {
 
     @Override
     public DeviceExtCabinetDto get(String sno) {
-        return resolveCabinetInfo(deviceDao.getCabinet(sno));
+        DeviceExtCabinetDto dto = deviceDao.getCabinet(sno);
+        if (dto == null) {
+            //设备sno未找到，需要更新设备sno
+            LeaseException.throwSystemException(LeaseExceEnums.DEVICE_DEVICEEXTCABINET_SNO_NOT_EXIST);
+        }
+        return resolveCabinetInfo(dto);
     }
 
     private DeviceExtCabinetDto resolveCabinetInfo(DeviceExtCabinetDto dto) {

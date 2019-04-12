@@ -59,7 +59,7 @@ public enum LeaseExceEnums {
     UNBIND_DEVICE("2000003","用户未绑定设备"),
     DEVICE_CONTROL_FAIL("2000004","设备操作失败"),
     DEVICE_INUSING_FAIL("2000005","设备占用中"),
-    DEVICE_INFAULT("2000006","设备故障中"),
+    DEVICE_INFAULT("2000006", "设备故障中,请联系客服"),
     DEVICE_SAVE_ERROR("2000007","设备保存出错"),
     DEVICE_NOT_IN_OPERATOR("2000008","设备未投入运营中"),
     DEVICE_SERVICE_MODEL_FREE("2000009","设备免费"),
@@ -74,7 +74,7 @@ public enum LeaseExceEnums {
     DEVICE_ASSIGN_OPERATOR_NOT_EXIST("2000018", "分配的运营商不存在"),
     DEVICE_ASSIGN_AGENT_NOT_EXIST("2000019", "分配的代理商不存在"),
     DEVICE_REPAIR_STOP_USE("2000020","设备维修，暂停使用"),
-
+    DEVICE_DEVICEEXTCABINET_SNO_NOT_EXIST("2000021", "设备sno不存在"),
 
     DEVICE_NOT_IN_LAUNCH_AREA("2000022", "投放点下无设备"),
     DEVICE_LAUNCH_AREA_CANT_ASSIGN("2000023", "投放点不允许分配"),
@@ -105,7 +105,7 @@ public enum LeaseExceEnums {
     NO_BATTERY("2100001","没有可租用的电池"),
     SEND_CMD_FAIL("2100002","发送指令失败"),
     SEND_CMD_TIMEOUT("2100002","发送指令超时"),
-
+    SEND_CMD_REPEAT("2100003", "您已操作再次开仓，如若多次开仓均未打开，请联系客服！"),
 
     //3XXXXXX order message
     REPEAT_ORDER("3000000", "重复下单"),

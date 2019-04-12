@@ -904,10 +904,23 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
         BoliweiCtrlStateRCParam param = (BoliweiCtrlStateRCParam) protocol.getParam();
 
         redisService.cacheChargeOrderCabinetCtrlState(BoliweiUtil.parseCtrlNumber(protocol.getCtrl_number()), (JSONObject) JSONObject.toJSON(param));
-
-
     }
 
+    /**
+     * @return
+     * @Author fuzball
+     * @Description 缓存订单离线支付完成之后的状态
+     * @Date 2018/11/26 15:59
+     * @Param
+     **/
+    public void cacheChargeOrderPayCtrlState(String oerderNo, String CtrlStateType, boolean isNext) {
+        BoliweiCtrlStateType type = BoliweiCtrlStateType.getByType(CtrlStateType);
+        BoliweiCtrlStateDto dto = new BoliweiCtrlStateDto();
+        dto.setState(Integer.parseInt(type.getType()));
+        dto.setMsg(type.getMsg());
+        dto.setNext(isNext);
+        redisService.cacheBoliweiCabinetCtrlState(oerderNo, (JSONObject) JSONObject.toJSON(dto));
+    }
     /**
      * syh 命令参数  缓存控制状态
      * 2018-11-26 充电柜新增缓存仓门信息

@@ -320,4 +320,13 @@ public interface OrderBaseService extends IService<OrderBase> {
 	Integer countPeople(Integer orderStatu, String sno, String time);
 
 	void FinshOpenChargeDoor(OrderBase orderBase);
+
+    /**
+     * 缓存订单离线支付完成之后的状态
+     *
+     * @param orderBase
+     * @param CtrlStateType
+     * @param isNext
+     */
+    void OfflinePayOrderCacheCtrlState(OrderBase orderBase, String CtrlStateType, boolean isNext);
 }
