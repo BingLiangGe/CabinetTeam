@@ -237,10 +237,18 @@ public class BoliweiCabinetHandler {
             log.info("充电站{}的信息产生了变化，已使用从{}到{}", device.getMac(), device.getDoors(), param.getDoors());
             device.setDoors(param.getDoors());
         }
-        device.setEnergy(param.getEnergy());
-        device.setRssi(param.getRssi());
+        if (param.getEnergy().doubleValue() > 0) {
+            device.setEnergy(param.getEnergy());
+            if (!device.getRssi().equals(param.getRssi())) {
+                device.setRssi(param.getRssi());
+            }
+            device.updateById();
+        } else if (!device.getRssi().equals(param.getRssi())) {
+            device.setRssi(param.getRssi());
+            device.updateById();
+        }
         log.info("energy:" + param.getEnergy() + ",rssi:" + param.getRssi());
-        device.updateById();
+        
         //下面的代码放在更新状态之后 异步处理
         boliweiCtrlService.updataCabinetHeaderAC(device, param);
 
