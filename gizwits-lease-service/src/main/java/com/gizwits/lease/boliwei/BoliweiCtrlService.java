@@ -568,7 +568,7 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
                             deviceChargeCabinetDoorDao.insertHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
                         } else {
                             if (!deviceChargeCabinetDoor.getGateStat().equals(gate_stat) || !deviceChargeCabinetDoor.getChargeStat().equals(charge_stat) || !deviceChargeCabinetDoor.getTm().equals(tm)
-                                    || !deviceChargeCabinetDoor.getInfo().equals(info) || !deviceChargeCabinetDoor.getBtype().equals(btype) || deviceChargeCabinetDoor.getStatus().equals(1)) {
+                                    || deviceChargeCabinetDoor.getStatus().equals(1)) {
                                 deviceChargeCabinetDoorDao.updateHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
                                 log.warn("更新柜子:{}，站点名称:{},单元仓{} 当前状态：{}，{}", device.getMac(), device.getName(), idx, deviceChargeCabinetDoor.getStatus(), status);
                             }
