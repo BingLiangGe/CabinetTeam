@@ -20,10 +20,17 @@
 
     <!-- 更新心跳包的信息 这里utime 不知道为什么没更新 -->
     <update id="updateHeartInfoBySnoAndIdx">
-		UPDATE device_charge_cabinet_door SET btype = #{btype}, tm = #{tm}, info = #{info}, utime = now(),charge_stat=#{chargeStat},gate_stat=#{gateStat}
+		UPDATE device_charge_cabinet_door SET btype = #{btype}, tm = #{tm}, info = #{info}, utime = now(),charge_stat=#{chargeStat},gate_stat=#{gateStat} ,`status`=0
 		WHERE sno = #{sno} AND idx =  #{idx}
 	</update>
-
+    <!-- 更新单元仓通讯故障的信息 -->
+    <update id="updateHeartInfoBySnoAndIdxsToStatus">
+        UPDATE device_charge_cabinet_door SET `status` = 1
+        WHERE sno = #{sno} AND idx IN
+        <foreach item="item" index="index" collection="idxs" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
     <!-- 插入整柜信息 -->
     <update id="insertHeartInfoBySnoAndIdx">
 		INSERT INTO device_charge_cabinet_door (sno,idx,tm,btype,can_use,info,status,ctime,utime,gate_stat,charge_stat)
@@ -53,7 +60,7 @@
 
     <select id="doorPage"  resultType="com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto">
         SELECT
-        idx,charge_stat as chargeStat,gate_stat as gateStat,can_use canUse
+        idx,charge_stat as chargeStat,gate_stat as gateStat,can_use canUse,status
         FROM device_charge_cabinet_door WHERE sno = #{sno}
         <if test="idx != null and idx != ''">
             and idx = #{idx}

@@ -6,7 +6,9 @@ import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
 import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto;
 import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorQueryDto;
 import org.apache.ibatis.annotations.Param;
+import sun.plugin.javascript.navig.Array;
 
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 
@@ -23,7 +25,7 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
 
 
     //根据心跳包更新柜子状态
-    int updateHeartInfoBySnoAndIdx(
+    Integer updateHeartInfoBySnoAndIdx(
             @Param("sno") String sno,
             @Param("idx") Integer idx,
             @Param("btype") Integer btype,
@@ -32,8 +34,12 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
             @Param("gateStat") Integer gate_stat,
             @Param("chargeStat") Integer charge_stat);
 
+    //根据心跳包更新柜子通讯故障
+    Integer updateHeartInfoBySnoAndIdxsToStatus(
+            @Param("sno") String sno,
+            @Param("idxs") Object[] idxs);
     //根据心跳包出入柜子状态
-    int insertHeartInfoBySnoAndIdx(
+    Integer insertHeartInfoBySnoAndIdx(
             @Param("sno") String sno,
             @Param("idx") Integer idx,
             @Param("btype") Integer btype,
@@ -43,14 +49,14 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
             @Param("chargeStat") Integer charge_stat);
 
     //更新柜子canUse状态
-    int updateCanuseStatus(
+    Integer updateCanuseStatus(
             @Param("sno") String sno,
             @Param("idx") Integer idx,
             @Param("canUse") Integer btype
     );
 
     //订单完成，仓门打开成功，则更新数据信息
-    int updateDoorFinshInfo(
+    Integer updateDoorFinshInfo(
             @Param("sno") String sno,
             @Param("idx") Integer idx,
             @Param("canUse") Integer btype,
@@ -62,7 +68,7 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
      * @param sno
      * @return
      */
-    int getCabinetDoorUsingCount(
+    Integer getCabinetDoorUsingCount(
          @Param("sno") String sno
     );
     /**
@@ -70,7 +76,7 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
      * @param sno
      * @return
      */
-    int getCabinetDoorEmptyCount(
+    Integer getCabinetDoorEmptyCount(
             @Param("sno") String sno
     );
     /**
@@ -78,7 +84,7 @@ public interface DeviceChargeCabinetDoorDao extends BaseMapper<DeviceChargeCabin
      * @param sno
      * @return
      */
-    int getCabinetDoorCount(
+    Integer getCabinetDoorCount(
             @Param("sno") String sno
     );
 

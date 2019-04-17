@@ -28,4 +28,8 @@ public class DeviceCabinetDoorDto {
 	 */
 	private Integer canUse;
 
+    /**
+     * 单元仓通讯状态  0 正常 1 故障
+     */
+    private Integer status;
 }

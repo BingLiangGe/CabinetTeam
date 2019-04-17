@@ -61,8 +61,8 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 
-import java.util.Date;
-import java.util.List;
+import java.lang.reflect.Array;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -523,14 +523,17 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             String info = null;
 
             JSONArray jsonArray = JSON.parseArray(Detail);
-
+            Map<Integer, Integer> mapDoors = new HashMap<>();
+            for (int s = 1; s < 37; s++) {
+                mapDoors.put(s, s);
+            }
             if (jsonArray.size() > 0) {
                 //更新单元柜信息
                 for (int i = 0; i < jsonArray.size(); i++) {
                     // 遍历 jsonarray 数组，把每一个对象转成 json 对象
                     //jsonObject.toJavaObject()
                     JSONObject cabinetInfo = jsonArray.getJSONObject(i);
-                    //net.sf.json.JSONObject cabinetInfo = json.getJSONObject(i);
+
                     if (cabinetInfo.containsKey("idx")) {
                         idx = cabinetInfo.getInteger("idx");
                     }
@@ -554,18 +557,28 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
                     }
 
                     //log.info("柜子:{}，站点名称:{},单元仓{} 当前状态：{}", device.getMac(), device.getName(), idx, status);
-                    //redisService.cacheDeviceOnlineStatus();
-                    DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(device.getSno(), idx);
-                    if (info == null && deviceChargeCabinetDoor != null) {
-                        info = deviceChargeCabinetDoor.getInfo();
-                    }
-                    if (deviceChargeCabinetDoor == null) {
-                        deviceChargeCabinetDoorDao.insertHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
-                    } else {
-                        deviceChargeCabinetDoorDao.updateHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
-                    }
 
+                    if (idx != 0) {
+                        mapDoors.remove(idx);
+                        DeviceChargeCabinetDoor deviceChargeCabinetDoor = deviceChargeCabinetDoorService.getInfoBySnoAndIdx(device.getSno(), idx);
+                        if (info == null && deviceChargeCabinetDoor != null) {
+                            info = deviceChargeCabinetDoor.getInfo();
+                        }
+                        if (deviceChargeCabinetDoor == null) {
+                            deviceChargeCabinetDoorDao.insertHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
+                        } else {
+                            if (!deviceChargeCabinetDoor.getGateStat().equals(gate_stat) || !deviceChargeCabinetDoor.getChargeStat().equals(charge_stat) || !deviceChargeCabinetDoor.getTm().equals(tm)
+                                    || !deviceChargeCabinetDoor.getInfo().equals(info) || !deviceChargeCabinetDoor.getBtype().equals(btype) || deviceChargeCabinetDoor.getStatus().equals(1)) {
+                                deviceChargeCabinetDoorDao.updateHeartInfoBySnoAndIdx(device.getSno(), idx, btype, info, tm, gate_stat, charge_stat);
+                                log.warn("更新柜子:{}，站点名称:{},单元仓{} 当前状态：{}，{}", device.getMac(), device.getName(), idx, deviceChargeCabinetDoor.getStatus(), status);
+                            }
+                        }
+                    }
                 }
+            }
+            if (mapDoors.size() > 0) {
+                deviceChargeCabinetDoorDao.updateHeartInfoBySnoAndIdxsToStatus(device.getSno(), mapDoors.values().toArray());
+                log.error("故障仓 mapDoors:{}", mapDoors.values());
             }
         } else {
             log.warn("{} updataCabinetHeaderAC站点柜门上报为空异常，请排查柜子:{}", device.getName(), device.getMac());
