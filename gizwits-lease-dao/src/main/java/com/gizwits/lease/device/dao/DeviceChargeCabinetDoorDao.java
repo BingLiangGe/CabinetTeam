@@ -6,10 +6,6 @@ import com.gizwits.lease.device.entity.DeviceChargeCabinetDoor;
 import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorDto;
 import com.gizwits.lease.device.entity.dto.DeviceCabinetDoorQueryDto;
 import org.apache.ibatis.annotations.Param;
-import sun.plugin.javascript.navig.Array;
-
-import java.util.Collection;
-import java.util.Date;
 import java.util.List;
 
 
