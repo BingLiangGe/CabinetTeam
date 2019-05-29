@@ -88,7 +88,8 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
     private DeviceChargeCabinetDoorService deviceChargeCabinetDoorService;
     @Autowired
     private DeviceChargeCabinetDoorDao deviceChargeCabinetDoorDao;
-
+    @Autowired
+    private OrderBaseCommandLogService orderBaseCommandLogService;
     @Autowired
     private OrderExtCabinetService orderExtCabinetService;
     @Autowired
@@ -128,9 +129,9 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
 
         if (ParamUtil.isNullOrEmpty(orderBase.getRenewOrderNo())) {
 
-            cabinetProtocol.setCtrl_number(BoliweiUtil.generatorCtrlNumber(orderBase.getRenewOrderNo()));
+            cabinetProtocol.setCtrl_number(BoliweiUtil.generatorCtrlNumber(orderBase.getOrderNo()));
         } else {
-            cabinetProtocol.setCtrl_number(BoliweiUtil.generatorCtrlNumber(orderBase.getRenewOrderNo()));
+            cabinetProtocol.setCtrl_number(BoliweiUtil.generatorCtrlNumber(orderBase.getOrderNo()));
         }
 
         send(device, orderBase, cabinetProtocol, false, System.currentTimeMillis(), 0);
@@ -178,6 +179,8 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             param.setBtype(orderBase.getBtype());
             param.setTm(orderBase.getTm());
             try {
+                orderBaseCommandLogService.savaCommandLog(orderBase.getRenewOrderNo(), 1, device.getMac(), orderBase.getIdx(), null, "充电：下发指令" + orderBase.getOrderNo(), JSONObject.toJSONString(param));
+
                 sendByEAPICharge(device, orderBase, param);
             } catch (SystemException e) {
                 log.error("【宝保】充电订单" + orderBase.getOrderNo() + "控制失败！！！", e.getMessage());
@@ -213,6 +216,8 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             param.setBtype(orderBase.getBtype());
             param.setTm(orderBase.getTm());
             try {
+                orderBaseCommandLogService.savaCommandLog(orderBase.getRenewOrderNo(), 2, device.getMac(), orderBase.getIdx(), null, "取电：下发指令" + orderBase.getOrderNo(), JSONObject.toJSONString(param));
+
                 sendByEAPICharge(device, orderBase, param);
             } catch (SystemException e) {
                 log.error("【宝保】结束订单" + orderBase.getOrderNo() + "控制失败！！！", e.getMessage());
@@ -250,7 +255,9 @@ public class BoliweiCtrlService implements ApplicationEventPublisherAware {
             param.setTs(Long.toString(System.currentTimeMillis()));
             protocol.setCtrl_number(orderBase.getOrderNo());
             protocol.setParam(param);
+            orderBaseCommandLogService.savaCommandLog(orderBase.getRenewOrderNo(), 2, device.getMac(), orderBase.getIdx(), null, "查询：下发指令" + orderBase.getOrderNo(), JSONObject.toJSONString(protocol));
             sendByEAPIChargeDIY(device, orderBase, protocol);
+
             return true;
         }
         return false;

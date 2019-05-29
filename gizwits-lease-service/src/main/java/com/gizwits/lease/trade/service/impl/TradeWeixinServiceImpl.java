@@ -30,6 +30,7 @@ import com.gizwits.lease.order.dto.PayOrderDto;
 import com.gizwits.lease.order.dto.PrePayDto;
 import com.gizwits.lease.order.entity.OrderBase;
 import com.gizwits.lease.order.entity.OrderChargeByTime;
+import com.gizwits.lease.order.service.OrderBaseCommandLogService;
 import com.gizwits.lease.order.service.OrderBaseService;
 import com.gizwits.lease.order.service.OrderChargeByTimeService;
 import com.gizwits.lease.order.service.OrderPayRecordService;
@@ -113,6 +114,8 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
     @Autowired
     private TradeWeixinDao tradeWeixinDao;
 
+    @Autowired
+    private OrderBaseCommandLogService orderBaseCommandLogService;
     @Autowired
     private OrderBaseService orderBaseService;
     @Autowired
@@ -426,7 +429,10 @@ public class TradeWeixinServiceImpl extends ServiceImpl<TradeWeixinDao, TradeWei
                     orderBaseService.FinshOpenChargeDoor(orderBase);
                 } else {
                     //支付完成，缓存一个离线支付成功
+                    orderBase.setRemark("设备离线，用户离线支付");
                     orderBaseService.OfflinePayOrderCacheCtrlState(orderBase, "10", false);
+                    orderBaseCommandLogService.savaCommandLog(orderBase.getRenewOrderNo(), 2, device.getMac(), orderBase.getIdx(), null, "取电：设备离线，离线支付" + orderBase.getOrderNo(), null);
+                    orderBase.updateById();
                 }
 
                 //orderBaseService.updateOrderChargeStatusAndHandle(orderBase,OrderStatus.FINISH.getCode());
