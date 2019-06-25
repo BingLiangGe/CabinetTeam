@@ -247,8 +247,9 @@ public class BoliweiCabinetHandler {
             device.setRssi(param.getRssi());
             device.updateById();
         }
+
         log.info("energy:" + param.getEnergy() + ",rssi:" + param.getRssi());
-        
+
         //下面的代码放在更新状态之后 异步处理
         boliweiCtrlService.updataCabinetHeaderAC(device, param);
 
