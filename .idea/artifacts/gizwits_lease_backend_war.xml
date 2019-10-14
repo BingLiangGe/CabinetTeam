@@ -1,8 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="war" name="gizwits-lease-backend:war">
-    <output-path>$PROJECT_DIR$/gizwits-lease-backend/target</output-path>
-    <root id="archive" name="gizwits-lease-backend-1.0-SNAPSHOT.war">
-      <element id="artifact" artifact-name="gizwits-lease-backend:war exploded" />
-    </root>
-  </artifact>
-</component>
